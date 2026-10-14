@@ -151,6 +151,25 @@ split 내 최소 클래스 수에 맞춘 표본 선택(train: 4–12개/클래�
 | C_th ×0.7 / ×1.3 | 85.4 | 15.6 | 1.06431 | 28.50 / 26.91 |
 | R17 넷리스트 10 Ω | 38.6 | 15.6 | 1.06431 | 27.62 |
 
+## 5.2 실측 수집기와의 동일성 (data-collector `tests/test_generator_parity.py`)
+
+학습에 쓴 입력이 실측에도 같은 의미로 존재하도록, 이 생성기의 가상 Pi(`cg_sim/normalize.py`)와 실측 수집기
+(`2026-02-elev/data-collector`, `cg_collector/fusion.py`)는 같은 규칙을 쓴다. 수집기 저장소의 교차 시험이 각 런의
+`nano_uart.log` 를 **실측 수집기 코드로 재처리**해 이 생성기의 `observations.jsonl`/`events.jsonl` 과 비교한다.
+
+| 항목 | 규칙 (양쪽 동일) |
+|---|---|
+| 레코드 단위 | 1 Hz 슬롯마다 1개. CGT 없는 슬롯은 `record_status=MISSING_TELEMETRY`(측정값 null) — 텔레메트리 재개 시/종료 시 기록 |
+| `t_sim_s` | 실험 경과시간: 런(시나리오) 시작 기준의 Nano 샘플 시각 추정치(Nano millis + 최소 오프셋). `nano_millis` 는 원시 가동시간 |
+| `nano_adc_*_raw` | Pi 가 CGT 직후 RAW 요청, CGT 수신 후 0.19 s 안의 CGD 만 결합 |
+| `fault_requested` | **호스트가 보낸 ESR/LEAK/HEAT 요청만**. 시나리오가 모델에 직접 주입한 SENSOR/UART/I2C/AREF 고장은 Pi 가 요청한 것이 아니므로 제외(이벤트·`fault_modeled_applied` 에만 기록) |
+| 요청 종료 | 호스트 정지(`HOST`), OFF/TRIP/SYNC(자동 재동기 SYNC 포함), **Pi 가 실제 수신한** Nano 정지 CGE(TIMEOUT/TRIP/한계 사유), Pi 가 BOOT CGE 를 받은 시점의 `NANO_RESET`, 거절 `REJECTED_<사유>` |
+| 이벤트 | 같은 어휘(REQUESTED/FAULT_REJECTED/COMMANDED/TRIPPED/RESET/BOOT, 값은 정수). 생성기는 가상 Nano 내부 이벤트 기반 라벨이므로 프레임 손실 시 실측보다 많을 수 있음(수집기는 eventSeq 공백 수를 `events_lost_before` 로 기록) |
+
+결과 (2026-10-14): 데모 9개 런 + 전체 예제 27개 런 모두 통과. 측정·RAW·명령·품질 필드는 **완전 일치**,
+`t_sim_s` 차이 ≤ 11 ms. 요청 상태는 Nano 이벤트가 슬롯 경계 ±50 ms 에 걸린 경우에만 (진실 시각 vs 추정 시각 차이로)
+인접 슬롯으로 갈릴 수 있고, 전송 오류 카운터는 런 합계가 같고 인접 레코드로 1건까지 옮겨질 수 있다.
+
 ## 6. 실패·검증 불가 항목과 남은 위험 (정직한 목록)
 
 검증 실패 항목: **없음** (126/126 테스트, 2개 데이터셋 validate-dataset PASS).

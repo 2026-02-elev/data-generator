@@ -106,3 +106,11 @@ TAP OPEN/STUCK/NOISE/CLEAR, ADC SAMPLE_DROP, HARNESS DISCONNECT), `AREF_FAULT`, 
 - `docs/validation_report.md` — 재현 명령, 테스트·검증 결과, 허용오차, 남은 위험
 
 작성: Yongho Ahn <nanhosoft@gmail.com>
+
+
+## 실측 수집기와의 동일성
+
+`t_sim_s` 는 합성·실측 모두 **실험 경과시간**(런 시작 기준)이며, 결측 텔레메트리 슬롯, RAW(CGD) 결합,
+`fault_requested`(호스트 요청만)와 이벤트 규칙은 `2026-02-elev/data-collector` 와 같다. 수집기 저장소의
+`tests/test_generator_parity.py` 가 이 저장소의 `demo_outputs` 를 실측 수집기 코드로 재처리해 비교한다
+(자세한 규칙: `docs/validation_report.md` §5.2).

@@ -34,6 +34,14 @@ from .topology import mapping_table
 
 PRIO = {"truth": 0, "sample": 1, "ina": 2, "apply": 3, "timer": 4, "to_nano": 5, "to_pi": 6, "action": 7, "host": 8,
         "boot": 9}
+def _int_or_str(v):
+    """Command arguments as numbers (same JSON type as REQUESTED / the measured collector)."""
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return v
+
+
 FAULT_ORDER = {"ESR": 0, "LEAK": 1, "HEAT": 2, "SENSOR": 3, "UART": 4, "I2C": 5}
 US = 1_000_000
 
@@ -305,6 +313,10 @@ class Engine:
             return None
         self.host_seq = (self.host_seq + 1) & 0xFFFF
         seq = self.host_seq
+        if cmd in ("SYNC", "OFF", "TRIP"):
+            # these switch every output off on the Nano: no host request stays in effect
+            # (also for the automatic start-up / re-sync SYNCs, like the real collector)
+            self._end_all_requests(t_us, cmd)
         payload = P.cgc(seq, cmd, *args)
         self.uart_w.write(f"{t_us / US:.6f} P>N {P.build_frame(payload).rstrip()}")
         self.stats["host_commands"] += 1
@@ -358,16 +370,12 @@ class Engine:
                     note = "virtual PC817 fail-open"
                 self._fevent(t, "COMMANDED", kind, cell, req=e["requested"], cmd=e["commanded"], cge=cge,
                              modeled_response=note)
-                if code.endswith("_STOP") and e["reason"] != "HOST":
-                    self._set_requested(t, (kind, cell), None, e["reason"])
                 ep = self.episodes.get((kind, cell))
                 if ep is not None and e["commanded"] and ep.get("commanded_t") is None:
                     ep["commanded_t"] = t / US
             elif code in ("CHARGE_START", "CHARGE_STOP", "DISCHARGE_START", "DISCHARGE_STOP", "RELAY_ON",
                           "RELAY_OFF", "ARM", "DISARM"):
                 self._fevent(t, "COMMANDED", "NONE", None, req=e["requested"], cmd=e["commanded"], cge=cge)
-                if code.endswith("_STOP") and e["reason"] != "HOST":
-                    self._set_power_requested(t, code.split("_")[0].lower(), False, e["reason"])
             elif code == "TRIP":
                 self._fevent(t, "TRIPPED", "NONE", None, cge=cge, trip=e["reason"])
                 self.stats["trips"].append({"t_sim_s": round(t / US, 6), "trip": e["reason"]})
@@ -391,7 +399,8 @@ class Engine:
                 ftype = c["cmd"] if c["cmd"] in ("ESR", "LEAK", "HEAT") else "NONE"
                 cell = int(c["args"][0]) if ftype != "NONE" and c["args"][0].isdigit() else None
                 self._fevent(c["t_us"], "FAULT_REJECTED", ftype, cell if cell and 1 <= cell <= 4 else None,
-                             req=c["args"][-1] if c["args"] else None, cga=c["response"], command=c["cmd"])
+                             req=_int_or_str(c["args"][-1]) if c["args"] else None, cga=c["response"],
+                             command=c["cmd"])
                 why = "REJECTED_" + c["response"].split(",")[-1]
                 if ftype != "NONE" and cell and 1 <= cell <= 4 and c["args"][-1] != "0":
                     self._set_requested(c["t_us"], (ftype, cell), None, why)
@@ -601,13 +610,31 @@ class Engine:
                 self.host_nano_state = f.fields["state"]
             elif f.kind == "CGE" and f.fields["eventCode"] == "STATE":
                 self.host_nano_state = f.fields["reason"]
+            elif f.kind == "CGE" and f.fields["eventCode"].endswith("_STOP") and f.fields["reason"] != "HOST":
+                self._on_nano_stop_seen(t_us, f.fields)
             elif f.kind == "CGE" and f.fields["eventCode"] == "BOOT":
                 self.host_nano_state = "BOOT_SAFE"
                 # the power-on BOOT is covered by the host start-up SYNC; later BOOTs mean a Nano reset
                 self.host_boots_seen += 1
+                if self.host_boots_seen > 1:
+                    self._end_all_requests(t_us, "NANO_RESET")  # a reset switched every output off
                 if self.host_boots_seen > 1 and self.pv["host_resync_on_reconnect"]:
                     self.host_armed = False
+                    self._fevent(t_us, "REQUESTED", "NONE", None, req="SYNC", command="SYNC",
+                                 note="automatic re-sync after a Nano reset")
                     self._host_send(t_us, "SYNC")
+
+    def _on_nano_stop_seen(self, t_us: int, f: dict) -> None:
+        """A Nano-side stop (TIMEOUT, TRIP, limits ...) ends the host request - but only once the
+        Pi has actually received the CGE. A stop whose frame was lost stays unknown to the Pi,
+        exactly as on the real rig (fault_requested is a Pi-side observation, not ground truth)."""
+        kind = f["eventCode"].split("_")[0]
+        t_ev = self.nano.boot_us + int(f["millis"]) * 1000 if self.nano.up else t_us
+        t_ev = max(t_ev, self.requested_tl.t[-1], self.power_tl.t[-1], self.last_ended_tl.t[-1])
+        if kind in ("ESR", "LEAK", "HEAT"):
+            self._set_requested(t_ev, (kind, int(f["cell_id"])), None, f["reason"])
+        else:
+            self._set_power_requested(t_ev, kind.lower(), False, f["reason"])
 
     def _on_host_timer(self, t_us: int) -> None:
         if self.host_armed:
@@ -666,7 +693,7 @@ class Engine:
         elif typ == "MCU_RESET":
             reason = a.get("reason", "WATCHDOG")
             self._fevent(t_us, "REQUESTED", "NONE", None, req="MCU_RESET", reason=reason)
-            self._end_all_requests(t_us, "NANO_RESET")
+            # requests end when the Pi sees the Nano's BOOT frame (see _on_to_pi), not here
             self.nano.power_loss()
             self.sample_chain += 1
             self._sync_outputs(t_us)
@@ -734,8 +761,9 @@ class Engine:
                 self.host_silent = False
                 for k2 in [k for k in self.inj_faults if k[0] == "UART"]:
                     self.inj_faults.pop(k2)
-                    self.req_faults.pop(k2, None)
                 if self.pv["host_resync_on_reconnect"] or was_silent:
+                    self._fevent(t_us, "REQUESTED", "NONE", None, req="SYNC", command="SYNC",
+                                 note="automatic re-sync after the link recovered")
                     self._host_send(t_us, "SYNC")
             elif fault == "HOST_SILENT":
                 self.host_silent = True
@@ -756,7 +784,6 @@ class Engine:
                 self.i2c = I2cFaultState()
                 for k2 in [k for k in self.inj_faults if k[0] == "I2C"]:
                     self.inj_faults.pop(k2)
-                    self.req_faults.pop(k2, None)
             elif fault == "OFFLINE":
                 self.i2c.offline = True
             elif fault == "ERROR":
@@ -773,10 +800,8 @@ class Engine:
                 for k2 in [k for k in self.inj_faults if k[0] == "SENSOR" and k[1] == cell
                            and (k[2] == a["sensor"])]:
                     self.inj_faults.pop(k2)
-                    self.req_faults.pop(k2, None)
             elif typ == "AREF_FAULT":
                 self.inj_faults.pop(key, None)
-                self.req_faults.pop(key, None)
             self._fevent(t_us, "REQUESTED", ftype, cell, req="CLEAR", **detail)
             self._fevent(t_us, "RELEASED", ftype, cell, app=0, **detail,
                          note="injected directly into the model; no controller command")
@@ -787,13 +812,14 @@ class Engine:
             self._fevent(t_us, "REQUESTED", ftype, cell, req=fault or "AREF", dur=dur, **detail)
             self._fevent(t_us, "APPLIED", ftype, cell, app=fault or "AREF", dur=dur, **detail,
                          note="injected directly into the model; no controller command")
-            self.req_faults[key] = obj
             if dur:
                 stop = {"type": typ, "fault": "CLEAR", "t_s": t_us / US + dur, "auto": True}
                 if typ == "SENSOR_FAULT":
                     stop.update({"sensor": a["sensor"]} | ({"cell_id": cell} if cell else {}))
                 self._push(t_us + int(round(dur * US)), "action", stop)
-        self.requested_tl.set(t_us, self._fault_list(self.req_faults))
+        # Scenario-injected sensor / UART / I2C faults are not host requests: the Pi never asks for them,
+        # so (as on the real rig) they never appear in fault_requested. They live in events.jsonl
+        # (REQUESTED/APPLIED/RELEASED with the injection detail) and in fault_modeled_applied only.
         self._refresh_applied(t_us)
 
     # ------------------------------------------------------------------ run
@@ -807,6 +833,7 @@ class Engine:
         if phase <= self.end_us:
             self._push(phase, "ina")
         self._push(int(0.5 * US), "host")
+        self._fevent(0, "REQUESTED", "NONE", None, req="SYNC", command="SYNC", note="host start-up")
         self._host_send(0, "SYNC")
         for a in run.actions:
             self._push(int(round(float(a["t_s"]) * US)), "action", a)

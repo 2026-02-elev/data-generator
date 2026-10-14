@@ -162,7 +162,7 @@ class EdgeCollector:
     def _t_est(self, p: dict) -> float:
         if "t_hint" in p:
             return round(p["t_hint"], 3)
-        t = round(p["cgt"]["millis"] / 1000.0 + self.epoch_offset, 3)
+        t = max(0.0, round(p["cgt"]["millis"] / 1000.0 + self.epoch_offset, 3))
         if self.last_t is not None and t <= self.last_t:
             t = round(self.last_t + 0.001, 3)
         return t
@@ -191,7 +191,9 @@ class EdgeCollector:
             n = int(round(t_next / 1.0))          # telemetry missing from the start of the run
             start = t_next - n * 1.0
             for k in range(n):
-                self._emit_missing(round(start + k * 1.0, 3))
+                t = round(start + k * 1.0, 3)
+                if t >= 0:  # never a slot before the run started (same rule as the measured collector)
+                    self._emit_missing(t)
             return
         gap = t_next - self.last_t
         n = int(gap // 1.0 + 1e-9) if trailing else int(round(gap / 1.0)) - 1

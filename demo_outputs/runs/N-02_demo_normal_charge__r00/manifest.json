@@ -891,8 +891,8 @@
       "sha256": "e1c8517d65143c0359f79ab1d127730a1c99a0edfd974754585f0b92761f8475"
     },
     "events.jsonl": {
-      "records": 8,
-      "sha256": "f18206eac060c7074335848df64dfa1ca7b000951809ec1ed08a363ef360ecca"
+      "records": 9,
+      "sha256": "007a30abc7c9dab87f37fd80828e798ac3d2586dab9b8f8bb47b68c9177d423e"
     },
     "nano_uart.log": {
       "records": 721,
@@ -900,21 +900,21 @@
     },
     "quality_report.json": {
       "records": 1,
-      "sha256": "919ccc4c850e430ae6495116b54e40ba2752992253e69df28ffbad0ea5e881d0"
+      "sha256": "398d9933054241fd14593ea240184f1e77ae5e6218224c5deaec33d73796e273"
     }
   },
-  "content_hash": "5eabf813fdb756f370ffe9e91d1aef92f690cc3aaa754b915df657de191a945b",
+  "content_hash": "b03d7edaaf944e033550d0dda4027eeb23e04d3923658ea51c81b0e196d0c04e",
   "operational": {
     "started": {
       "note": "non-deterministic operational metadata; excluded from content hashes",
-      "wall_clock_utc": "2026-10-14T04:55:58.642861Z",
+      "wall_clock_utc": "2026-10-14T05:55:00.953479Z",
       "python": "3.13.16",
       "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
       "numpy": "2.5.3"
     },
     "finished": {
       "note": "non-deterministic operational metadata; excluded from content hashes",
-      "wall_clock_utc": "2026-10-14T04:55:59.086224Z",
+      "wall_clock_utc": "2026-10-14T05:55:01.413161Z",
       "python": "3.13.16",
       "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
       "numpy": "2.5.3"

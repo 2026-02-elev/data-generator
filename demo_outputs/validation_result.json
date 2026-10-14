@@ -33,7 +33,7 @@
         {
           "check": "events_schema_fault_event_v1",
           "status": "PASS",
-          "detail": "21 records, 0 invalid"
+          "detail": "25 records, 0 invalid"
         },
         {
           "check": "truth_schema_truth_record_v1",
@@ -189,7 +189,7 @@
         {
           "check": "events_schema_fault_event_v1",
           "status": "PASS",
-          "detail": "18 records, 0 invalid"
+          "detail": "20 records, 0 invalid"
         },
         {
           "check": "truth_schema_truth_record_v1",
@@ -345,7 +345,7 @@
         {
           "check": "events_schema_fault_event_v1",
           "status": "PASS",
-          "detail": "21 records, 0 invalid"
+          "detail": "22 records, 0 invalid"
         },
         {
           "check": "truth_schema_truth_record_v1",
@@ -501,7 +501,7 @@
         {
           "check": "events_schema_fault_event_v1",
           "status": "PASS",
-          "detail": "10 records, 0 invalid"
+          "detail": "11 records, 0 invalid"
         },
         {
           "check": "truth_schema_truth_record_v1",
@@ -657,7 +657,7 @@
         {
           "check": "events_schema_fault_event_v1",
           "status": "PASS",
-          "detail": "9 records, 0 invalid"
+          "detail": "10 records, 0 invalid"
         },
         {
           "check": "truth_schema_truth_record_v1",
@@ -813,7 +813,7 @@
         {
           "check": "events_schema_fault_event_v1",
           "status": "PASS",
-          "detail": "8 records, 0 invalid"
+          "detail": "9 records, 0 invalid"
         },
         {
           "check": "truth_schema_truth_record_v1",
@@ -969,7 +969,7 @@
         {
           "check": "events_schema_fault_event_v1",
           "status": "PASS",
-          "detail": "8 records, 0 invalid"
+          "detail": "9 records, 0 invalid"
         },
         {
           "check": "truth_schema_truth_record_v1",
@@ -1125,7 +1125,7 @@
         {
           "check": "events_schema_fault_event_v1",
           "status": "PASS",
-          "detail": "30 records, 0 invalid"
+          "detail": "31 records, 0 invalid"
         },
         {
           "check": "truth_schema_truth_record_v1",
@@ -1281,7 +1281,7 @@
         {
           "check": "events_schema_fault_event_v1",
           "status": "PASS",
-          "detail": "5 records, 0 invalid"
+          "detail": "6 records, 0 invalid"
         },
         {
           "check": "truth_schema_truth_record_v1",
