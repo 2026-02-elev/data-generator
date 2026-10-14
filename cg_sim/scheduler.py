@@ -26,7 +26,7 @@ from . import protocol as P
 from .controller import Gates, VirtualNano
 from .electrical import Plant, anchors
 from .export import JsonlWriter, NullWriter, TextWriter, dumps
-from .normalize import EdgeCollector, Timeline, parse_epoch, utc_iso
+from .normalize import EdgeCollector, Timeline, parse_epoch, utc_iso, utc_us
 from .scenario import RunSpec, rng_for
 from .sensors import TQ_VALID, Ina219Model, NanoAdcFrontEnd
 from .state import I2cFaultState, LinkFaults, SensorFaultState
@@ -185,8 +185,10 @@ class Engine:
             obs_inner = JsonlWriter(out_dir / "observations.jsonl")
             self.events_w = JsonlWriter(out_dir / "events.jsonl")
             self.uart_w = TextWriter(out_dir / "nano_uart.log") if self.emit_uart else NullWriter()
+            self.ina_w = JsonlWriter(out_dir / "ina219_raw.jsonl") if self.emit_uart else NullWriter()
         else:
             self.truth_w, obs_inner, self.events_w, self.uart_w = NullWriter(), NullWriter(), NullWriter(), NullWriter()
+            self.ina_w = NullWriter()
             for w in (self.truth_w, obs_inner, self.events_w):
                 w.keep = keep_records
         self.obs_inner = obs_inner
@@ -588,7 +590,16 @@ class Engine:
 
     def _on_ina(self, t_us: int) -> None:
         val, q = self.ina.read(self.plant.series_current(), self.i2c)
-        self.collector.on_ina219(t_us / US, t_us / US + self.i2c.delay_s, val, q)
+        t_avail = t_us / US + self.i2c.delay_s
+        self.collector.on_ina219(t_us / US, t_avail, val, q)
+        # Pi-side raw evidence, same format as the measured collector's ina219 raw log
+        sign = self.pv["ina219_sign_correction"]
+        if self.pv["ina219_present"]:  # like the measured collector: no sensor, no INA219 raw log lines
+            self.ina_w.write({"schema_version": "ina219_raw_v1", "source": "synthetic",
+                              "sampled_utc": utc_us(self.epoch, t_us / US),
+                              "available_utc": utc_us(self.epoch, t_avail),
+                              "current_a": round(val * sign, 6) if q == "VALID" and val is not None else None,
+                              "quality": q, "raw": {"register_current_a": val, "sign_correction": sign}})
         nxt = t_us + int(round(self.pv["ina219_poll_period_s"] * US))
         if nxt <= self.end_us:
             self._push(nxt, "ina")
@@ -939,6 +950,7 @@ def run_manifest(run: RunSpec, status: str, last_t: float, files: dict, wall: di
         "data_layers": {"truth.jsonl": "simulator ground truth - NOT an ML input",
                         "observations.jsonl": "normalized_sample_v1 (Pi view, 1 Hz)",
                         "events.jsonl": "fault_event_v1", "nano_uart.log": "virtual CG-UART-1.0 frames (SIMULATED DEVICE)",
+                        "ina219_raw.jsonl": "virtual Pi INA219 reads (ina219_raw_v1, written with --emit-uart)",
                         "quality_report.json": "checks and statistics"},
         "config_hash": run.config_hash, "dataset_config_hash": run.dataset_config_hash,
         "seeds": {"master_seed": run.master_seed, "run_seed": run.run_seed, "param_group": run.param_group,
@@ -978,7 +990,7 @@ def run_one(run: RunSpec, out_root: Path, emit_uart: bool | None = None) -> dict
     try:
         qr = eng.run_all()
     except BaseException:
-        for w in (eng.truth_w, eng.obs_inner, eng.events_w, eng.uart_w):
+        for w in (eng.truth_w, eng.obs_inner, eng.events_w, eng.uart_w, eng.ina_w):
             w.close()
         wall["error"] = traceback.format_exc(limit=5)
         wall["finished"] = _wall()
@@ -989,6 +1001,7 @@ def run_one(run: RunSpec, out_root: Path, emit_uart: bool | None = None) -> dict
              "events.jsonl": eng.events_w.close()}
     if eng.emit_uart:
         files["nano_uart.log"] = eng.uart_w.close()
+        files["ina219_raw.jsonl"] = eng.ina_w.close()
     qtext = dumps(qr)
     (out_dir / "quality_report.json").write_text(qtext + "\n")
     import hashlib

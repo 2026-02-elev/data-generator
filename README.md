@@ -27,7 +27,7 @@ pip install -e ".[parquet,dev]"            # Parquet export + pytest (선택)
 ## 재현 명령
 
 ```bash
-python -m pytest -q                                                    # 126 passed (펌웨어 동등성 시험 포함: ../arudino-firmware 또는 CELLGUARD_FIRMWARE_DIR 필요)
+python -m pytest -q                                                    # 128 passed (펌웨어 동등성 시험 포함: ../arudino-firmware 또는 CELLGUARD_FIRMWARE_DIR 필요)
 
 # 소량 데모 (demo_outputs/ 와 바이트 동일하게 재생성됨; manifest.operational 만 다름)
 cg-sim validate-config  --config examples/small_demo.yaml
@@ -59,6 +59,8 @@ cg-sim calibrate --input runs/full --out cal/       # 합성 입력이면 CALIBR
   observations.jsonl   normalized_sample_v1 (Pi 관점, 1 Hz; 결측은 null + MISSING, 0 채움 없음)
   events.jsonl         fault_event_v1 (REQUESTED / COMMANDED / APPLIED / OBSERVABLE / RELEASED / TRIPPED / ...)
   nano_uart.log        --emit-uart: "<t_s> <P>N|N>P> <frame>" CRC-16/CCITT-FALSE 프레임 (SIMULATED DEVICE)
+  ina219_raw.jsonl     --emit-uart: 가상 Pi 의 INA219 읽기마다 1줄 (ina219_raw_v1: sampled_utc, available_utc, current_a(부호 보정, VALID 외 null),
+                       quality, raw{register_current_a, sign_correction}) — 실측 수집기 ina219-*.jsonl 과 같은 형식. 미설치 시나리오는 빈 파일
   quality_report.json  보존식, 5Hz→1Hz 샘플 수, 결측/포화율, 전송 통계, onset 지연, 불변조건
 ```
 
@@ -112,5 +114,5 @@ TAP OPEN/STUCK/NOISE/CLEAR, ADC SAMPLE_DROP, HARNESS DISCONNECT), `AREF_FAULT`, 
 
 `t_sim_s` 는 합성·실측 모두 **실험 경과시간**(런 시작 기준)이며, 결측 텔레메트리 슬롯, RAW(CGD) 결합,
 `fault_requested`(호스트 요청만)와 이벤트 규칙은 `2026-02-elev/data-collector` 와 같다. 수집기 저장소의
-`tests/test_generator_parity.py` 가 이 저장소의 `demo_outputs` 를 실측 수집기 코드로 재처리해 비교한다
+`tests/test_generator_parity.py` 가 이 저장소의 `demo_outputs` 의 `nano_uart.log` + `ina219_raw.jsonl` 을 실측 수집기 코드로 재처리해 비교한다
 (자세한 규칙: `docs/validation_report.md` §5.2).

@@ -20,6 +20,7 @@
     "observations.jsonl": "normalized_sample_v1 (Pi view, 1 Hz)",
     "events.jsonl": "fault_event_v1",
     "nano_uart.log": "virtual CG-UART-1.0 frames (SIMULATED DEVICE)",
+    "ina219_raw.jsonl": "virtual Pi INA219 reads (ina219_raw_v1, written with --emit-uart)",
     "quality_report.json": "checks and statistics"
   },
   "config_hash": "ca4ac80c80dd775a0cf723a0d64370955917c571fe050d343469adab40da52f1",
@@ -919,23 +920,27 @@
       "records": 262,
       "sha256": "e55804d355acb59b1d7d397b3c311a3c47a5ec1cee4b53a307cf9b790ee37e4e"
     },
+    "ina219_raw.jsonl": {
+      "records": 200,
+      "sha256": "82eb8971a11187a9ac0004172359dabd4bbe0c36ecb4ed8d3087c4cd9aa2b1da"
+    },
     "quality_report.json": {
       "records": 1,
       "sha256": "853aff6b59a5d6e86a3f1f20d9723ad6bc28d59b5e8e5ac1ae93de23bd7b7897"
     }
   },
-  "content_hash": "8df2add7dfad300b9d3a44a6bfc827341125a307297b63bf38563f13110bd4d5",
+  "content_hash": "2507fe078089d377fe808aa56851f0e536ea328e8be430cb00eb3267ce29a91a",
   "operational": {
     "started": {
       "note": "non-deterministic operational metadata; excluded from content hashes",
-      "wall_clock_utc": "2026-10-14T05:55:03.308801Z",
+      "wall_clock_utc": "2026-10-14T06:15:23.101360Z",
       "python": "3.13.16",
       "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
       "numpy": "2.5.3"
     },
     "finished": {
       "note": "non-deterministic operational metadata; excluded from content hashes",
-      "wall_clock_utc": "2026-10-14T05:55:03.477684Z",
+      "wall_clock_utc": "2026-10-14T06:15:23.299610Z",
       "python": "3.13.16",
       "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
       "numpy": "2.5.3"

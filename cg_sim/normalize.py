@@ -25,6 +25,12 @@ def utc_iso(epoch: datetime, t_s: float) -> str:
     return t.strftime("%Y-%m-%dT%H:%M:%S.") + f"{t.microsecond // 1000:03d}Z"
 
 
+def utc_us(epoch: datetime, t_s: float) -> str:
+    """Microsecond RFC3339 (raw evidence logs keep sub-millisecond sample times)."""
+    t = epoch + timedelta(microseconds=int(round(t_s * 1e6)))
+    return t.strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
+
 def parse_epoch(text: str) -> datetime:
     return datetime.fromisoformat(text.replace("Z", "+00:00")).astimezone(timezone.utc)
 
@@ -203,6 +209,8 @@ class EdgeCollector:
 
     def _current_for(self, t_sample: float, t_avail: float) -> tuple:
         """Latest INA219 sample taken before the Nano sample AND already received when the Pi merges."""
+        if not self.pv["ina219_present"]:
+            return None, "INA219_UNAVAILABLE", None, None  # no sensor: the Pi never reads one
         guard = self.pv["time_guard_s"]
         best = None
         for s in reversed(self.ina):

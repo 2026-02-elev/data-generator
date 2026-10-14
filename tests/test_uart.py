@@ -142,3 +142,36 @@ def test_crc_errors_only_inside_fault_window_and_seq_wraps(demo_dataset):
             P.parse_line(frame)
         except P.ProtocolError as e:
             assert e.kind == "CRC" and any(a <= float(t) <= b for a, b in windows)
+
+
+def test_ina219_raw_log_backs_the_current_fields(demo_dataset):
+    """ina219_raw.jsonl (same format as the measured collector's ina219-*.jsonl) holds every read the
+    virtual Pi made; each observation's current is one of those reads, already available at CGT receipt."""
+    run = demo_dataset / "N-02_demo_normal_charge__r00"
+    reads = [json.loads(l) for l in open(run / "ina219_raw.jsonl")]
+    assert reads and all(r["schema_version"] == "ina219_raw_v1" for r in reads)
+    assert all(r["available_utc"] >= r["sampled_utc"] for r in reads)
+    assert all((r["current_a"] is None) == (r["quality"] != "VALID") for r in reads)
+    by_time = {r["sampled_utc"][:23]: r for r in reads}  # observations carry ms resolution
+    used = 0
+    for o in map(json.loads, open(run / "observations.jsonl")):
+        if o["current_quality"] == "VALID":
+            r = by_time[o["ina219_sampled_utc"][:23]]
+            assert r["current_a"] == o["pack_current_a"] and r["available_utc"][:23] <= o["pi_received_utc"][:23]
+            used += 1
+    assert used > 0
+
+
+def test_no_ina219_means_no_reads_and_unavailable(tmp_path):
+    from cg_sim.scenario import expand_runs
+    from cg_sim.scheduler import generate_dataset
+    from conftest import base_cfg
+
+    cfg = base_cfg(scenarios=[{"id": "C-03x_ina_absent", "duration_s": 5, "params": {"ina219_present": False},
+                               "actions": [{"t_s": 0, "type": "ARM"}]}])
+    generate_dataset(expand_runs(cfg), tmp_path, emit_uart=True, log=lambda *_: None)
+    run = next(p for p in tmp_path.iterdir() if p.is_dir())
+    assert (run / "ina219_raw.jsonl").read_text() == ""
+    obs = [json.loads(l) for l in open(run / "observations.jsonl")]
+    assert {o["current_quality"] for o in obs} == {"INA219_UNAVAILABLE"}
+    assert all(o["pack_current_a"] is None and o["ina219_sampled_utc"] is None for o in obs)
