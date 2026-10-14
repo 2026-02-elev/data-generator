@@ -1,0 +1,10 @@
+run_id                               family domain                       dur_s    obs  miss%  Tsat% Imiss% events trips
+C-01_demo_uart_errors__r00           C-01   hardware_compatible_model       40     41   19.5   80.5    2.4     21 -
+C-02_demo_heartbeat_loss__r00        C-02   hardware_compatible_model       40     41   19.5   80.5    2.4     18 HEARTBEAT_TIMEOUT
+F-01_demo_esr_cell2__r00             F-01   hardware_compatible_model       30     31    0.0  100.0    3.2     21 -
+F-03_demo_leak_cell1__r00            F-03   hardware_compatible_model      120    121    0.0  100.0    0.8     10 -
+F-04_demo_heat_simulation_only__r00  F-04   simulation_only                120    121    0.0    0.0    0.8      9 -
+N-02_demo_normal_charge__r00         N-02   hardware_compatible_model      100    101    0.0  100.0    1.0      8 -
+N-03_demo_normal_discharge__r00      N-03   hardware_compatible_model       30     31    0.0  100.0    3.2      8 -
+S-01_demo_adc_anomaly__r00           S-01   hardware_compatible_model       60     61    0.0   98.4    1.6     30 STALE_SAMPLE,ADC_SATURATED
+S-02_demo_ntc_cold_vs_open__r00      S-02   hardware_compatible_model       40     41    0.0  100.0    2.4      5 -

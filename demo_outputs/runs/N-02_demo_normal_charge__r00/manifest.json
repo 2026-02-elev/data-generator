@@ -1,0 +1,923 @@
+{
+  "schema_version": "cg_sim_run_manifest_v1",
+  "status": "complete",
+  "last_success_t_sim_s": 100.0,
+  "run_id": "N-02_demo_normal_charge__r00",
+  "scenario_id": "N-02_demo_normal_charge",
+  "family": "N-02",
+  "class_label": "normal",
+  "repeat_index": 0,
+  "description": "Normal charge to the 4.80V stop (no auto restart)",
+  "scenario_domain": "hardware_compatible_model",
+  "hardware_operable": true,
+  "simulation_only": false,
+  "source": "synthetic",
+  "generator_version": "0.1.0",
+  "protocol_version": "1.0",
+  "firmware_behaviour_emulated": "0.1.0",
+  "data_layers": {
+    "truth.jsonl": "simulator ground truth - NOT an ML input",
+    "observations.jsonl": "normalized_sample_v1 (Pi view, 1 Hz)",
+    "events.jsonl": "fault_event_v1",
+    "nano_uart.log": "virtual CG-UART-1.0 frames (SIMULATED DEVICE)",
+    "quality_report.json": "checks and statistics"
+  },
+  "config_hash": "2438182b0fc3bcc9877d3f9feb43ff0e21a45d3520eb0d56fb4caa008c41171b",
+  "dataset_config_hash": "cbc514f8c4f23dfe86c45283b677ad3c669d96ee9d03256da30c7bb9e3e79a5b",
+  "seeds": {
+    "master_seed": 20261014,
+    "run_seed": 6786907750312009374,
+    "param_group": "N-02_demo_normal_charge:ge3250dac",
+    "streams": [
+      "adc",
+      "ina219",
+      "uart_n2p",
+      "uart_p2n",
+      "params",
+      "initial_conditions"
+    ],
+    "derivation": "sha256('cg_sim|master|scenario_id|repeat') -> 63 bit; streams sha256(run_seed|name)"
+  },
+  "duration_s": 100.0,
+  "physics_dt_s": 0.02,
+  "sample_period_s": 0.2,
+  "telemetry_period_s": 1.0,
+  "truth_period_s": 1.0,
+  "fixed_epoch_utc": "2026-10-14T00:00:00Z",
+  "device_id": "cg-sim-001",
+  "pack_id": "pack-01",
+  "split": "in_distribution",
+  "tags": [],
+  "dataset_options": {
+    "split_fractions": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "deployment_normal_share": 0.95,
+    "label_transition_window_s": 1.0
+  },
+  "virtual_model_mapping_assumed": true,
+  "virtual_heater_safety_model_enabled": false,
+  "physical_harness_verified": false,
+  "physical_fault_verified": false,
+  "hardware_authorization": "NONE - synthetic model output; does not authorise any hardware operation",
+  "parameters": {
+    "adc_bits": {
+      "value": 10,
+      "unit": "bit",
+      "source_level": "DATASHEET",
+      "source_note": "ATmega328P 10-bit ADC"
+    },
+    "adc_noise_counts": {
+      "value": 0.5,
+      "unit": "LSB",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Gaussian noise sigma per conversion"
+    },
+    "adc_oversample": {
+      "value": 4,
+      "unit": "-",
+      "source_level": "INTENT",
+      "source_note": "Firmware averages 4 conversions per channel per 5Hz sample"
+    },
+    "adc_saturation_raw": {
+      "value": 1020,
+      "unit": "LSB",
+      "source_level": "INTENT",
+      "source_note": "raw >= this is saturated (protocol 5.1)"
+    },
+    "ambient_c": {
+      "value": 22.0,
+      "unit": "degC",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Ambient temperature"
+    },
+    "aref_actual_v": {
+      "value": 2.5,
+      "unit": "V",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "True reference output in the virtual rig"
+    },
+    "aref_v": {
+      "value": 2.5,
+      "unit": "V",
+      "source_level": "DATASHEET",
+      "source_note": "REF3025 nominal 2.5V used by firmware conversion"
+    },
+    "bandgap_v": {
+      "value": 1.1,
+      "unit": "V",
+      "source_level": "DATASHEET",
+      "source_note": "ATmega328P internal bandgap (AREF health indicator)"
+    },
+    "bandgap_valid_max": {
+      "value": 540,
+      "unit": "LSB",
+      "source_level": "INTENT",
+      "source_note": "Bandgap raw window upper bound"
+    },
+    "bandgap_valid_min": {
+      "value": 380,
+      "unit": "LSB",
+      "source_level": "INTENT",
+      "source_note": "Bandgap raw window lower bound"
+    },
+    "basic_esr_ohm": {
+      "value": [
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "unit": "ohm",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Cell own ESR + leads; unknown initial guess"
+    },
+    "bleed_resistance_ohm": {
+      "value": [
+        1000.0,
+        1000.0,
+        1000.0,
+        1000.0
+      ],
+      "unit": "ohm",
+      "source_level": "NETLIST",
+      "source_note": "R2 1k permanently across each U1"
+    },
+    "boot_delay_s": {
+      "value": 0.5,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Nano reboot time (outputs off)"
+    },
+    "capacitance_f": {
+      "value": [
+        5.0,
+        5.0,
+        5.0,
+        5.0
+      ],
+      "unit": "F",
+      "source_level": "INTENT",
+      "source_note": "Ordered DRL 2.7V 5F part (INTENT); PCB1 netlist text says 4.7F (see capacitance_netlist_f). Not measured."
+    },
+    "capacitance_netlist_f": {
+      "value": 4.7,
+      "unit": "F",
+      "source_level": "NETLIST",
+      "source_note": "PCB1 netlist U1 value text '4.7F' (reference only)"
+    },
+    "cell_coupling_w_per_k": {
+      "value": 0.01,
+      "unit": "W/K",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Adjacent cell thermal coupling"
+    },
+    "cell_rated_v": {
+      "value": 2.7,
+      "unit": "V",
+      "source_level": "DATASHEET",
+      "source_note": "Per-cell maximum rating; NOT a charge target"
+    },
+    "charge_noresp_min_rise_v": {
+      "value": 0.1,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "Required pack rise within the window"
+    },
+    "charge_noresp_pack_v": {
+      "value": 1.0,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "CHARGE_NO_RESPONSE armed only if pack < this at MOS on"
+    },
+    "charge_noresp_window_s": {
+      "value": 3.0,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "CHARGE_NO_RESPONSE observation window"
+    },
+    "charge_resistance_ohm": {
+      "value": 22.0,
+      "unit": "ohm",
+      "source_level": "INTENT",
+      "source_note": "R17_1 planned 22R 5W; netlist says 10R; unverified"
+    },
+    "charge_resistor_variant": {
+      "value": "intent_22ohm",
+      "unit": "-",
+      "source_level": "INTENT",
+      "source_note": "intent_22ohm (planned R17=22R 5W) or netlist_10ohm (PCB2 netlist R17_1=10R)"
+    },
+    "deadtime_s": {
+      "value": 0.2,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "Charge<->discharge dead time (firmware safety_states.md 3)"
+    },
+    "discharge_resistance_ohm": {
+      "value": 10.0,
+      "unit": "ohm",
+      "source_level": "NETLIST",
+      "source_note": "R21_1 10R 10W discharge load"
+    },
+    "discharge_stop_cell_v": {
+      "value": 0.35,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "Discharge stop"
+    },
+    "esr_relay_delay_s": {
+      "value": 0.01,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "RLY1 operate/release delay"
+    },
+    "esr_relay_stuck": {
+      "value": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "none | open | closed (virtual relay failure)"
+    },
+    "esr_resistor_heat_fraction": {
+      "value": 0.1,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Fraction of R1 dissipation reaching the cell node"
+    },
+    "g_opto": {
+      "value": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "PC817 effective conduction 0..1; 1 = IDEAL UPPER BOUND, uncalibrated"
+    },
+    "h4_power_path_closed": {
+      "value": true,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "External INA219 VIN+/VIN- inserted in H4 power path"
+    },
+    "heartbeat_timeout_s": {
+      "value": 5.0,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "Heartbeat timeout in ARMED/ACTIVE"
+    },
+    "heat_soft_off_c": {
+      "value": 52.0,
+      "unit": "degC",
+      "source_level": "INTENT",
+      "source_note": "Heater soft stop (VALID temperature only)"
+    },
+    "heater_command_lag_s": {
+      "value": 0.0,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Heater PWM command lag"
+    },
+    "heater_coupling_eta": {
+      "value": [
+        0.8,
+        0.8,
+        0.8,
+        0.8
+      ],
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Fraction of R5 heat reaching the cell node"
+    },
+    "heater_max_pwm": {
+      "value": 128,
+      "unit": "-",
+      "source_level": "INTENT",
+      "source_note": "PWM upper limit (firmware); larger -> ERR,CONCURRENCY"
+    },
+    "heater_resistance_ohm": {
+      "value": 47.0,
+      "unit": "ohm",
+      "source_level": "NETLIST",
+      "source_note": "R5 47R 2W heater fed from +5V_Cell (not from the cell)"
+    },
+    "host_ping_period_s": {
+      "value": 1.0,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "Pi PING period while ARMED"
+    },
+    "host_poll_raw": {
+      "value": true,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Pi requests RAW after each CGT to fill nano_adc_*_raw"
+    },
+    "host_resync_on_reconnect": {
+      "value": true,
+      "unit": "-",
+      "source_level": "INTENT",
+      "source_note": "Pi sends SYNC after link restore / Nano BOOT"
+    },
+    "ina219_gain_error": {
+      "value": 0.0,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Shunt / calibration gain error"
+    },
+    "ina219_install_sign": {
+      "value": 1,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "+1: shunt orientation reads charge as positive"
+    },
+    "ina219_lsb_a": {
+      "value": 0.0001,
+      "unit": "A",
+      "source_level": "DATASHEET",
+      "source_note": "Current LSB for 0.1R shunt calibration"
+    },
+    "ina219_max_age_s": {
+      "value": 0.5,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Older INA219 samples are not joined (MISSING)"
+    },
+    "ina219_noise_a": {
+      "value": 0.0005,
+      "unit": "A",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "INA219 reading noise sigma"
+    },
+    "ina219_offset_a": {
+      "value": 0.0,
+      "unit": "A",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Offset"
+    },
+    "ina219_poll_period_s": {
+      "value": 0.2,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Pi I2C polling period"
+    },
+    "ina219_poll_phase_s": {
+      "value": 0.15,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Pi I2C polling phase"
+    },
+    "ina219_present": {
+      "value": true,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "External INA219 on Pi I2C (module not in BOM)"
+    },
+    "ina219_range_a": {
+      "value": 3.2,
+      "unit": "A",
+      "source_level": "DATASHEET",
+      "source_note": "PGA /8 with 0.1R shunt"
+    },
+    "ina219_sign_correction": {
+      "value": 1,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Sign applied by the normalisation layer"
+    },
+    "initial_temperature_c": {
+      "value": [
+        22.0,
+        22.0,
+        22.0,
+        22.0
+      ],
+      "unit": "degC",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Initial cell surface temperature"
+    },
+    "initial_voltage_v": {
+      "value": [
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "unit": "V",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Initial internal capacitor voltage (scenario choice)"
+    },
+    "injected_esr_ohm": {
+      "value": [
+        0.47,
+        0.47,
+        0.47,
+        0.47
+      ],
+      "unit": "ohm",
+      "source_level": "NETLIST",
+      "source_note": "R1 0.47R 1W inserted/bypassed by RLY1"
+    },
+    "internal_leak_resistance_ohm": {
+      "value": null,
+      "unit": "ohm",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Supercap self-leakage; None = disabled (not double counted with R2)"
+    },
+    "leakage_fault_resistance_ohm": {
+      "value": [
+        220.0,
+        220.0,
+        220.0,
+        220.0
+      ],
+      "unit": "ohm",
+      "source_level": "NETLIST",
+      "source_note": "R3 220R switched by PC817 (U2)"
+    },
+    "max_charge_s": {
+      "value": 900.0,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "Charge timeout (firmware)"
+    },
+    "max_discharge_s": {
+      "value": 900.0,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "Discharge timeout (firmware)"
+    },
+    "max_esr_concurrent": {
+      "value": 4,
+      "unit": "-",
+      "source_level": "INTENT",
+      "source_note": "Simultaneous ESR channels (firmware: no extra limit)"
+    },
+    "max_esr_s": {
+      "value": 600.0,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "ESR injection maximum duration per cell (firmware)"
+    },
+    "max_heat_concurrent": {
+      "value": 1,
+      "unit": "-",
+      "source_level": "INTENT",
+      "source_note": "Simultaneous heaters (firmware)"
+    },
+    "max_heat_s": {
+      "value": 300.0,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "HEAT maximum duration; PWM changes do not extend it"
+    },
+    "max_leak_concurrent": {
+      "value": 2,
+      "unit": "-",
+      "source_level": "INTENT",
+      "source_note": "Simultaneous LEAK cells (firmware)"
+    },
+    "max_leak_s": {
+      "value": 1800.0,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "LEAK injection maximum duration per cell (firmware)"
+    },
+    "mos_delay_s": {
+      "value": 0.0,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Q3/Q4 switching delay"
+    },
+    "mos_resistance_ohm": {
+      "value": 0.0,
+      "unit": "ohm",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Q3/Q4 Rds(on); ignored by default"
+    },
+    "nano_clock_ppm": {
+      "value": 0.0,
+      "unit": "ppm",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Nano millis() clock error"
+    },
+    "normal_stop_cell_v": {
+      "value": 1.6,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "Normal per-cell charge stop"
+    },
+    "normal_stop_pack_v": {
+      "value": 4.8,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "Normal charge stop, no auto restart"
+    },
+    "ntc_beta_k": {
+      "value": 3950.0,
+      "unit": "K",
+      "source_level": "DATASHEET",
+      "source_note": "MF52A103F3950 beta"
+    },
+    "ntc_lag_s": {
+      "value": 10.0,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "NTC node first-order lag vs cell node"
+    },
+    "ntc_pullup_ohm": {
+      "value": 10000.0,
+      "unit": "ohm",
+      "source_level": "NETLIST",
+      "source_note": "R7 10k from +5V_Cell"
+    },
+    "ntc_r25_ohm": {
+      "value": 10000.0,
+      "unit": "ohm",
+      "source_level": "DATASHEET",
+      "source_note": "MF52A103F3950 R25"
+    },
+    "ntc_short_raw": {
+      "value": 5,
+      "unit": "LSB",
+      "source_level": "INTENT",
+      "source_note": "raw <= this is SHORT_OR_LOW"
+    },
+    "opto_ctr": {
+      "value": 0.5,
+      "unit": "-",
+      "source_level": "DATASHEET",
+      "source_note": "PC817C CTR lower bound (only used by ctr_limited)"
+    },
+    "opto_delay_s": {
+      "value": 0.0,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "PC817 switching delay"
+    },
+    "opto_fail_open": {
+      "value": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Virtual PC817 never conducts"
+    },
+    "opto_led_current_a": {
+      "value": 0.0115,
+      "unit": "A",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "(5V-1.2V)/R4 330R approximate LED current"
+    },
+    "opto_model": {
+      "value": "ideal",
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "ideal (g_opto scaling) or ctr_limited (LED current x CTR limit)"
+    },
+    "opto_vce_sat_v": {
+      "value": 0.0,
+      "unit": "V",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Phototransistor saturation voltage (ideal 0)"
+    },
+    "pack_near_zero_v": {
+      "value": 0.05,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "PACK_NEAR_ZERO warning threshold"
+    },
+    "pack_relay_delay_s": {
+      "value": 0.01,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "RLY2 operate/release delay"
+    },
+    "rearm_temp_c": {
+      "value": 45.0,
+      "unit": "degC",
+      "source_level": "INTENT",
+      "source_note": "RESET allowed only below this (VALID temps)"
+    },
+    "relay_contact_resistance_ohm": {
+      "value": 0.0,
+      "unit": "ohm",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "RLY2 contact resistance; ignored by default"
+    },
+    "relay_settle_s": {
+      "value": 0.05,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "Relay ON -> 50ms -> MOS ON; MOS OFF -> 50ms -> relay OFF"
+    },
+    "revised_divider_ratio": {
+      "value": 0.5,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Only for sensor_revision=revised_divider_2p5v"
+    },
+    "self_heating_enabled": {
+      "value": true,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Include I^2*R_esr self heating"
+    },
+    "self_test_samples": {
+      "value": 2,
+      "unit": "-",
+      "source_level": "INTENT",
+      "source_note": "5 Hz samples spent in SELF_TEST after boot"
+    },
+    "sensor_revision": {
+      "value": "original_direct_2p5v_aref",
+      "unit": "-",
+      "source_level": "NETLIST",
+      "source_note": "original_direct_2p5v_aref (as built: saturates <= ~25C) or revised_divider_2p5v (virtual only)"
+    },
+    "shunt_resistance_ohm": {
+      "value": 0.1,
+      "unit": "ohm",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "External INA219 shunt (typical R100 breakout); module not in BOM"
+    },
+    "simulate_sensor_noise": {
+      "value": true,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "False sets all sensor noise to zero"
+    },
+    "stale_periods": {
+      "value": 2,
+      "unit": "-",
+      "source_level": "INTENT",
+      "source_note": "Missing samples before STALE"
+    },
+    "stale_trip_s": {
+      "value": 0.6,
+      "unit": "s",
+      "source_level": "INTENT",
+      "source_note": "ARMED/ACTIVE sample gap > this -> TRIP STALE_SAMPLE"
+    },
+    "tap_bottom_ohm": {
+      "value": [
+        43000.0,
+        43000.0,
+        43000.0,
+        43000.0
+      ],
+      "unit": "ohm",
+      "source_level": "NETLIST",
+      "source_note": "R24/R27/R26/R25 43k ADC->GND"
+    },
+    "tap_gain_error": {
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Per-channel gain error (fraction)"
+    },
+    "tap_inversion_margin_v": {
+      "value": 0.05,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "tap[i] < tap[i-1] - margin => TAP_INVERSION"
+    },
+    "tap_offset_v": {
+      "value": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "unit": "V",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Per-channel offset referred to tap voltage"
+    },
+    "tap_step_drop_v": {
+      "value": 0.3,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "TAP_STEP: any tap falling more than this in 200 ms while charging"
+    },
+    "tap_top_ohm": {
+      "value": [
+        47000.0,
+        47000.0,
+        47000.0,
+        47000.0
+      ],
+      "unit": "ohm",
+      "source_level": "NETLIST",
+      "source_note": "R10/R9/R12/R11 47k tap->ADC"
+    },
+    "telemetry_seq_start": {
+      "value": 0,
+      "unit": "-",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Initial CGT seq (set near 65535 to exercise wrap)"
+    },
+    "thermal_capacitance_j_per_k": {
+      "value": [
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ],
+      "unit": "J/K",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Cell + board lumped heat capacity (guess)"
+    },
+    "thermal_resistance_k_per_w": {
+      "value": [
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ],
+      "unit": "K/W",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Cell-to-ambient thermal resistance (guess)"
+    },
+    "time_guard_s": {
+      "value": 0.005,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "INA219 sample must be at least this older than the Nano sample"
+    },
+    "trip_cell_v": {
+      "value": 1.7,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "Cell OV software trip latch"
+    },
+    "trip_pack_v": {
+      "value": 5.05,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "Pack OV software trip latch"
+    },
+    "trip_temp_c": {
+      "value": 60.0,
+      "unit": "degC",
+      "source_level": "INTENT",
+      "source_note": "Over-temperature trip (VALID temperature only)"
+    },
+    "uart_baud": {
+      "value": 115200,
+      "unit": "baud",
+      "source_level": "INTENT",
+      "source_note": "115200 8N1"
+    },
+    "uart_latency_jitter_s": {
+      "value": 0.002,
+      "unit": "s",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Pi-side receive scheduling jitter (uniform 0..x)"
+    },
+    "v_supply_v": {
+      "value": 5.0,
+      "unit": "V",
+      "source_level": "INTENT",
+      "source_note": "+5V_Cell from MP1584 U6; output not yet measured"
+    },
+    "wire_resistance_ohm": {
+      "value": 0.0,
+      "unit": "ohm",
+      "source_level": "MODEL_ASSUMPTION",
+      "source_note": "Harness/trace resistance; ignored by default"
+    }
+  },
+  "sampled_params": {},
+  "assumptions": [
+    "C/ESR/thermal/INA219/PC817 values are initial simulation assumptions, not measurements",
+    "The virtual controller is separate from hardware authorization",
+    "Cell harness pairing (H5/H6/H3/H2 <-> H_/H8/H7/H1) and relay NO/NC contacts are unverified",
+    "g_opto=1 is an ideal upper bound for the PC817 leak path",
+    "relay contact mapping (NO/NC) of RLY1/RLY2 is unverified"
+  ],
+  "topology": [
+    {
+      "cell_id": 1,
+      "two_pin": "H5_1",
+      "eight_pin": "H_1",
+      "tap_adc": "A0",
+      "ntc_adc": "A4",
+      "heater_pin": "D5",
+      "esr_595_bit": 3,
+      "leak_595_bit": 7
+    },
+    {
+      "cell_id": 2,
+      "two_pin": "H6_1",
+      "eight_pin": "H8_1",
+      "tap_adc": "A1",
+      "ntc_adc": "A5",
+      "heater_pin": "D11",
+      "esr_595_bit": 2,
+      "leak_595_bit": 6
+    },
+    {
+      "cell_id": 3,
+      "two_pin": "H3_1",
+      "eight_pin": "H7_1",
+      "tap_adc": "A2",
+      "ntc_adc": "A6",
+      "heater_pin": "D6",
+      "esr_595_bit": 1,
+      "leak_595_bit": 5
+    },
+    {
+      "cell_id": 4,
+      "two_pin": "H2_1",
+      "eight_pin": "H1_1",
+      "tap_adc": "A3",
+      "ntc_adc": "A7",
+      "heater_pin": "D3",
+      "esr_595_bit": 0,
+      "leak_595_bit": 4
+    }
+  ],
+  "hand_check_anchors": {
+    "c_equivalent_f": 1.25,
+    "tau_bleed_s": [
+      5000.0,
+      5000.0,
+      5000.0,
+      5000.0
+    ],
+    "tau_charge_s": 27.5,
+    "i_charge_initial_a": 0.22727272727272727,
+    "p_charge_resistor_initial_w": 1.1363636363636362,
+    "i_discharge_at_4v8_a": -0.48,
+    "p_discharge_at_4v8_w": 2.304,
+    "p_heater_full_w": 0.5319148936170213,
+    "i_bleed_at_1v2_a": 0.0012,
+    "i_leak_extra_at_1v2_a": 0.005454545454545454
+  },
+  "actions": [
+    {
+      "t_s": 0,
+      "type": "ARM"
+    },
+    {
+      "t_s": 1,
+      "type": "CHARGE",
+      "enable": true
+    }
+  ],
+  "files": {
+    "truth.jsonl": {
+      "records": 101,
+      "sha256": "1b42f9de1d6458e4b1df0fb315fe580c12eedba70ae7885491703556982c77eb"
+    },
+    "observations.jsonl": {
+      "records": 101,
+      "sha256": "e1c8517d65143c0359f79ab1d127730a1c99a0edfd974754585f0b92761f8475"
+    },
+    "events.jsonl": {
+      "records": 8,
+      "sha256": "f18206eac060c7074335848df64dfa1ca7b000951809ec1ed08a363ef360ecca"
+    },
+    "nano_uart.log": {
+      "records": 721,
+      "sha256": "6aa2ca1b0ce58c53d040ba95573eb71bbc657a7847e1f5f86c71489f8a2ee366"
+    },
+    "quality_report.json": {
+      "records": 1,
+      "sha256": "919ccc4c850e430ae6495116b54e40ba2752992253e69df28ffbad0ea5e881d0"
+    }
+  },
+  "content_hash": "5eabf813fdb756f370ffe9e91d1aef92f690cc3aaa754b915df657de191a945b",
+  "operational": {
+    "started": {
+      "note": "non-deterministic operational metadata; excluded from content hashes",
+      "wall_clock_utc": "2026-10-14T04:55:58.642861Z",
+      "python": "3.13.16",
+      "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
+      "numpy": "2.5.3"
+    },
+    "finished": {
+      "note": "non-deterministic operational metadata; excluded from content hashes",
+      "wall_clock_utc": "2026-10-14T04:55:59.086224Z",
+      "python": "3.13.16",
+      "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
+      "numpy": "2.5.3"
+    }
+  }
+}

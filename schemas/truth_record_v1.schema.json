@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cellguard.local/schemas/truth_record_v1.schema.json",
+  "title": "CellGuard simulator ground truth record v1 (NOT an ML input)",
+  "description": "Latent simulator state. Never copy these fields into observation records; use only as targets (prefixed target_) or for simulation accuracy checks.",
+  "type": "object",
+  "required": ["schema_version", "source", "run_id", "scenario_id", "t_sim_s", "timestamp_utc", "v_cap_internal_v",
+    "v_tap_terminal_v", "cell_temp_true_c", "ntc_node_temp_true_c", "i_pack_true_a", "i_bleed_a", "i_leak_extra_a",
+    "i_cap_a", "effective_esr_ohm", "modeled_switch_state", "p_heater_w", "target_esr_mask", "target_leak_mask",
+    "target_heat_mask", "target_class", "label_ambiguous"],
+  "properties": {
+    "schema_version": {"const": "truth_record_v1"},
+    "source": {"const": "synthetic"},
+    "run_id": {"type": "string", "minLength": 1},
+    "scenario_id": {"type": "string", "minLength": 1},
+    "t_sim_s": {"type": "number", "minimum": 0},
+    "timestamp_utc": {"type": "string", "format": "date-time"},
+    "v_cap_internal_v": {"$ref": "#/$defs/nonneg4"},
+    "v_tap_terminal_v": {"$ref": "#/$defs/num4"},
+    "v_pack_terminal_v": {"type": "number"},
+    "cell_temp_true_c": {"$ref": "#/$defs/num4"},
+    "ntc_node_temp_true_c": {"$ref": "#/$defs/num4"},
+    "i_pack_true_a": {"type": "number"},
+    "i_bleed_a": {"$ref": "#/$defs/nonneg4"},
+    "i_leak_extra_a": {"$ref": "#/$defs/nonneg4"},
+    "i_internal_leak_a": {"$ref": "#/$defs/nonneg4"},
+    "i_cap_a": {"$ref": "#/$defs/num4"},
+    "effective_esr_ohm": {"$ref": "#/$defs/nonneg4"},
+    "p_heater_w": {"$ref": "#/$defs/nonneg4"},
+    "modeled_switch_state": {
+      "type": "object",
+      "required": ["charge_mos", "discharge_mos", "pack_relay_closed", "esr_inserted_mask", "leak_conducting_mask", "heater_duty"],
+      "properties": {
+        "charge_mos": {"type": "boolean"}, "discharge_mos": {"type": "boolean"}, "pack_relay_closed": {"type": "boolean"},
+        "esr_inserted_mask": {"type": "integer", "minimum": 0, "maximum": 15},
+        "leak_conducting_mask": {"type": "integer", "minimum": 0, "maximum": 15},
+        "heater_duty": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "minimum": 0, "maximum": 1}}
+      }
+    },
+    "target_esr_mask": {"type": "integer", "minimum": 0, "maximum": 15},
+    "target_leak_mask": {"type": "integer", "minimum": 0, "maximum": 15},
+    "target_heat_mask": {"type": "integer", "minimum": 0, "maximum": 15},
+    "target_class": {"enum": ["normal", "ESR", "LEAK", "HEAT", "multi_fault", "sensor_fault", "transport_fault", "i2c_fault"]},
+    "label_ambiguous": {"type": "boolean"}
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "num4": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+    "nonneg4": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "minimum": 0}}
+  }
+}

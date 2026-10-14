@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cellguard.local/schemas/run_manifest_v1.schema.json",
+  "title": "CellGuard synthetic run manifest v1",
+  "type": "object",
+  "required": ["schema_version", "status", "last_success_t_sim_s", "run_id", "scenario_id", "scenario_domain",
+    "hardware_operable", "source", "generator_version", "config_hash", "seeds", "parameters", "files",
+    "physical_harness_verified", "physical_fault_verified", "operational"],
+  "properties": {
+    "schema_version": {"const": "cg_sim_run_manifest_v1"},
+    "status": {"enum": ["complete", "incomplete"]},
+    "last_success_t_sim_s": {"type": "number", "minimum": 0},
+    "source": {"const": "synthetic"},
+    "scenario_domain": {"enum": ["hardware_compatible_model", "simulation_only", "simulation_only_boundary"]},
+    "hardware_operable": {"type": "boolean"},
+    "physical_harness_verified": {"const": false},
+    "physical_fault_verified": {"const": false},
+    "config_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "seeds": {"type": "object", "required": ["master_seed", "run_seed"]},
+    "parameters": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "unit", "source_level", "source_note"],
+        "properties": {"source_level": {"enum": ["NETLIST", "INTENT", "DATASHEET", "MODEL_ASSUMPTION", "CALIBRATED"]}},
+        "if": {"properties": {"source_level": {"const": "CALIBRATED"}}},
+        "then": {"required": ["calibration_run_id", "calibration_data_sha256", "calibration_report"]}
+      }
+    },
+    "files": {"type": "object"},
+    "operational": {"type": "object"}
+  },
+  "allOf": [
+    {"if": {"properties": {"scenario_domain": {"enum": ["simulation_only", "simulation_only_boundary"]}}},
+     "then": {"properties": {"hardware_operable": {"const": false}}}}
+  ],
+  "additionalProperties": true
+}

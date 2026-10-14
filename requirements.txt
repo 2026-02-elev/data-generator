@@ -1,0 +1,5 @@
+# Author: Yongho Ahn <nanhosoft@gmail.com>
+# Versions the test suite was run with (Python 3.13.16, Linux x86_64)
+numpy==2.5.3
+PyYAML==6.0.1
+jsonschema==4.26.0

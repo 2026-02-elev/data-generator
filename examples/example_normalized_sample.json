@@ -1,0 +1,58 @@
+{
+  "schema_version": "normalized_sample_v1",
+  "source": "synthetic",
+  "device_id": "cg-sim-001",
+  "pack_id": "pack-01",
+  "run_id": "demo-001",
+  "scenario_id": "N-02_normal_charge",
+  "timestamp_utc": "2026-10-14T00:00:05Z",
+  "t_sim_s": 5.0,
+  "cell_voltage_v": [
+    0.61,
+    0.61,
+    0.61,
+    0.61
+  ],
+  "cumulative_tap_voltage_v": [
+    0.61,
+    1.22,
+    1.83,
+    2.44
+  ],
+  "cell_temperature_c": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "temperature_quality": [
+    "SATURATED_OR_OPEN",
+    "SATURATED_OR_OPEN",
+    "SATURATED_OR_OPEN",
+    "SATURATED_OR_OPEN"
+  ],
+  "pack_current_a": 0.11,
+  "current_quality": "VALID",
+  "charge_commanded": true,
+  "discharge_commanded": false,
+  "pack_relay_commanded": true,
+  "esr_command_mask": 0,
+  "leak_command_mask": 0,
+  "heater_pwm_command": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "trip_reason": "NONE",
+  "controller_state": "ACTIVE",
+  "voltage_quality": "VALID",
+  "fault_requested": null,
+  "fault_modeled_applied": null,
+  "physical_fault_verified": false,
+  "physical_harness_verified": false,
+  "calibration_id": null,
+  "generator_version": "0.1.0",
+  "seed": 20261014,
+  "config_hash": "example-not-real-hash"
+}

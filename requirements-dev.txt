@@ -1,0 +1,6 @@
+# Author: Yongho Ahn <nanhosoft@gmail.com>
+-r requirements.txt
+pytest==9.1.1
+# optional Parquet export (tests skip gracefully without it)
+pyarrow==26.0.0
+pandas==3.0.5

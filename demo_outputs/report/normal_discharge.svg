@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="680" viewBox="0 0 760 680" font-family="system-ui,-apple-system,Segoe UI,sans-serif" role="img" aria-label="N-03_demo_normal_discharge__r00: pack voltage, current and R21 power">
+<rect width="760" height="680" fill="#fcfcfb"/>
+<text x="70" y="22" font-size="15" font-weight="600" fill="#0b0b0b">N-03_demo_normal_discharge__r00: pack voltage, current and R21 power</text>
+<text x="70" y="38" font-size="11" fill="#52514e">synthetic; truth dashed, Pi observation solid; gaps = missing samples</text>
+<line x1="70" x2="610" y1="187.4" y2="187.4" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="191.4" font-size="10" text-anchor="end" fill="#52514e">2</text>
+<line x1="70" x2="610" y1="144.0" y2="144.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="148.0" font-size="10" text-anchor="end" fill="#52514e">3</text>
+<line x1="70" x2="610" y1="100.6" y2="100.6" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="104.6" font-size="10" text-anchor="end" fill="#52514e">4</text>
+<line x1="70" x2="610" y1="57.2" y2="57.2" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="61.2" font-size="10" text-anchor="end" fill="#52514e">5</text>
+<text x="14" y="139" font-size="11" fill="#52514e" transform="rotate(-90 14 139)" text-anchor="middle">pack [V]</text>
+<line x1="70" x2="610" y1="224" y2="224" stroke="#52514e" stroke-width="1"/>
+<polyline points="70.0,65.7 88.0,65.9 106.0,84.3 124.0,98.5 142.0,111.9 160.0,123.9 178.0,135.2 196.0,145.6 214.0,155.5 232.0,164.1 250.0,172.3 268.0,180.1 286.0,187.0 304.0,193.7 322.0,199.5 340.0,205.3 358.0,210.3 376.0,212.2 394.0,212.0 412.0,212.2 430.0,212.0 448.0,212.2 466.0,212.2 484.0,212.0 502.0,212.2 520.0,212.2 538.0,212.2 556.0,212.2 574.0,212.2 592.0,212.2 610.0,212.2" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70.0,65.9 88.0,65.9 106.0,80.7 124.0,95.2 142.0,108.6 160.0,121.0 178.0,132.5 196.0,143.1 214.0,152.9 232.0,162.0 250.0,170.4 268.0,178.2 286.0,185.4 304.0,192.0 322.0,198.2 340.0,203.9 358.0,209.1 376.0,212.1 394.0,212.1 412.0,212.1 430.0,212.2 448.0,212.2 466.0,212.2 484.0,212.2 502.0,212.2 520.0,212.2 538.0,212.2 556.0,212.2 574.0,212.3 592.0,212.3 610.0,212.3" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="616" x2="630" y1="207.0" y2="207.0" stroke="#2a78d6" stroke-width="2"/>
+<text x="634" y="211.0" font-size="10" fill="#0b0b0b">observed (ADC taps)</text>
+<line x1="616" x2="630" y1="220.0" y2="220.0" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="634" y="224.0" font-size="10" fill="#0b0b0b">truth sum v_cap</text>
+<line x1="70" x2="610" y1="399.0" y2="399.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="403.0" font-size="10" text-anchor="end" fill="#52514e">-0.4</text>
+<line x1="70" x2="610" y1="331.6" y2="331.6" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="335.6" font-size="10" text-anchor="end" fill="#52514e">-0.2</text>
+<line x1="70" x2="610" y1="264.1" y2="264.1" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="268.1" font-size="10" text-anchor="end" fill="#52514e">0</text>
+<text x="14" y="337" font-size="11" fill="#52514e" transform="rotate(-90 14 337)" text-anchor="middle">current [A]</text>
+<line x1="70" x2="610" y1="422" y2="422" stroke="#52514e" stroke-width="1"/>
+<polyline points="88.0,264.1 106.0,410.3 124.0,399.7 142.0,389.6 160.0,380.0 178.0,371.5 196.0,363.8 214.0,355.8 232.0,348.8 250.0,342.6 268.0,336.9 286.0,331.2 304.0,326.4 322.0,321.5 340.0,317.5 358.0,313.5 376.0,264.1 394.0,264.1 412.0,263.9 430.0,264.4 448.0,263.9 466.0,263.9 484.0,264.3 502.0,264.4 520.0,264.0 538.0,264.0 556.0,264.2 574.0,264.3 592.0,263.9 610.0,263.7" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="70.0,264.1 88.0,264.1 106.0,410.1 124.0,399.1 142.0,389.0 160.0,379.7 178.0,371.0 196.0,363.0 214.0,355.6 232.0,348.7 250.0,342.4 268.0,336.5 286.0,331.1 304.0,326.1 322.0,321.4 340.0,317.1 358.0,313.2 376.0,264.1 394.0,264.1 412.0,264.1 430.0,264.1 448.0,264.1 466.0,264.1 484.0,264.1 502.0,264.1 520.0,264.1 538.0,264.1 556.0,264.1 574.0,264.1 592.0,264.1 610.0,264.1" fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="616" x2="630" y1="263.7" y2="263.7" stroke="#2a78d6" stroke-width="2"/>
+<text x="634" y="267.7" font-size="10" fill="#0b0b0b">observed INA219</text>
+<line x1="616" x2="630" y1="276.7" y2="276.7" stroke="#eb6834" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="634" y="280.7" font-size="10" fill="#0b0b0b">truth</text>
+<line x1="70" x2="610" y1="608.3" y2="608.3" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="612.3" font-size="10" text-anchor="end" fill="#52514e">0</text>
+<line x1="70" x2="610" y1="569.2" y2="569.2" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="573.2" font-size="10" text-anchor="end" fill="#52514e">0.5</text>
+<line x1="70" x2="610" y1="530.0" y2="530.0" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="534.0" font-size="10" text-anchor="end" fill="#52514e">1</text>
+<line x1="70" x2="610" y1="490.9" y2="490.9" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="494.9" font-size="10" text-anchor="end" fill="#52514e">1.5</text>
+<line x1="70" x2="610" y1="451.8" y2="451.8" stroke="#e4e3df" stroke-width="1"/>
+<text x="64" y="455.8" font-size="10" text-anchor="end" fill="#52514e">2</text>
+<text x="14" y="535" font-size="11" fill="#52514e" transform="rotate(-90 14 535)" text-anchor="middle">R21 power [W]</text>
+<text x="70.0" y="636" font-size="10" text-anchor="middle" fill="#52514e">0</text>
+<text x="160.0" y="636" font-size="10" text-anchor="middle" fill="#52514e">5</text>
+<text x="250.0" y="636" font-size="10" text-anchor="middle" fill="#52514e">10</text>
+<text x="340.0" y="636" font-size="10" text-anchor="middle" fill="#52514e">15</text>
+<text x="430.0" y="636" font-size="10" text-anchor="middle" fill="#52514e">20</text>
+<text x="520.0" y="636" font-size="10" text-anchor="middle" fill="#52514e">25</text>
+<text x="610.0" y="636" font-size="10" text-anchor="middle" fill="#52514e">30</text>
+<text x="340.0" y="654" font-size="11" text-anchor="middle" fill="#52514e">t_sim [s]</text>
+<line x1="70" x2="610" y1="620" y2="620" stroke="#52514e" stroke-width="1"/>
+<polyline points="70.0,608.3 88.0,608.3 106.0,461.7 124.0,482.9 142.0,500.9 160.0,516.4 178.0,529.7 196.0,541.0 214.0,550.7 232.0,559.0 250.0,566.1 268.0,572.2 286.0,577.4 304.0,581.9 322.0,585.7 340.0,588.9 358.0,591.7 376.0,608.3 394.0,608.3 412.0,608.3 430.0,608.3 448.0,608.3 466.0,608.3 484.0,608.3 502.0,608.3 520.0,608.3 538.0,608.3 556.0,608.3 574.0,608.3 592.0,608.3 610.0,608.3" fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<line x1="616" x2="630" y1="608.3" y2="608.3" stroke="#2a78d6" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="634" y="612.3" font-size="10" fill="#0b0b0b">truth P(R21)</text>
+</svg>

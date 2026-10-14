@@ -1,0 +1,197 @@
+{
+  "schema_version": "cg_sim_export_manifest_v1",
+  "source": "synthetic",
+  "format": "csv",
+  "split_by": "run_id",
+  "split_fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "splits": {
+    "train": [
+      "C-01_demo_uart_errors__r00",
+      "C-02_demo_heartbeat_loss__r00",
+      "F-01_demo_esr_cell2__r00",
+      "F-04_demo_heat_simulation_only__r00",
+      "N-03_demo_normal_discharge__r00",
+      "S-01_demo_adc_anomaly__r00",
+      "S-02_demo_ntc_cold_vs_open__r00"
+    ],
+    "val": [
+      "F-03_demo_leak_cell1__r00",
+      "N-02_demo_normal_charge__r00"
+    ]
+  },
+  "excluded_runs": [],
+  "feature_sets": {
+    "sensor_only": [
+      "record_status",
+      "voltage_quality",
+      "current_quality",
+      "pack_current_a",
+      "cell_voltage_v_1",
+      "cell_voltage_v_2",
+      "cell_voltage_v_3",
+      "cell_voltage_v_4",
+      "cumulative_tap_voltage_v_1",
+      "cumulative_tap_voltage_v_2",
+      "cumulative_tap_voltage_v_3",
+      "cumulative_tap_voltage_v_4",
+      "cell_temperature_c_1",
+      "cell_temperature_c_2",
+      "cell_temperature_c_3",
+      "cell_temperature_c_4",
+      "temperature_quality_1",
+      "temperature_quality_2",
+      "temperature_quality_3",
+      "temperature_quality_4",
+      "nano_adc_tap_raw_1",
+      "nano_adc_tap_raw_2",
+      "nano_adc_tap_raw_3",
+      "nano_adc_tap_raw_4",
+      "nano_adc_ntc_raw_1",
+      "nano_adc_ntc_raw_2",
+      "nano_adc_ntc_raw_3",
+      "nano_adc_ntc_raw_4"
+    ],
+    "sensor_plus_control": [
+      "record_status",
+      "voltage_quality",
+      "current_quality",
+      "pack_current_a",
+      "cell_voltage_v_1",
+      "cell_voltage_v_2",
+      "cell_voltage_v_3",
+      "cell_voltage_v_4",
+      "cumulative_tap_voltage_v_1",
+      "cumulative_tap_voltage_v_2",
+      "cumulative_tap_voltage_v_3",
+      "cumulative_tap_voltage_v_4",
+      "cell_temperature_c_1",
+      "cell_temperature_c_2",
+      "cell_temperature_c_3",
+      "cell_temperature_c_4",
+      "temperature_quality_1",
+      "temperature_quality_2",
+      "temperature_quality_3",
+      "temperature_quality_4",
+      "nano_adc_tap_raw_1",
+      "nano_adc_tap_raw_2",
+      "nano_adc_tap_raw_3",
+      "nano_adc_tap_raw_4",
+      "nano_adc_ntc_raw_1",
+      "nano_adc_ntc_raw_2",
+      "nano_adc_ntc_raw_3",
+      "nano_adc_ntc_raw_4",
+      "charge_commanded",
+      "discharge_commanded",
+      "pack_relay_commanded",
+      "esr_command_mask",
+      "leak_command_mask",
+      "controller_state",
+      "trip_reason",
+      "heater_pwm_command_1",
+      "heater_pwm_command_2",
+      "heater_pwm_command_3",
+      "heater_pwm_command_4"
+    ]
+  },
+  "targets": [
+    "target_class",
+    "target_esr_mask",
+    "target_leak_mask",
+    "target_heat_mask",
+    "target_sensor_fault",
+    "target_transport_fault",
+    "target_i2c_fault",
+    "label_ambiguous",
+    "target_i_pack_true_a",
+    "target_v_cap_internal_v_1",
+    "target_v_cap_internal_v_2",
+    "target_v_cap_internal_v_3",
+    "target_v_cap_internal_v_4",
+    "target_cell_temp_true_c_1",
+    "target_cell_temp_true_c_2",
+    "target_cell_temp_true_c_3",
+    "target_cell_temp_true_c_4"
+  ],
+  "never_features": [
+    "fault_commanded",
+    "fault_modeled_applied",
+    "fault_physical_observed",
+    "fault_request_last_ended",
+    "fault_requested",
+    "power_requested",
+    "target_*",
+    "truth.*"
+  ],
+  "sensor_only_excludes": [
+    "charge_commanded",
+    "controller_state",
+    "discharge_commanded",
+    "esr_command_mask",
+    "heater_pwm_command_1",
+    "heater_pwm_command_2",
+    "heater_pwm_command_3",
+    "heater_pwm_command_4",
+    "leak_command_mask",
+    "pack_relay_commanded",
+    "trip_reason"
+  ],
+  "leakage_guard": "sensor_only excludes commanded fault/charge state; targets come from truth.jsonl and are prefixed target_; groups never cross splits",
+  "class_counts_natural": {
+    "train": {
+      "normal": 209,
+      "transport_fault": 26,
+      "ESR": 10,
+      "HEAT": 86,
+      "sensor_fault": 36
+    },
+    "val": {
+      "normal": 132,
+      "LEAK": 90
+    }
+  },
+  "dataset_configs": {
+    "balanced_training": {
+      "description": "sample-level downsampling to the rarest class per split",
+      "class_counts": {
+        "train": {
+          "transport_fault": 13,
+          "normal": 9,
+          "ESR": 10,
+          "HEAT": 10,
+          "sensor_fault": 7
+        },
+        "val": {
+          "normal": 95,
+          "LEAK": 90
+        }
+      }
+    },
+    "deployment_like_prevalence": {
+      "description": "normal share 0.95",
+      "class_counts": {
+        "train": {
+          "normal": 209,
+          "transport_fault": 1,
+          "ESR": 3,
+          "HEAT": 4,
+          "sensor_fault": 4
+        },
+        "val": {
+          "normal": 132,
+          "LEAK": 3
+        }
+      }
+    }
+  },
+  "files": {
+    "sensor_only/train.csv": 367,
+    "sensor_plus_control/train.csv": 367,
+    "sensor_only/val.csv": 222,
+    "sensor_plus_control/val.csv": 222
+  },
+  "notice": "synthetic data; metrics on it are synthetic validation, not measured performance"
+}

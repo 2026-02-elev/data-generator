@@ -1,0 +1,164 @@
+# Author: Yongho Ahn <nanhosoft@gmail.com>
+# CellGuard SMALL DEMO scenario set (short durations, fast): normal charge/discharge, ESR, LEAK,
+# heater (simulation-only), ADC/NTC anomalies and UART errors. Full set: example_scenarios.yaml
+#
+# SIMULATION INPUT ONLY. This file is NOT a hardware execution script and does not authorise
+# charging, discharging, fault injection or heater operation on the real CellGuard rig.
+# All numeric parameters below are initial MODEL ASSUMPTIONS / design INTENT, not measurements.
+schema_version: cg_sim_config_v1
+seed: 20261014
+fixed_epoch_utc: '2026-10-14T00:00:00Z'
+physics_dt_s: 0.02
+sample_period_s: 0.2        # firmware 5 Hz safety loop
+telemetry_period_s: 1.0     # 1 Hz CGT
+truth_period_s: 1.0
+
+pack:
+  cells: 4
+  capacitance_f: [5.0, 5.0, 5.0, 5.0]          # INTENT (ordered 5F; netlist text 4.7F)
+  initial_voltage_v: [0.3, 0.3, 0.3, 0.3]
+  initial_temperature_c: [22.0, 22.0, 22.0, 22.0]
+model:
+  v_supply_v: 5.0
+  charge_resistor_variant: intent_22ohm        # or netlist_10ohm (PCB2 netlist R17_1)
+  discharge_resistance_ohm: 10.0
+  bleed_resistance_ohm: 1000.0                 # R2, always across each cell
+  leakage_fault_resistance_ohm: 220.0          # R3 via PC817
+  injected_esr_ohm: 0.47                       # R1 via RLY1
+  basic_esr_ohm: 0.05                          # MODEL_ASSUMPTION
+  shunt_resistance_ohm: 0.1                    # MODEL_ASSUMPTION (external INA219 module)
+  heater_resistance_ohm: 47.0                  # R5 from +5V_Cell (not an electrical load on cells)
+  g_opto: 1.0                                  # ideal upper bound
+  note: Initial guesses, not measured or certified physical parameters.
+thermal:
+  ambient_c: 22.0
+  thermal_capacitance_j_per_k: 6.0
+  thermal_resistance_k_per_w: 50.0
+  heater_coupling_eta: 0.8
+  ntc_lag_s: 10.0
+sensor:
+  aref_v: 2.5
+  tap_top_ohm: 47000.0
+  tap_bottom_ohm: 43000.0
+  ntc_r25_ohm: 10000.0
+  ntc_beta_k: 3950.0
+  ntc_pullup_ohm: 10000.0
+  ntc_original_direct_to_2p5v_aref: true
+  adc_noise_counts: 0.5
+  simulate_sensor_noise: true
+  ina219_present: true
+controller:
+  normal_stop_pack_v: 4.80
+  normal_stop_cell_v: 1.60
+  trip_pack_v: 5.05
+  trip_cell_v: 1.70
+  discharge_stop_cell_v: 0.35
+  heat_soft_off_c: 52.0
+  trip_temp_c: 60.0
+  heartbeat_timeout_s: 5.0
+  virtual_model_mapping_assumed: true
+  virtual_heater_safety_model_enabled: false   # HEAT locked unless a simulation_only scenario overrides
+runtime:
+  enable_real_uart: false
+  emit_uart_log: true
+  physical_harness_verified: false
+  physical_fault_verified: false
+  virtual_model_mapping_assumed: true
+dataset:
+  device_id: cg-sim-001
+  pack_id: pack-01
+  split_fractions: {train: 0.7, val: 0.15, test: 0.15}
+  deployment_prevalence: {normal: 0.95}
+  label_transition_window_s: 1.0
+assumptions:
+  - C/ESR/thermal/INA219/PC817 values are initial simulation assumptions, not measurements
+  - The virtual controller is separate from hardware authorization
+  - Cell harness pairing (H5/H6/H3/H2 <-> H_/H8/H7/H1) and relay NO/NC contacts are unverified
+
+scenarios:
+  - id: N-02_demo_normal_charge
+    description: Normal charge to the 4.80V stop (no auto restart)
+    duration_s: 100
+    initial_voltage_v: [0.3, 0.3, 0.3, 0.3]
+    actions:
+      - {t_s: 0, type: ARM}
+      - {t_s: 1, type: CHARGE, enable: true}
+  - id: N-03_demo_normal_discharge
+    description: Normal 10R discharge to the 0.35V cell stop
+    duration_s: 30
+    initial_voltage_v: [1.2, 1.2, 1.2, 1.2]
+    actions:
+      - {t_s: 0, type: ARM}
+      - {t_s: 1, type: DISCHARGE, enable: true}
+  - id: F-01_demo_esr_cell2
+    description: ESR 0.47R on cell 2 under load and at rest
+    duration_s: 30
+    initial_voltage_v: [1.2, 1.2, 1.2, 1.2]
+    actions:
+      - {t_s: 0, type: ARM}
+      - {t_s: 1, type: DISCHARGE, enable: true}
+      - {t_s: 3, type: ESR, cell_id: 2, enable: true, duration_s: 5}
+      - {t_s: 20, type: ESR, cell_id: 2, enable: true, duration_s: 5}
+  - id: F-03_demo_leak_cell1
+    description: 220R leak on cell 1 on top of the R2 1k bleed
+    duration_s: 120
+    initial_voltage_v: [1.2, 1.2, 1.2, 1.2]
+    actions:
+      - {t_s: 0, type: ARM}
+      - {t_s: 20, type: LEAK, cell_id: 1, enable: true, duration_s: 90}
+  - id: F-04_demo_heat_simulation_only
+    description: Virtual heater with virtual revised NTC and exaggerated thermal assumptions (52C soft stop); SIMULATION ONLY
+    scenario_domain: simulation_only
+    hardware_operable: false
+    duration_s: 120
+    initial_voltage_v: [1.0, 1.0, 1.0, 1.0]
+    params:
+      thermal_capacitance_j_per_k: 0.3
+      thermal_resistance_k_per_w: 300.0
+      cell_coupling_w_per_k: 0.001
+    simulation_override:
+      virtual_heater_safety_model_enabled: true
+      sensor_revision: revised_divider_2p5v
+    actions:
+      - {t_s: 0, type: ARM}
+      - {t_s: 5, type: HEAT, cell_id: 2, pwm: 128}
+  - id: S-01_demo_adc_anomaly
+    description: AREF drift, sample-loop stall (STALE trip) and tap ADC saturation (trip)
+    duration_s: 60
+    initial_voltage_v: [1.0, 1.0, 1.0, 1.0]
+    actions:
+      - {t_s: 0, type: ARM}
+      - {t_s: 1, type: CHARGE, enable: true}
+      - {t_s: 5, type: AREF_FAULT, aref_v: 2.45, duration_s: 10}
+      - {t_s: 20, type: SENSOR_FAULT, sensor: ADC, fault: SAMPLE_DROP, duration_s: 1.0}
+      - {t_s: 30, type: RESET}
+      - {t_s: 31, type: ARM}
+      - {t_s: 40, type: SENSOR_FAULT, sensor: TAP, cell_id: 4, fault: STUCK, raw: 1023, duration_s: 5}
+      - {t_s: 50, type: RESET}
+  - id: S-02_demo_ntc_cold_vs_open
+    description: NTC open on cell 3 is indistinguishable from cold-normal saturation (truth differs)
+    duration_s: 40
+    initial_voltage_v: [1.2, 1.2, 1.2, 1.2]
+    actions:
+      - {t_s: 10, type: SENSOR_FAULT, cell_id: 3, sensor: NTC, fault: OPEN, duration_s: 20}
+  - id: C-01_demo_uart_errors
+    description: CRC corruption, frame drops, duplicates and telemetry seq wrap
+    duration_s: 40
+    initial_voltage_v: [0.5, 0.5, 0.5, 0.5]
+    params: {telemetry_seq_start: 65530}
+    actions:
+      - {t_s: 0, type: ARM}
+      - {t_s: 1, type: CHARGE, enable: true}
+      - {t_s: 8, type: UART_FAULT, fault: CRC_CORRUPT, probability: 0.5, duration_s: 6}
+      - {t_s: 18, type: UART_FAULT, fault: DROP, probability: 0.4, duration_s: 6}
+      - {t_s: 28, type: UART_FAULT, fault: DUPLICATE, probability: 0.5, duration_s: 6}
+  - id: C-02_demo_heartbeat_loss
+    description: Link loss > 5 s -> HEARTBEAT_TIMEOUT trip, reconnect SYNC, RESET, re-ARM
+    duration_s: 40
+    initial_voltage_v: [0.5, 0.5, 0.5, 0.5]
+    actions:
+      - {t_s: 0, type: ARM}
+      - {t_s: 1, type: CHARGE, enable: true}
+      - {t_s: 10, type: UART_FAULT, fault: DISCONNECT, direction: both, duration_s: 8}
+      - {t_s: 22, type: RESET}
+      - {t_s: 23, type: ARM}

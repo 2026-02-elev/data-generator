@@ -1,0 +1,143 @@
+{
+  "physics": {
+    "anchors_ideal": {
+      "c_equivalent_f": 1.25,
+      "tau_bleed_s": [
+        5000.0,
+        5000.0,
+        5000.0,
+        5000.0
+      ],
+      "tau_charge_s": 27.5,
+      "i_charge_initial_a": 0.22727272727272727,
+      "p_charge_resistor_initial_w": 1.1363636363636362,
+      "i_discharge_at_4v8_a": -0.48,
+      "p_discharge_at_4v8_w": 2.304,
+      "p_heater_full_w": 0.5319148936170213,
+      "i_bleed_at_1v2_a": 0.0012,
+      "i_leak_extra_at_1v2_a": 0.005454545454545454
+    },
+    "dt_halving": {
+      "dt": 0.02,
+      "max_abs_dv_v": 0.0,
+      "max_abs_di_a": 0.0,
+      "final_state_max_abs_dv_v_unrounded": 4.6629367034256575e-15,
+      "final_temp_max_abs_dT_c_unrounded": 1.1368683772161603e-13,
+      "event_times_identical": true,
+      "tolerance_v": 1e-06,
+      "tolerance_a": 1e-06
+    },
+    "dt_halving_coarse": {
+      "dt": 0.2,
+      "max_abs_dv_v": 0.0,
+      "max_abs_di_a": 0.0,
+      "final_state_max_abs_dv_v_unrounded": 1.0622613899613498e-12,
+      "final_temp_max_abs_dT_c_unrounded": 4.263256414560601e-14,
+      "event_times_identical": true,
+      "tolerance_v": 1e-06,
+      "tolerance_a": 1e-06
+    },
+    "conservation": {
+      "charge_residual_rel": [
+        5.898938422891289e-15,
+        -5.522410438451419e-15,
+        -1.3806026096128548e-15,
+        5.898938422891289e-15
+      ],
+      "energy_residual_rel": 3.0122238755189483e-16,
+      "delta_cap_energy_j": 8.964251006843941,
+      "supply_energy_j": 17.691482235139826,
+      "charge_resistor_loss_j": 8.138157608370047,
+      "discharge_load_loss_j": 0.0,
+      "series_loss_j": 0.23850501075699176,
+      "bleed_loss_j": 0.170524465990741,
+      "leak_loss_j": 0.18004414317810954,
+      "internal_leak_loss_j": 0.0,
+      "heater_energy_from_5v_j": 0.0,
+      "clamp_events": 0,
+      "clamp_energy_j": 0.0,
+      "simultaneous_charge_discharge_s": 0.0
+    },
+    "bleed_check": {
+      "v_after_tau_v": 0.44145532940573123,
+      "expected_v": 0.4414553294057308
+    }
+  },
+  "sensitivity": {
+    "method": "one-factor-at-a-time, noise off",
+    "results": {
+      "baseline": {
+        "N-02_time_to_charge_stop_s": 85.4,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.06431,
+        "F-04_cell4_peak_temp_c": 27.62
+      },
+      "C x0.9": {
+        "N-02_time_to_charge_stop_s": 77.0,
+        "N-03_time_to_discharge_stop_s": 14.0,
+        "N-01_cell1_v_after_600s_v": 1.05021,
+        "F-04_cell4_peak_temp_c": 27.62
+      },
+      "C x1.1": {
+        "N-02_time_to_charge_stop_s": 94.0,
+        "N-03_time_to_discharge_stop_s": 17.2,
+        "N-01_cell1_v_after_600s_v": 1.07598,
+        "F-04_cell4_peak_temp_c": 27.62
+      },
+      "basic_esr x0.5": {
+        "N-02_time_to_charge_stop_s": 85.2,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.06431,
+        "F-04_cell4_peak_temp_c": 27.62
+      },
+      "basic_esr x2": {
+        "N-02_time_to_charge_stop_s": 86.0,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.06431,
+        "F-04_cell4_peak_temp_c": 27.62
+      },
+      "R2 x0.95": {
+        "N-02_time_to_charge_stop_s": 85.6,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.0576,
+        "F-04_cell4_peak_temp_c": 27.62
+      },
+      "R2 x1.05": {
+        "N-02_time_to_charge_stop_s": 85.2,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.0704,
+        "F-04_cell4_peak_temp_c": 27.62
+      },
+      "R_th x0.7": {
+        "N-02_time_to_charge_stop_s": 85.4,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.06431,
+        "F-04_cell4_peak_temp_c": 26.81
+      },
+      "R_th x1.3": {
+        "N-02_time_to_charge_stop_s": 85.4,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.06431,
+        "F-04_cell4_peak_temp_c": 28.16
+      },
+      "C_th x0.7": {
+        "N-02_time_to_charge_stop_s": 85.4,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.06431,
+        "F-04_cell4_peak_temp_c": 28.5
+      },
+      "C_th x1.3": {
+        "N-02_time_to_charge_stop_s": 85.4,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.06431,
+        "F-04_cell4_peak_temp_c": 26.91
+      },
+      "R17 netlist 10R": {
+        "N-02_time_to_charge_stop_s": 38.6,
+        "N-03_time_to_discharge_stop_s": 15.6,
+        "N-01_cell1_v_after_600s_v": 1.06431,
+        "F-04_cell4_peak_temp_c": 27.62
+      }
+    }
+  }
+}

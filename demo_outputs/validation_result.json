@@ -1,0 +1,1415 @@
+{
+  "schema_version": "cg_sim_validation_v1",
+  "path": "demo_outputs/runs",
+  "runs": 9,
+  "status": "PASS",
+  "failed_checks": 0,
+  "warnings": 0,
+  "results": [
+    {
+      "run_id": "C-01_demo_uart_errors__r00",
+      "scenario_id": "C-01_demo_uart_errors",
+      "checks": [
+        {
+          "check": "manifest_schema",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "check": "manifest_status_complete",
+          "status": "PASS",
+          "detail": "complete"
+        },
+        {
+          "check": "file_hashes_match_manifest",
+          "status": "PASS",
+          "detail": "all files match"
+        },
+        {
+          "check": "observations_schema_normalized_sample_v1",
+          "status": "PASS",
+          "detail": "41 records, 0 invalid"
+        },
+        {
+          "check": "events_schema_fault_event_v1",
+          "status": "PASS",
+          "detail": "21 records, 0 invalid"
+        },
+        {
+          "check": "truth_schema_truth_record_v1",
+          "status": "PASS",
+          "detail": "41 records, 0 invalid"
+        },
+        {
+          "check": "no_truth_fields_in_observations",
+          "status": "PASS",
+          "detail": "none"
+        },
+        {
+          "check": "invariant_source_synthetic_and_unverified",
+          "status": "PASS",
+          "detail": "0 violating records"
+        },
+        {
+          "check": "config_hash_consistent",
+          "status": "PASS",
+          "detail": "0 records with other config_hash"
+        },
+        {
+          "check": "timestamps_rfc3339_consistent_with_t_sim",
+          "status": "PASS",
+          "detail": "0 mismatches"
+        },
+        {
+          "check": "timestamps_strictly_increasing_unique",
+          "status": "PASS",
+          "detail": "0 non-increasing"
+        },
+        {
+          "check": "no_simultaneous_charge_discharge_command",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "null_semantics_no_zero_fill",
+          "status": "PASS",
+          "detail": "0 problems e.g. []"
+        },
+        {
+          "check": "ina219_join_uses_no_future_samples",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "nano_samples_5hz",
+          "status": "PASS",
+          "detail": "taken=201 expected=201 boots=1"
+        },
+        {
+          "check": "telemetry_is_every_5th_sample",
+          "status": "PASS",
+          "detail": "samples=201 telemetry_ticks=41"
+        },
+        {
+          "check": "observation_count_1hz",
+          "status": "PASS",
+          "detail": "observations=41 expected~41"
+        },
+        {
+          "check": "truth_count",
+          "status": "PASS",
+          "detail": "truth=41 expected=41"
+        },
+        {
+          "check": "truth_cell_voltage_never_negative",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "heater_not_in_cell_current_path",
+          "status": "PASS",
+          "detail": "i_cap = i_series - i_bleed - i_leak - i_int holds for every record (no 47R term)"
+        },
+        {
+          "check": "truth_no_simultaneous_charge_discharge",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "charge_conservation",
+          "status": "PASS",
+          "detail": "max relative residual 0.00e+00"
+        },
+        {
+          "check": "energy_conservation",
+          "status": "PASS",
+          "detail": "relative residual -0.00e+00 (losses: bleed 0.0857 J, leak 0.0000 J, R17 3.3657 J, R21 0.0000 J, series 0.0459 J)"
+        },
+        {
+          "check": "physics_anchors_recomputed_from_parameters",
+          "status": "PASS",
+          "detail": "C_eq=1.2500F tau_bleed=5000.0s tau_charge=27.50s I0_charge=0.2273A"
+        },
+        {
+          "check": "event_causality",
+          "status": "PASS",
+          "detail": "REQUESTED<=COMMANDED<=APPLIED<=OBSERVABLE, RELEASED after APPLIED"
+        },
+        {
+          "check": "labels_only_from_applied",
+          "status": "PASS",
+          "detail": "41 truth records, 0 label/event mismatches"
+        },
+        {
+          "check": "heat_only_in_simulation_only_domain",
+          "status": "PASS",
+          "detail": "heat_applied=False"
+        },
+        {
+          "check": "events_physical_fault_verified_false",
+          "status": "PASS",
+          "detail": "0 events"
+        },
+        {
+          "check": "scenario_expectations",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "check": "uart_log_frames",
+          "status": "PASS",
+          "detail": "262 frames {'CGA': 59, 'CGC': 57, 'CGD': 36, 'CGE': 16, 'CGS': 39, 'CGT': 37, 'CGV': 5}; CRC errors inside fault windows 13, outside 0; >192B 0; format errors 0"
+        }
+      ]
+    },
+    {
+      "run_id": "C-02_demo_heartbeat_loss__r00",
+      "scenario_id": "C-02_demo_heartbeat_loss",
+      "checks": [
+        {
+          "check": "manifest_schema",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "check": "manifest_status_complete",
+          "status": "PASS",
+          "detail": "complete"
+        },
+        {
+          "check": "file_hashes_match_manifest",
+          "status": "PASS",
+          "detail": "all files match"
+        },
+        {
+          "check": "observations_schema_normalized_sample_v1",
+          "status": "PASS",
+          "detail": "41 records, 0 invalid"
+        },
+        {
+          "check": "events_schema_fault_event_v1",
+          "status": "PASS",
+          "detail": "18 records, 0 invalid"
+        },
+        {
+          "check": "truth_schema_truth_record_v1",
+          "status": "PASS",
+          "detail": "41 records, 0 invalid"
+        },
+        {
+          "check": "no_truth_fields_in_observations",
+          "status": "PASS",
+          "detail": "none"
+        },
+        {
+          "check": "invariant_source_synthetic_and_unverified",
+          "status": "PASS",
+          "detail": "0 violating records"
+        },
+        {
+          "check": "config_hash_consistent",
+          "status": "PASS",
+          "detail": "0 records with other config_hash"
+        },
+        {
+          "check": "timestamps_rfc3339_consistent_with_t_sim",
+          "status": "PASS",
+          "detail": "0 mismatches"
+        },
+        {
+          "check": "timestamps_strictly_increasing_unique",
+          "status": "PASS",
+          "detail": "0 non-increasing"
+        },
+        {
+          "check": "no_simultaneous_charge_discharge_command",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "null_semantics_no_zero_fill",
+          "status": "PASS",
+          "detail": "0 problems e.g. []"
+        },
+        {
+          "check": "ina219_join_uses_no_future_samples",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "nano_samples_5hz",
+          "status": "PASS",
+          "detail": "taken=201 expected=201 boots=1"
+        },
+        {
+          "check": "telemetry_is_every_5th_sample",
+          "status": "PASS",
+          "detail": "samples=201 telemetry_ticks=41"
+        },
+        {
+          "check": "observation_count_1hz",
+          "status": "PASS",
+          "detail": "observations=41 expected~41"
+        },
+        {
+          "check": "truth_count",
+          "status": "PASS",
+          "detail": "truth=41 expected=41"
+        },
+        {
+          "check": "truth_cell_voltage_never_negative",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "heater_not_in_cell_current_path",
+          "status": "PASS",
+          "detail": "i_cap = i_series - i_bleed - i_leak - i_int holds for every record (no 47R term)"
+        },
+        {
+          "check": "truth_no_simultaneous_charge_discharge",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "charge_conservation",
+          "status": "PASS",
+          "detail": "max relative residual 0.00e+00"
+        },
+        {
+          "check": "energy_conservation",
+          "status": "PASS",
+          "detail": "relative residual 0.00e+00 (losses: bleed 0.0873 J, leak 0.0000 J, R17 3.4584 J, R21 0.0000 J, series 0.0472 J)"
+        },
+        {
+          "check": "physics_anchors_recomputed_from_parameters",
+          "status": "PASS",
+          "detail": "C_eq=1.2500F tau_bleed=5000.0s tau_charge=27.50s I0_charge=0.2273A"
+        },
+        {
+          "check": "event_causality",
+          "status": "PASS",
+          "detail": "REQUESTED<=COMMANDED<=APPLIED<=OBSERVABLE, RELEASED after APPLIED"
+        },
+        {
+          "check": "labels_only_from_applied",
+          "status": "PASS",
+          "detail": "41 truth records, 0 label/event mismatches"
+        },
+        {
+          "check": "heat_only_in_simulation_only_domain",
+          "status": "PASS",
+          "detail": "heat_applied=False"
+        },
+        {
+          "check": "events_physical_fault_verified_false",
+          "status": "PASS",
+          "detail": "0 events"
+        },
+        {
+          "check": "scenario_expectations",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "check": "uart_log_frames",
+          "status": "PASS",
+          "detail": "250 frames {'CGA': 63, 'CGC': 73, 'CGD': 31, 'CGE': 14, 'CGS': 33, 'CGT': 33, 'CGV': 3}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+        }
+      ]
+    },
+    {
+      "run_id": "F-01_demo_esr_cell2__r00",
+      "scenario_id": "F-01_demo_esr_cell2",
+      "checks": [
+        {
+          "check": "manifest_schema",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "check": "manifest_status_complete",
+          "status": "PASS",
+          "detail": "complete"
+        },
+        {
+          "check": "file_hashes_match_manifest",
+          "status": "PASS",
+          "detail": "all files match"
+        },
+        {
+          "check": "observations_schema_normalized_sample_v1",
+          "status": "PASS",
+          "detail": "31 records, 0 invalid"
+        },
+        {
+          "check": "events_schema_fault_event_v1",
+          "status": "PASS",
+          "detail": "21 records, 0 invalid"
+        },
+        {
+          "check": "truth_schema_truth_record_v1",
+          "status": "PASS",
+          "detail": "31 records, 0 invalid"
+        },
+        {
+          "check": "no_truth_fields_in_observations",
+          "status": "PASS",
+          "detail": "none"
+        },
+        {
+          "check": "invariant_source_synthetic_and_unverified",
+          "status": "PASS",
+          "detail": "0 violating records"
+        },
+        {
+          "check": "config_hash_consistent",
+          "status": "PASS",
+          "detail": "0 records with other config_hash"
+        },
+        {
+          "check": "timestamps_rfc3339_consistent_with_t_sim",
+          "status": "PASS",
+          "detail": "0 mismatches"
+        },
+        {
+          "check": "timestamps_strictly_increasing_unique",
+          "status": "PASS",
+          "detail": "0 non-increasing"
+        },
+        {
+          "check": "no_simultaneous_charge_discharge_command",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "null_semantics_no_zero_fill",
+          "status": "PASS",
+          "detail": "0 problems e.g. []"
+        },
+        {
+          "check": "ina219_join_uses_no_future_samples",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "nano_samples_5hz",
+          "status": "PASS",
+          "detail": "taken=151 expected=151 boots=1"
+        },
+        {
+          "check": "telemetry_is_every_5th_sample",
+          "status": "PASS",
+          "detail": "samples=151 telemetry_ticks=31"
+        },
+        {
+          "check": "observation_count_1hz",
+          "status": "PASS",
+          "detail": "observations=31 expected~31"
+        },
+        {
+          "check": "truth_count",
+          "status": "PASS",
+          "detail": "truth=31 expected=31"
+        },
+        {
+          "check": "truth_cell_voltage_never_negative",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "heater_not_in_cell_current_path",
+          "status": "PASS",
+          "detail": "i_cap = i_series - i_bleed - i_leak - i_int holds for every record (no 47R term)"
+        },
+        {
+          "check": "truth_no_simultaneous_charge_discharge",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "charge_conservation",
+          "status": "PASS",
+          "detail": "max relative residual 0.00e+00"
+        },
+        {
+          "check": "energy_conservation",
+          "status": "PASS",
+          "detail": "relative residual 0.00e+00 (losses: bleed 0.0471 J, leak 0.0000 J, R17 0.0000 J, R21 12.4615 J, series 0.6163 J)"
+        },
+        {
+          "check": "physics_anchors_recomputed_from_parameters",
+          "status": "PASS",
+          "detail": "C_eq=1.2500F tau_bleed=5000.0s tau_charge=27.50s I0_charge=0.2273A"
+        },
+        {
+          "check": "event_causality",
+          "status": "PASS",
+          "detail": "REQUESTED<=COMMANDED<=APPLIED<=OBSERVABLE, RELEASED after APPLIED"
+        },
+        {
+          "check": "labels_only_from_applied",
+          "status": "PASS",
+          "detail": "31 truth records, 0 label/event mismatches"
+        },
+        {
+          "check": "heat_only_in_simulation_only_domain",
+          "status": "PASS",
+          "detail": "heat_applied=False"
+        },
+        {
+          "check": "events_physical_fault_verified_false",
+          "status": "PASS",
+          "detail": "0 events"
+        },
+        {
+          "check": "scenario_expectations",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "check": "uart_log_frames",
+          "status": "PASS",
+          "detail": "245 frames {'CGA': 66, 'CGC': 67, 'CGD': 30, 'CGE': 18, 'CGS': 31, 'CGT': 31, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+        }
+      ]
+    },
+    {
+      "run_id": "F-03_demo_leak_cell1__r00",
+      "scenario_id": "F-03_demo_leak_cell1",
+      "checks": [
+        {
+          "check": "manifest_schema",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "check": "manifest_status_complete",
+          "status": "PASS",
+          "detail": "complete"
+        },
+        {
+          "check": "file_hashes_match_manifest",
+          "status": "PASS",
+          "detail": "all files match"
+        },
+        {
+          "check": "observations_schema_normalized_sample_v1",
+          "status": "PASS",
+          "detail": "121 records, 0 invalid"
+        },
+        {
+          "check": "events_schema_fault_event_v1",
+          "status": "PASS",
+          "detail": "10 records, 0 invalid"
+        },
+        {
+          "check": "truth_schema_truth_record_v1",
+          "status": "PASS",
+          "detail": "121 records, 0 invalid"
+        },
+        {
+          "check": "no_truth_fields_in_observations",
+          "status": "PASS",
+          "detail": "none"
+        },
+        {
+          "check": "invariant_source_synthetic_and_unverified",
+          "status": "PASS",
+          "detail": "0 violating records"
+        },
+        {
+          "check": "config_hash_consistent",
+          "status": "PASS",
+          "detail": "0 records with other config_hash"
+        },
+        {
+          "check": "timestamps_rfc3339_consistent_with_t_sim",
+          "status": "PASS",
+          "detail": "0 mismatches"
+        },
+        {
+          "check": "timestamps_strictly_increasing_unique",
+          "status": "PASS",
+          "detail": "0 non-increasing"
+        },
+        {
+          "check": "no_simultaneous_charge_discharge_command",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "null_semantics_no_zero_fill",
+          "status": "PASS",
+          "detail": "0 problems e.g. []"
+        },
+        {
+          "check": "ina219_join_uses_no_future_samples",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "nano_samples_5hz",
+          "status": "PASS",
+          "detail": "taken=601 expected=601 boots=1"
+        },
+        {
+          "check": "telemetry_is_every_5th_sample",
+          "status": "PASS",
+          "detail": "samples=601 telemetry_ticks=121"
+        },
+        {
+          "check": "observation_count_1hz",
+          "status": "PASS",
+          "detail": "observations=121 expected~121"
+        },
+        {
+          "check": "truth_count",
+          "status": "PASS",
+          "detail": "truth=121 expected=121"
+        },
+        {
+          "check": "truth_cell_voltage_never_negative",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "heater_not_in_cell_current_path",
+          "status": "PASS",
+          "detail": "i_cap = i_series - i_bleed - i_leak - i_int holds for every record (no 47R term)"
+        },
+        {
+          "check": "truth_no_simultaneous_charge_discharge",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "charge_conservation",
+          "status": "PASS",
+          "detail": "max relative residual 0.00e+00"
+        },
+        {
+          "check": "energy_conservation",
+          "status": "PASS",
+          "detail": "relative residual -0.00e+00 (losses: bleed 0.6631 J, leak 0.5298 J, R17 0.0000 J, R21 0.0000 J, series 0.0000 J)"
+        },
+        {
+          "check": "physics_anchors_recomputed_from_parameters",
+          "status": "PASS",
+          "detail": "C_eq=1.2500F tau_bleed=5000.0s tau_charge=27.50s I0_charge=0.2273A"
+        },
+        {
+          "check": "event_causality",
+          "status": "PASS",
+          "detail": "REQUESTED<=COMMANDED<=APPLIED<=OBSERVABLE, RELEASED after APPLIED"
+        },
+        {
+          "check": "labels_only_from_applied",
+          "status": "PASS",
+          "detail": "121 truth records, 0 label/event mismatches"
+        },
+        {
+          "check": "heat_only_in_simulation_only_domain",
+          "status": "PASS",
+          "detail": "heat_applied=False"
+        },
+        {
+          "check": "events_physical_fault_verified_false",
+          "status": "PASS",
+          "detail": "0 events"
+        },
+        {
+          "check": "scenario_expectations",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "check": "uart_log_frames",
+          "status": "PASS",
+          "detail": "861 frames {'CGA': 243, 'CGC': 244, 'CGD': 120, 'CGE': 10, 'CGS': 121, 'CGT': 121, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+        }
+      ]
+    },
+    {
+      "run_id": "F-04_demo_heat_simulation_only__r00",
+      "scenario_id": "F-04_demo_heat_simulation_only",
+      "checks": [
+        {
+          "check": "manifest_schema",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "check": "manifest_status_complete",
+          "status": "PASS",
+          "detail": "complete"
+        },
+        {
+          "check": "file_hashes_match_manifest",
+          "status": "PASS",
+          "detail": "all files match"
+        },
+        {
+          "check": "observations_schema_normalized_sample_v1",
+          "status": "PASS",
+          "detail": "121 records, 0 invalid"
+        },
+        {
+          "check": "events_schema_fault_event_v1",
+          "status": "PASS",
+          "detail": "9 records, 0 invalid"
+        },
+        {
+          "check": "truth_schema_truth_record_v1",
+          "status": "PASS",
+          "detail": "121 records, 0 invalid"
+        },
+        {
+          "check": "no_truth_fields_in_observations",
+          "status": "PASS",
+          "detail": "none"
+        },
+        {
+          "check": "invariant_source_synthetic_and_unverified",
+          "status": "PASS",
+          "detail": "0 violating records"
+        },
+        {
+          "check": "config_hash_consistent",
+          "status": "PASS",
+          "detail": "0 records with other config_hash"
+        },
+        {
+          "check": "timestamps_rfc3339_consistent_with_t_sim",
+          "status": "PASS",
+          "detail": "0 mismatches"
+        },
+        {
+          "check": "timestamps_strictly_increasing_unique",
+          "status": "PASS",
+          "detail": "0 non-increasing"
+        },
+        {
+          "check": "no_simultaneous_charge_discharge_command",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "null_semantics_no_zero_fill",
+          "status": "PASS",
+          "detail": "0 problems e.g. []"
+        },
+        {
+          "check": "ina219_join_uses_no_future_samples",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "nano_samples_5hz",
+          "status": "PASS",
+          "detail": "taken=601 expected=601 boots=1"
+        },
+        {
+          "check": "telemetry_is_every_5th_sample",
+          "status": "PASS",
+          "detail": "samples=601 telemetry_ticks=121"
+        },
+        {
+          "check": "observation_count_1hz",
+          "status": "PASS",
+          "detail": "observations=121 expected~121"
+        },
+        {
+          "check": "truth_count",
+          "status": "PASS",
+          "detail": "truth=121 expected=121"
+        },
+        {
+          "check": "truth_cell_voltage_never_negative",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "heater_not_in_cell_current_path",
+          "status": "PASS",
+          "detail": "i_cap = i_series - i_bleed - i_leak - i_int holds for every record (no 47R term)"
+        },
+        {
+          "check": "truth_no_simultaneous_charge_discharge",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "charge_conservation",
+          "status": "PASS",
+          "detail": "max relative residual 0.00e+00"
+        },
+        {
+          "check": "energy_conservation",
+          "status": "PASS",
+          "detail": "relative residual -0.00e+00 (losses: bleed 0.4687 J, leak 0.0000 J, R17 0.0000 J, R21 0.0000 J, series 0.0000 J)"
+        },
+        {
+          "check": "physics_anchors_recomputed_from_parameters",
+          "status": "PASS",
+          "detail": "C_eq=1.2500F tau_bleed=5000.0s tau_charge=27.50s I0_charge=0.2273A"
+        },
+        {
+          "check": "event_causality",
+          "status": "PASS",
+          "detail": "REQUESTED<=COMMANDED<=APPLIED<=OBSERVABLE, RELEASED after APPLIED"
+        },
+        {
+          "check": "labels_only_from_applied",
+          "status": "PASS",
+          "detail": "121 truth records, 0 label/event mismatches"
+        },
+        {
+          "check": "heat_only_in_simulation_only_domain",
+          "status": "PASS",
+          "detail": "heat_applied=True"
+        },
+        {
+          "check": "events_physical_fault_verified_false",
+          "status": "PASS",
+          "detail": "0 events"
+        },
+        {
+          "check": "scenario_expectations",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "check": "uart_log_frames",
+          "status": "PASS",
+          "detail": "859 frames {'CGA': 242, 'CGC': 243, 'CGD': 120, 'CGE': 10, 'CGS': 121, 'CGT': 121, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+        }
+      ]
+    },
+    {
+      "run_id": "N-02_demo_normal_charge__r00",
+      "scenario_id": "N-02_demo_normal_charge",
+      "checks": [
+        {
+          "check": "manifest_schema",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "check": "manifest_status_complete",
+          "status": "PASS",
+          "detail": "complete"
+        },
+        {
+          "check": "file_hashes_match_manifest",
+          "status": "PASS",
+          "detail": "all files match"
+        },
+        {
+          "check": "observations_schema_normalized_sample_v1",
+          "status": "PASS",
+          "detail": "101 records, 0 invalid"
+        },
+        {
+          "check": "events_schema_fault_event_v1",
+          "status": "PASS",
+          "detail": "8 records, 0 invalid"
+        },
+        {
+          "check": "truth_schema_truth_record_v1",
+          "status": "PASS",
+          "detail": "101 records, 0 invalid"
+        },
+        {
+          "check": "no_truth_fields_in_observations",
+          "status": "PASS",
+          "detail": "none"
+        },
+        {
+          "check": "invariant_source_synthetic_and_unverified",
+          "status": "PASS",
+          "detail": "0 violating records"
+        },
+        {
+          "check": "config_hash_consistent",
+          "status": "PASS",
+          "detail": "0 records with other config_hash"
+        },
+        {
+          "check": "timestamps_rfc3339_consistent_with_t_sim",
+          "status": "PASS",
+          "detail": "0 mismatches"
+        },
+        {
+          "check": "timestamps_strictly_increasing_unique",
+          "status": "PASS",
+          "detail": "0 non-increasing"
+        },
+        {
+          "check": "no_simultaneous_charge_discharge_command",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "null_semantics_no_zero_fill",
+          "status": "PASS",
+          "detail": "0 problems e.g. []"
+        },
+        {
+          "check": "ina219_join_uses_no_future_samples",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "nano_samples_5hz",
+          "status": "PASS",
+          "detail": "taken=501 expected=501 boots=1"
+        },
+        {
+          "check": "telemetry_is_every_5th_sample",
+          "status": "PASS",
+          "detail": "samples=501 telemetry_ticks=101"
+        },
+        {
+          "check": "observation_count_1hz",
+          "status": "PASS",
+          "detail": "observations=101 expected~101"
+        },
+        {
+          "check": "truth_count",
+          "status": "PASS",
+          "detail": "truth=101 expected=101"
+        },
+        {
+          "check": "truth_cell_voltage_never_negative",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "heater_not_in_cell_current_path",
+          "status": "PASS",
+          "detail": "i_cap = i_series - i_bleed - i_leak - i_int holds for every record (no 47R term)"
+        },
+        {
+          "check": "truth_no_simultaneous_charge_discharge",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "charge_conservation",
+          "status": "PASS",
+          "detail": "max relative residual 0.00e+00"
+        },
+        {
+          "check": "energy_conservation",
+          "status": "PASS",
+          "detail": "relative residual -0.00e+00 (losses: bleed 0.4072 J, leak 0.0000 J, R17 8.9562 J, R21 0.0000 J, series 0.1221 J)"
+        },
+        {
+          "check": "physics_anchors_recomputed_from_parameters",
+          "status": "PASS",
+          "detail": "C_eq=1.2500F tau_bleed=5000.0s tau_charge=27.50s I0_charge=0.2273A"
+        },
+        {
+          "check": "event_causality",
+          "status": "PASS",
+          "detail": "REQUESTED<=COMMANDED<=APPLIED<=OBSERVABLE, RELEASED after APPLIED"
+        },
+        {
+          "check": "labels_only_from_applied",
+          "status": "PASS",
+          "detail": "101 truth records, 0 label/event mismatches"
+        },
+        {
+          "check": "heat_only_in_simulation_only_domain",
+          "status": "PASS",
+          "detail": "heat_applied=False"
+        },
+        {
+          "check": "events_physical_fault_verified_false",
+          "status": "PASS",
+          "detail": "0 events"
+        },
+        {
+          "check": "scenario_expectations",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "check": "uart_log_frames",
+          "status": "PASS",
+          "detail": "721 frames {'CGA': 202, 'CGC': 203, 'CGD': 100, 'CGE': 12, 'CGS': 101, 'CGT': 101, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+        }
+      ]
+    },
+    {
+      "run_id": "N-03_demo_normal_discharge__r00",
+      "scenario_id": "N-03_demo_normal_discharge",
+      "checks": [
+        {
+          "check": "manifest_schema",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "check": "manifest_status_complete",
+          "status": "PASS",
+          "detail": "complete"
+        },
+        {
+          "check": "file_hashes_match_manifest",
+          "status": "PASS",
+          "detail": "all files match"
+        },
+        {
+          "check": "observations_schema_normalized_sample_v1",
+          "status": "PASS",
+          "detail": "31 records, 0 invalid"
+        },
+        {
+          "check": "events_schema_fault_event_v1",
+          "status": "PASS",
+          "detail": "8 records, 0 invalid"
+        },
+        {
+          "check": "truth_schema_truth_record_v1",
+          "status": "PASS",
+          "detail": "31 records, 0 invalid"
+        },
+        {
+          "check": "no_truth_fields_in_observations",
+          "status": "PASS",
+          "detail": "none"
+        },
+        {
+          "check": "invariant_source_synthetic_and_unverified",
+          "status": "PASS",
+          "detail": "0 violating records"
+        },
+        {
+          "check": "config_hash_consistent",
+          "status": "PASS",
+          "detail": "0 records with other config_hash"
+        },
+        {
+          "check": "timestamps_rfc3339_consistent_with_t_sim",
+          "status": "PASS",
+          "detail": "0 mismatches"
+        },
+        {
+          "check": "timestamps_strictly_increasing_unique",
+          "status": "PASS",
+          "detail": "0 non-increasing"
+        },
+        {
+          "check": "no_simultaneous_charge_discharge_command",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "null_semantics_no_zero_fill",
+          "status": "PASS",
+          "detail": "0 problems e.g. []"
+        },
+        {
+          "check": "ina219_join_uses_no_future_samples",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "nano_samples_5hz",
+          "status": "PASS",
+          "detail": "taken=151 expected=151 boots=1"
+        },
+        {
+          "check": "telemetry_is_every_5th_sample",
+          "status": "PASS",
+          "detail": "samples=151 telemetry_ticks=31"
+        },
+        {
+          "check": "observation_count_1hz",
+          "status": "PASS",
+          "detail": "observations=31 expected~31"
+        },
+        {
+          "check": "truth_count",
+          "status": "PASS",
+          "detail": "truth=31 expected=31"
+        },
+        {
+          "check": "truth_cell_voltage_never_negative",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "heater_not_in_cell_current_path",
+          "status": "PASS",
+          "detail": "i_cap = i_series - i_bleed - i_leak - i_int holds for every record (no 47R term)"
+        },
+        {
+          "check": "truth_no_simultaneous_charge_discharge",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "charge_conservation",
+          "status": "PASS",
+          "detail": "max relative residual 0.00e+00"
+        },
+        {
+          "check": "energy_conservation",
+          "status": "PASS",
+          "detail": "relative residual 0.00e+00 (losses: bleed 0.0466 J, leak 0.0000 J, R17 0.0000 J, R21 12.7009 J, series 0.3810 J)"
+        },
+        {
+          "check": "physics_anchors_recomputed_from_parameters",
+          "status": "PASS",
+          "detail": "C_eq=1.2500F tau_bleed=5000.0s tau_charge=27.50s I0_charge=0.2273A"
+        },
+        {
+          "check": "event_causality",
+          "status": "PASS",
+          "detail": "REQUESTED<=COMMANDED<=APPLIED<=OBSERVABLE, RELEASED after APPLIED"
+        },
+        {
+          "check": "labels_only_from_applied",
+          "status": "PASS",
+          "detail": "31 truth records, 0 label/event mismatches"
+        },
+        {
+          "check": "heat_only_in_simulation_only_domain",
+          "status": "PASS",
+          "detail": "heat_applied=False"
+        },
+        {
+          "check": "events_physical_fault_verified_false",
+          "status": "PASS",
+          "detail": "0 events"
+        },
+        {
+          "check": "scenario_expectations",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "check": "uart_log_frames",
+          "status": "PASS",
+          "detail": "231 frames {'CGA': 62, 'CGC': 63, 'CGD': 30, 'CGE': 12, 'CGS': 31, 'CGT': 31, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+        }
+      ]
+    },
+    {
+      "run_id": "S-01_demo_adc_anomaly__r00",
+      "scenario_id": "S-01_demo_adc_anomaly",
+      "checks": [
+        {
+          "check": "manifest_schema",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "check": "manifest_status_complete",
+          "status": "PASS",
+          "detail": "complete"
+        },
+        {
+          "check": "file_hashes_match_manifest",
+          "status": "PASS",
+          "detail": "all files match"
+        },
+        {
+          "check": "observations_schema_normalized_sample_v1",
+          "status": "PASS",
+          "detail": "61 records, 0 invalid"
+        },
+        {
+          "check": "events_schema_fault_event_v1",
+          "status": "PASS",
+          "detail": "30 records, 0 invalid"
+        },
+        {
+          "check": "truth_schema_truth_record_v1",
+          "status": "PASS",
+          "detail": "61 records, 0 invalid"
+        },
+        {
+          "check": "no_truth_fields_in_observations",
+          "status": "PASS",
+          "detail": "none"
+        },
+        {
+          "check": "invariant_source_synthetic_and_unverified",
+          "status": "PASS",
+          "detail": "0 violating records"
+        },
+        {
+          "check": "config_hash_consistent",
+          "status": "PASS",
+          "detail": "0 records with other config_hash"
+        },
+        {
+          "check": "timestamps_rfc3339_consistent_with_t_sim",
+          "status": "PASS",
+          "detail": "0 mismatches"
+        },
+        {
+          "check": "timestamps_strictly_increasing_unique",
+          "status": "PASS",
+          "detail": "0 non-increasing"
+        },
+        {
+          "check": "no_simultaneous_charge_discharge_command",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "null_semantics_no_zero_fill",
+          "status": "PASS",
+          "detail": "0 problems e.g. []"
+        },
+        {
+          "check": "ina219_join_uses_no_future_samples",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "nano_samples_5hz",
+          "status": "PASS",
+          "detail": "taken=301 expected=301 boots=1"
+        },
+        {
+          "check": "telemetry_is_every_5th_sample",
+          "status": "PASS",
+          "detail": "samples=301 telemetry_ticks=61"
+        },
+        {
+          "check": "observation_count_1hz",
+          "status": "PASS",
+          "detail": "observations=61 expected~61"
+        },
+        {
+          "check": "truth_count",
+          "status": "PASS",
+          "detail": "truth=61 expected=61"
+        },
+        {
+          "check": "truth_cell_voltage_never_negative",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "heater_not_in_cell_current_path",
+          "status": "PASS",
+          "detail": "i_cap = i_series - i_bleed - i_leak - i_int holds for every record (no 47R term)"
+        },
+        {
+          "check": "truth_no_simultaneous_charge_discharge",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "charge_conservation",
+          "status": "PASS",
+          "detail": "max relative residual 0.00e+00"
+        },
+        {
+          "check": "energy_conservation",
+          "status": "PASS",
+          "detail": "relative residual -0.00e+00 (losses: bleed 0.2910 J, leak 0.0000 J, R17 0.4753 J, R21 0.0000 J, series 0.0065 J)"
+        },
+        {
+          "check": "physics_anchors_recomputed_from_parameters",
+          "status": "PASS",
+          "detail": "C_eq=1.2500F tau_bleed=5000.0s tau_charge=27.50s I0_charge=0.2273A"
+        },
+        {
+          "check": "event_causality",
+          "status": "PASS",
+          "detail": "REQUESTED<=COMMANDED<=APPLIED<=OBSERVABLE, RELEASED after APPLIED"
+        },
+        {
+          "check": "labels_only_from_applied",
+          "status": "PASS",
+          "detail": "61 truth records, 0 label/event mismatches"
+        },
+        {
+          "check": "heat_only_in_simulation_only_domain",
+          "status": "PASS",
+          "detail": "heat_applied=False"
+        },
+        {
+          "check": "events_physical_fault_verified_false",
+          "status": "PASS",
+          "detail": "0 events"
+        },
+        {
+          "check": "scenario_expectations",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "check": "uart_log_frames",
+          "status": "PASS",
+          "detail": "398 frames {'CGA': 95, 'CGC': 96, 'CGD': 60, 'CGE': 23, 'CGS': 61, 'CGT': 61, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+        }
+      ]
+    },
+    {
+      "run_id": "S-02_demo_ntc_cold_vs_open__r00",
+      "scenario_id": "S-02_demo_ntc_cold_vs_open",
+      "checks": [
+        {
+          "check": "manifest_schema",
+          "status": "PASS",
+          "detail": "ok"
+        },
+        {
+          "check": "manifest_status_complete",
+          "status": "PASS",
+          "detail": "complete"
+        },
+        {
+          "check": "file_hashes_match_manifest",
+          "status": "PASS",
+          "detail": "all files match"
+        },
+        {
+          "check": "observations_schema_normalized_sample_v1",
+          "status": "PASS",
+          "detail": "41 records, 0 invalid"
+        },
+        {
+          "check": "events_schema_fault_event_v1",
+          "status": "PASS",
+          "detail": "5 records, 0 invalid"
+        },
+        {
+          "check": "truth_schema_truth_record_v1",
+          "status": "PASS",
+          "detail": "41 records, 0 invalid"
+        },
+        {
+          "check": "no_truth_fields_in_observations",
+          "status": "PASS",
+          "detail": "none"
+        },
+        {
+          "check": "invariant_source_synthetic_and_unverified",
+          "status": "PASS",
+          "detail": "0 violating records"
+        },
+        {
+          "check": "config_hash_consistent",
+          "status": "PASS",
+          "detail": "0 records with other config_hash"
+        },
+        {
+          "check": "timestamps_rfc3339_consistent_with_t_sim",
+          "status": "PASS",
+          "detail": "0 mismatches"
+        },
+        {
+          "check": "timestamps_strictly_increasing_unique",
+          "status": "PASS",
+          "detail": "0 non-increasing"
+        },
+        {
+          "check": "no_simultaneous_charge_discharge_command",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "null_semantics_no_zero_fill",
+          "status": "PASS",
+          "detail": "0 problems e.g. []"
+        },
+        {
+          "check": "ina219_join_uses_no_future_samples",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "nano_samples_5hz",
+          "status": "PASS",
+          "detail": "taken=201 expected=201 boots=1"
+        },
+        {
+          "check": "telemetry_is_every_5th_sample",
+          "status": "PASS",
+          "detail": "samples=201 telemetry_ticks=41"
+        },
+        {
+          "check": "observation_count_1hz",
+          "status": "PASS",
+          "detail": "observations=41 expected~41"
+        },
+        {
+          "check": "truth_count",
+          "status": "PASS",
+          "detail": "truth=41 expected=41"
+        },
+        {
+          "check": "truth_cell_voltage_never_negative",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "heater_not_in_cell_current_path",
+          "status": "PASS",
+          "detail": "i_cap = i_series - i_bleed - i_leak - i_int holds for every record (no 47R term)"
+        },
+        {
+          "check": "truth_no_simultaneous_charge_discharge",
+          "status": "PASS",
+          "detail": "0 records"
+        },
+        {
+          "check": "charge_conservation",
+          "status": "PASS",
+          "detail": "max relative residual 0.00e+00"
+        },
+        {
+          "check": "energy_conservation",
+          "status": "PASS",
+          "detail": "relative residual 0.00e+00 (losses: bleed 0.2286 J, leak 0.0000 J, R17 0.0000 J, R21 0.0000 J, series 0.0000 J)"
+        },
+        {
+          "check": "physics_anchors_recomputed_from_parameters",
+          "status": "PASS",
+          "detail": "C_eq=1.2500F tau_bleed=5000.0s tau_charge=27.50s I0_charge=0.2273A"
+        },
+        {
+          "check": "event_causality",
+          "status": "PASS",
+          "detail": "REQUESTED<=COMMANDED<=APPLIED<=OBSERVABLE, RELEASED after APPLIED"
+        },
+        {
+          "check": "labels_only_from_applied",
+          "status": "PASS",
+          "detail": "41 truth records, 0 label/event mismatches"
+        },
+        {
+          "check": "heat_only_in_simulation_only_domain",
+          "status": "PASS",
+          "detail": "heat_applied=False"
+        },
+        {
+          "check": "events_physical_fault_verified_false",
+          "status": "PASS",
+          "detail": "0 events"
+        },
+        {
+          "check": "scenario_expectations",
+          "status": "PASS",
+          "detail": "[]"
+        },
+        {
+          "check": "uart_log_frames",
+          "status": "PASS",
+          "detail": "211 frames {'CGA': 41, 'CGC': 42, 'CGD': 40, 'CGE': 4, 'CGS': 41, 'CGT': 41, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+        }
+      ]
+    }
+  ],
+  "notice": "synthetic validation only - not measured validation, not a hardware authorization"
+}
