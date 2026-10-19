@@ -1,7 +1,7 @@
 <!-- Author: Yongho Ahn <nanhosoft@gmail.com> -->
 # 모델 가정 공개표 (model_assumptions)
 
-이 문서는 생성기 `cg_sim` v0.1.0이 사용하는 **모든 파라미터**와 그 근거 수준을 공개한다.
+이 문서는 생성기 `cg_sim` v0.2.0이 사용하는 **모든 파라미터**와 그 근거 수준을 공개한다.
 아래 표는 `cg_sim/parameters.py`의 기본값 표에서 **자동 생성**한 것이며(재생성 스크립트는 문서 끝),
 런마다 실제 사용된 값(시나리오 override·샘플링 결과 포함)은 각 `runs/<run_id>/manifest.json`의
 `parameters`(value/unit/source_level/source_note)와 `sampled_params`에 기록된다.
@@ -84,7 +84,8 @@
 | controller | `max_leak_concurrent` | 2 | - | Simultaneous LEAK cells (firmware) |
 | controller | `max_heat_concurrent` | 1 | - | Simultaneous heaters (firmware) |
 | controller | `heater_max_pwm` | 128 | - | PWM upper limit (firmware); larger -> ERR,CONCURRENCY |
-| controller | `self_test_samples` | 2 | - | 5 Hz samples spent in SELF_TEST after boot |
+| controller | `self_test_samples` | 3 | - | 5 Hz samples checked by the power-on self test (POST) |
+| controller | `self_test_max_spread_raw` | 10 | LSB | POST: max tap/bandgap raw spread at rest |
 | controller | `stale_trip_s` | 0.6 | s | ARMED/ACTIVE sample gap > this -> TRIP STALE_SAMPLE |
 | controller | `charge_noresp_pack_v` | 1.0 | V | CHARGE_NO_RESPONSE armed only if pack < this at MOS on |
 | controller | `charge_noresp_window_s` | 3.0 | s | CHARGE_NO_RESPONSE observation window |

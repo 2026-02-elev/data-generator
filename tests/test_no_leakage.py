@@ -51,9 +51,15 @@ def test_export_group_split_and_dataset_configs(demo_dataset, tmp_path):
     assert sum(len(v) for v in man["splits"].values()) == len(set(run_split))
     for dc in ("balanced_training", "deployment_like_prevalence"):
         assert man["dataset_configs"][dc]["class_counts"]
+    # each class is kept with probability n_min / n_class (hash per sample), so the kept count is
+    # binomial around n_min: allow 3 standard deviations (the demo's counts are small)
+    natural = man["class_counts_natural"]
     for sp, counts in man["dataset_configs"]["balanced_training"]["class_counts"].items():
-        if len(counts) > 1:
-            assert max(counts.values()) <= 2.5 * min(counts.values())
+        nat = {k: v for k, v in natural[sp].items() if k != "unlabelled"}
+        n_min = min(nat.values())
+        for cls, kept in counts.items():
+            q = n_min / nat[cls]
+            assert abs(kept - n_min) <= 3 * (nat[cls] * q * (1 - q)) ** 0.5 + 1, (sp, cls, kept, n_min)
 
 
 def test_param_group_split_keeps_repeats_together(tmp_path):

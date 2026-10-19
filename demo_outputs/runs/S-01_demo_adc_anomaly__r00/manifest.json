@@ -12,9 +12,9 @@
   "hardware_operable": true,
   "simulation_only": false,
   "source": "synthetic",
-  "generator_version": "0.1.0",
+  "generator_version": "0.2.0",
   "protocol_version": "1.0",
-  "firmware_behaviour_emulated": "0.1.0",
+  "firmware_behaviour_emulated": "0.2.0",
   "data_layers": {
     "truth.jsonl": "simulator ground truth - NOT an ML input",
     "observations.jsonl": "normalized_sample_v1 (Pi view, 1 Hz)",
@@ -23,8 +23,8 @@
     "ina219_raw.jsonl": "virtual Pi INA219 reads (ina219_raw_v1, written with --emit-uart)",
     "quality_report.json": "checks and statistics"
   },
-  "config_hash": "448a2fbcc39e805071def6ee2b7be500966cd1d550c85ebd4921c59291cf4fe0",
-  "dataset_config_hash": "cbc514f8c4f23dfe86c45283b677ad3c669d96ee9d03256da30c7bb9e3e79a5b",
+  "config_hash": "e5398ea387bda80926ce2fb4769e65e6162cb564bc5e1b068eac67edce76403d",
+  "dataset_config_hash": "47d70ebb3b74fee252381975fdfb7128a593d7caefd89f077b91bbd3c728ee37",
   "seeds": {
     "master_seed": 20261014,
     "run_seed": 9194152726046686333,
@@ -635,11 +635,17 @@
       "source_level": "MODEL_ASSUMPTION",
       "source_note": "Include I^2*R_esr self heating"
     },
+    "self_test_max_spread_raw": {
+      "value": 10,
+      "unit": "LSB",
+      "source_level": "INTENT",
+      "source_note": "POST: max tap/bandgap raw spread at rest"
+    },
     "self_test_samples": {
-      "value": 2,
+      "value": 3,
       "unit": "-",
       "source_level": "INTENT",
-      "source_note": "5 Hz samples spent in SELF_TEST after boot"
+      "source_note": "5 Hz samples checked by the power-on self test (POST)"
     },
     "sensor_revision": {
       "value": "original_direct_2p5v_aref",
@@ -919,19 +925,19 @@
   "files": {
     "truth.jsonl": {
       "records": 61,
-      "sha256": "e20284e3d8933b7faa41581e291a9a2b92c7fff93b60d6cc644073ede80a8082"
+      "sha256": "014950c82e5eba1668cfb52347c368a9d88ce079b58afe8c87072d6f45a957f8"
     },
     "observations.jsonl": {
       "records": 61,
-      "sha256": "8d59bf54367c42eea3abaab7c15c88f3ceb98c813eda9114dbd3052d9ef099a7"
+      "sha256": "11bcb108cf5b8f6e30cec816d7313cea1b9aebc025cb5c888e098ca1d7aab269"
     },
     "events.jsonl": {
       "records": 31,
-      "sha256": "1158f339f5a39829599b06cb19ac8a4e882bb3aec88643ccfd16a86413add3d2"
+      "sha256": "300bf009a05eb29da291dede7b62eba98fe0f1ecd72a4ed7fe6a1afbe7c04d66"
     },
     "nano_uart.log": {
-      "records": 398,
-      "sha256": "c7749fc1d48e08afb384090687564f39af134d0d6bfb69930a413accecb2ace1"
+      "records": 399,
+      "sha256": "aa58aaf243cc8c50b60d2c573733c86d21f6060fe33f32ea98f5e72e67e59c84"
     },
     "ina219_raw.jsonl": {
       "records": 300,
@@ -939,23 +945,23 @@
     },
     "quality_report.json": {
       "records": 1,
-      "sha256": "01da2c28a9aa98ec262d6228b1d15f80720a31226fbbb803fb21f6bd0d4fa6fa"
+      "sha256": "dead864ddbd56d1c30f370bccbdb0af653a36c3d3088e1c2de51c5f43e6b9107"
     }
   },
-  "content_hash": "1d21506dc70fa7f13ca21ffd5e7cac8fe65bea48c5ec478306a9b0fbe292ae04",
+  "content_hash": "b72be7fd8599488919f5e9456edaee9d258b1ea2e204e02bf8ee77151602070b",
   "operational": {
     "started": {
       "note": "non-deterministic operational metadata; excluded from content hashes",
-      "wall_clock_utc": "2026-10-14T06:15:22.611585Z",
+      "wall_clock_utc": "2026-10-19T09:28:10.012054Z",
       "python": "3.13.16",
-      "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
+      "platform": "Linux-6.18.44-fc-v139-x86_64-with-glibc2.39",
       "numpy": "2.5.3"
     },
     "finished": {
       "note": "non-deterministic operational metadata; excluded from content hashes",
-      "wall_clock_utc": "2026-10-14T06:15:22.903353Z",
+      "wall_clock_utc": "2026-10-19T09:28:10.284778Z",
       "python": "3.13.16",
-      "platform": "Linux-6.18.44-fc-v114-x86_64-with-glibc2.39",
+      "platform": "Linux-6.18.44-fc-v139-x86_64-with-glibc2.39",
       "numpy": "2.5.3"
     }
   }

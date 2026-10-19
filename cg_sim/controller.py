@@ -22,7 +22,7 @@ from dataclasses import dataclass
 
 from . import FIRMWARE_EMULATED, PROTOCOL_VERSION
 from . import protocol as P
-from .sensors import TQ_ADC_INVALID, TQ_SHORT_LOW, TQ_VALID, classify_temp, raw_to_tap_v, raw_to_temp_c
+from .sensors import TQ_ADC_INVALID, TQ_SAT_OPEN, TQ_SHORT_LOW, TQ_VALID, classify_temp, raw_to_tap_v, raw_to_temp_c
 
 MAP_VER = "PCB2-20260918-R2"
 PRE_SYNC_ALLOWED = {"SYNC", "PING", "STATUS", "RAW", "CAL", "OFF", "TRIP"}
@@ -85,7 +85,14 @@ class VirtualNano:
         self.meas: dict | None = None
         self.prev_taps: list | None = None
         self.last_sample_us: int | None = None
-        self.self_test_left = int(self.pv["self_test_samples"])
+        self.post_n = 0                       # power-on self test (firmware Controller::*SelfTest)
+        self.post_at_boot = True
+        self.post_vq = 0
+        self.post_ntc_fault = self.post_ntc_sat = False
+        self.post_min = [0] * 5
+        self.post_max = [0] * 5
+        self.post_fail = 0                    # latched locking fail bits
+        self.post_warn = 0
         self.noresp: tuple | None = None      # (t_on_us, pack0) while CHARGE_NO_RESPONSE is armed
         self.reset_flags = 0
         self.boot_trip = 0
@@ -126,7 +133,7 @@ class VirtualNano:
 
     def _idle_state(self) -> str:
         """READY vs LOCKED: LOCKED when every gate is locked or the measurement is not trustworthy."""
-        if self.gates.all_locked():
+        if self.gates.all_locked() or self.post_fail:
             return "LOCKED"
         m = self.meas
         if m is None or m["vq"] & (P.VQ_AREF_INVALID | P.VQ_TAP_INVERSION | P.VQ_STALE):
@@ -241,9 +248,10 @@ class VirtualNano:
         self.boot_trip = {"WATCHDOG": P.TRIP_CODE["WATCHDOG_RESET"],
                           "BROWNOUT": P.TRIP_CODE["BROWNOUT_RESET"]}.get(reason, 0)
         # Same order and fields as the firmware's Controller::begin(): CGV first,
-        # then BOOT with requested = MCUSR reset flags.
+        # then BOOT with requested = MCUSR reset flags, then the self test starts.
         out: list[str] = [P.cgv(FIRMWARE_EMULATED, PROTOCOL_VERSION, MAP_VER, self.cgv_flags())]
         self._ev(t_us, "BOOT", 0, self.reset_flags, 0, reason if reason in RESET_FLAG else "UNKNOWN", out)
+        self._post_start(t_us, True, out)
         return out
 
     def power_loss(self) -> None:
@@ -332,10 +340,11 @@ class VirtualNano:
             if self.state == "BOOT_SAFE":
                 self._set_state(t_us, "SELF_TEST", out)
             if adc is not None:
-                self.self_test_left -= 1
-            if self.self_test_left > 0:
+                self._post_accumulate()
+            if self.post_n < int(self.pv["self_test_samples"]):
                 return out
-            if self.boot_trip:
+            self._post_finish(t_us, out)
+            if self.boot_trip and self.post_at_boot:
                 self.trip = self.boot_trip
                 self._ev(t_us, "TRIP", 0, 0, 0, P.TRIP_NAMES[self.trip], out)
                 self._set_state(t_us, "TRIPPED", out)
@@ -343,6 +352,60 @@ class VirtualNano:
             self._set_state(t_us, self._idle_state(), out)
         self._protect(t_us, adc is not None, out)
         return out
+
+    # ------------------------------------------------------------------ power-on self test
+    def _post_start(self, t_us: int, at_boot: bool, out: list) -> None:
+        self.post_n = 0
+        self.post_at_boot = at_boot
+        self.post_vq = 0
+        self.post_ntc_fault = self.post_ntc_sat = False
+        self._set_state(t_us, "SELF_TEST", out)
+
+    def _post_accumulate(self) -> None:
+        m = self.meas
+        vals = [m["raw"][k] for k in range(4)] + [m["bandgap"]]
+        for i, v in enumerate(vals):
+            if self.post_n == 0 or v < self.post_min[i]:
+                self.post_min[i] = v
+            if self.post_n == 0 or v > self.post_max[i]:
+                self.post_max[i] = v
+        self.post_vq |= m["vq"]
+        aref_ok = not (m["vq"] & P.VQ_AREF_INVALID)
+        if aref_ok and any(c in NTC_FAULT_CODES for c in m["tcodes"]):
+            self.post_ntc_fault = True
+        if any(c == TQ_SAT_OPEN for c in m["tcodes"]):
+            self.post_ntc_sat = True
+        self.post_n += 1
+
+    def _calibration_plausible(self) -> bool:
+        pv = self.pv  # the constants reported by CAL (NOMINAL set)
+        return (2400 <= int(round(pv["aref_v"] * 1000)) <= 2600 and 2500 <= int(pv["ntc_beta_k"]) <= 5000
+                and 1000 <= int(pv["ntc_r25_ohm"]) <= 60000 and 1000 <= int(pv["ntc_pullup_ohm"]) <= 60000)
+
+    def _post_finish(self, t_us: int, out: list) -> None:
+        fail = 0
+        for bit, name in ((P.VQ_AREF_INVALID, "AREF"), (P.VQ_ADC_SATURATED, "ADC_SATURATED"),
+                          (P.VQ_TAP_INVERSION, "TAP_INVERSION")):
+            if self.post_vq & bit:
+                fail |= P.STF[name]
+        if any(hi - lo > self.pv["self_test_max_spread_raw"] for lo, hi in zip(self.post_min, self.post_max)):
+            fail |= P.STF["ADC_UNSTABLE"]
+        if self.post_ntc_fault:
+            fail |= P.STF["NTC_FAULT"]
+        if not self._calibration_plausible():
+            fail |= P.STF["CALIBRATION"]
+        if self.post_at_boot and self.boot_trip:
+            fail |= P.STF["RESET_CAUSE"]
+        warn = P.STW["CAL_NOMINAL"] | P.STW["SIM_OR_BENCH"]   # NOMINAL constants, HOST_SIM_BUILD
+        if self.post_vq & P.VQ_PACK_NEAR_ZERO:
+            warn |= P.STW["PACK_NEAR_ZERO"]
+        if self.post_ntc_sat:
+            warn |= P.STW["NTC_SATURATED"]
+        if self.gates.all_locked():
+            warn |= P.STW["HW_LOCKED"]
+        self.post_fail = fail & P.STF_LOCKING
+        self.post_warn = warn
+        self._ev(t_us, "SELF_TEST", 0, fail, warn, "FAIL" if fail else ("WARN" if warn else "PASS"), out)
 
     def _protect(self, t_us: int, present: bool, out: list) -> None:
         """Protection in the firmware priority order (safety_states.md §2)."""
@@ -460,6 +523,8 @@ class VirtualNano:
             lock |= P.LOCK_NOSYNC
         if self.ntc_fault():
             lock |= P.LOCK_TEMP_SENSOR_FAULT
+        if self.post_fail:
+            lock |= P.LOCK_SELF_TEST_FAILED
         return lock
 
     def _cgs_values(self, t_us: int, seq: int) -> dict:
@@ -607,15 +672,27 @@ class VirtualNano:
                 return False, "TRIPPED", []
             if self.armed():
                 return True, "ALREADY", []
-            if self.state == "LOCKED":
-                return False, ("HARDWARE_LOCKED" if self.gates.all_locked() else "MEAS_INVALID"), []
-            if self.state != "READY":
-                return False, "BAD_STATE", []
+            # firmware cmdArm() order
             if self.meas_invalid():
                 return False, "MEAS_INVALID", []
+            if self.post_fail:
+                return False, "SELF_TEST_FAILED", []
+            if self.state == "LOCKED":
+                return False, "HARDWARE_LOCKED", []
+            if self.state != "READY":
+                return False, "BAD_STATE", []
             self._ev(t_us, "ARM", 0, 1, 1, "HOST", out)
             self._set_state(t_us, "ARMED", out)
             return True, "NONE", []
+        if cmd == "SELFTEST":
+            if self.state == "TRIPPED":
+                return False, "TRIPPED", []
+            if self.state in ("BOOT_SAFE", "SELF_TEST"):
+                return True, "PENDING", []  # the running check's result follows
+            if self.armed() or self.any_output() or self.state not in ("READY", "LOCKED"):
+                return False, "BAD_STATE", []
+            self._post_start(t_us, False, out)
+            return True, "PENDING", []
         if cmd in ("CHARGE", "DISCHARGE"):
             return self._cmd_power(t_us, cmd, a[0], out)
         if cmd in ("ESR", "LEAK", "HEAT"):

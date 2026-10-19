@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cellguard-simulator"
-version = "0.1.0"
+version = "0.2.0"
 description = "CellGuard 4-cell supercapacitor synthetic data generator (SYNTHETIC data; not measured; no hardware authorization)"
 readme = "README.md"
 requires-python = ">=3.11"

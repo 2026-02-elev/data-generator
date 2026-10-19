@@ -59,8 +59,10 @@
     `nano_clock_ppm`만 지원(기본 0).
 12. **보정**: `calibrate`는 C와 R2 시정수만 추정하는 스텁. ESR·누설·열·ADC·INA219 보정은 미구현.
 13. **펌웨어 변경 추종**: 2026-10-14 펌웨어 리뷰 후 변경(POWER 게이트에 하네스 매핑 포함, trip 13–15,
-    NTC 이상 시 시작 거부, lockMask bit6, SELF_TEST 2샘플, READY→LOCKED, 포화 상시 트립, dead-time 200 ms,
+    NTC 이상 시 시작 거부, lockMask bit6, READY→LOCKED, 포화 상시 트립, dead-time 200 ms,
     릴레이 50 ms 시퀀서, LEAK 2셀/HEAT 1셀/PWM≤128, ESR 600 s/LEAK 1800 s)을 문서 기준으로 반영했다.
+    2026-10-19 펌웨어 0.2.0 의 부팅 자체점검(SELF_TEST 3샘플, CGE SELF_TEST, 실패 래치·lockMask bit7, `SELFTEST`
+    명령)도 반영했고 `tests/test_firmware_equivalence.py` 의 세 번째 스크립트(`self_test`)로 실제 펌웨어와 대조한다.
     S-03의 탭 ADC 고착은 READY 상태에서도 (오탐) CELL_OV 트립을 일으킨다 — 센서 고장 라벨과 전기 고장 라벨이
     분리되어 있음을 보여주는 사례로 남겨 두었다.
 14. **펌웨어 동등성**: 가상 제어기는 프로토콜/안전상태 문서 기반 재구현이며 실제 MCU 코드와 바이트 단위

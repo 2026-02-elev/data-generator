@@ -158,7 +158,7 @@
         {
           "check": "uart_log_frames",
           "status": "PASS",
-          "detail": "262 frames {'CGA': 59, 'CGC': 57, 'CGD': 36, 'CGE': 16, 'CGS': 39, 'CGT': 37, 'CGV': 5}; CRC errors inside fault windows 13, outside 0; >192B 0; format errors 0"
+          "detail": "264 frames {'CGA': 53, 'CGC': 58, 'CGD': 40, 'CGE': 17, 'CGS': 39, 'CGT': 38, 'CGV': 5}; CRC errors inside fault windows 14, outside 0; >192B 0; format errors 0"
         }
       ]
     },
@@ -314,7 +314,7 @@
         {
           "check": "uart_log_frames",
           "status": "PASS",
-          "detail": "250 frames {'CGA': 63, 'CGC': 73, 'CGD': 31, 'CGE': 14, 'CGS': 33, 'CGT': 33, 'CGV': 3}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+          "detail": "251 frames {'CGA': 63, 'CGC': 73, 'CGD': 31, 'CGE': 15, 'CGS': 33, 'CGT': 33, 'CGV': 3}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
         }
       ]
     },
@@ -470,7 +470,7 @@
         {
           "check": "uart_log_frames",
           "status": "PASS",
-          "detail": "245 frames {'CGA': 66, 'CGC': 67, 'CGD': 30, 'CGE': 18, 'CGS': 31, 'CGT': 31, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+          "detail": "246 frames {'CGA': 66, 'CGC': 67, 'CGD': 30, 'CGE': 19, 'CGS': 31, 'CGT': 31, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
         }
       ]
     },
@@ -591,7 +591,7 @@
         {
           "check": "energy_conservation",
           "status": "PASS",
-          "detail": "relative residual -0.00e+00 (losses: bleed 0.6631 J, leak 0.5298 J, R17 0.0000 J, R21 0.0000 J, series 0.0000 J)"
+          "detail": "relative residual 0.00e+00 (losses: bleed 0.6631 J, leak 0.5298 J, R17 0.0000 J, R21 0.0000 J, series 0.0000 J)"
         },
         {
           "check": "physics_anchors_recomputed_from_parameters",
@@ -626,7 +626,7 @@
         {
           "check": "uart_log_frames",
           "status": "PASS",
-          "detail": "861 frames {'CGA': 243, 'CGC': 244, 'CGD': 120, 'CGE': 10, 'CGS': 121, 'CGT': 121, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+          "detail": "862 frames {'CGA': 243, 'CGC': 244, 'CGD': 120, 'CGE': 11, 'CGS': 121, 'CGT': 121, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
         }
       ]
     },
@@ -782,7 +782,7 @@
         {
           "check": "uart_log_frames",
           "status": "PASS",
-          "detail": "859 frames {'CGA': 242, 'CGC': 243, 'CGD': 120, 'CGE': 10, 'CGS': 121, 'CGT': 121, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+          "detail": "860 frames {'CGA': 242, 'CGC': 243, 'CGD': 120, 'CGE': 11, 'CGS': 121, 'CGT': 121, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
         }
       ]
     },
@@ -938,7 +938,7 @@
         {
           "check": "uart_log_frames",
           "status": "PASS",
-          "detail": "721 frames {'CGA': 202, 'CGC': 203, 'CGD': 100, 'CGE': 12, 'CGS': 101, 'CGT': 101, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+          "detail": "722 frames {'CGA': 202, 'CGC': 203, 'CGD': 100, 'CGE': 13, 'CGS': 101, 'CGT': 101, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
         }
       ]
     },
@@ -1094,7 +1094,7 @@
         {
           "check": "uart_log_frames",
           "status": "PASS",
-          "detail": "231 frames {'CGA': 62, 'CGC': 63, 'CGD': 30, 'CGE': 12, 'CGS': 31, 'CGT': 31, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+          "detail": "232 frames {'CGA': 62, 'CGC': 63, 'CGD': 30, 'CGE': 13, 'CGS': 31, 'CGT': 31, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
         }
       ]
     },
@@ -1215,7 +1215,7 @@
         {
           "check": "energy_conservation",
           "status": "PASS",
-          "detail": "relative residual -0.00e+00 (losses: bleed 0.2910 J, leak 0.0000 J, R17 0.4753 J, R21 0.0000 J, series 0.0065 J)"
+          "detail": "relative residual 0.00e+00 (losses: bleed 0.2910 J, leak 0.0000 J, R17 0.4753 J, R21 0.0000 J, series 0.0065 J)"
         },
         {
           "check": "physics_anchors_recomputed_from_parameters",
@@ -1250,7 +1250,7 @@
         {
           "check": "uart_log_frames",
           "status": "PASS",
-          "detail": "398 frames {'CGA': 95, 'CGC': 96, 'CGD': 60, 'CGE': 23, 'CGS': 61, 'CGT': 61, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+          "detail": "399 frames {'CGA': 95, 'CGC': 96, 'CGD': 60, 'CGE': 24, 'CGS': 61, 'CGT': 61, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
         }
       ]
     },
@@ -1406,7 +1406,7 @@
         {
           "check": "uart_log_frames",
           "status": "PASS",
-          "detail": "211 frames {'CGA': 41, 'CGC': 42, 'CGD': 40, 'CGE': 4, 'CGS': 41, 'CGT': 41, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
+          "detail": "212 frames {'CGA': 41, 'CGC': 42, 'CGD': 40, 'CGE': 5, 'CGS': 41, 'CGT': 41, 'CGV': 2}; CRC errors inside fault windows 0, outside 0; >192B 0; format errors 0"
         }
       ]
     }

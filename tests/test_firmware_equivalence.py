@@ -95,7 +95,7 @@ class Virtual:
         self.raw = [tap_raw(1200 * (i + 1)) for i in range(4)] + [1023] * 4
         self.t = 0
         self.out = payloads(self.n.boot(0, "POWER_ON"))
-        self._sample(0)
+        self.sampled0 = False  # like the host simulator: the first sample is taken by the first poll (ADV)
 
     def _sample(self, t_ms):
         us = t_ms * 1000
@@ -108,6 +108,9 @@ class Virtual:
         self.raw[3 + cell] = raw
 
     def advance_to(self, t_ms):
+        if not self.sampled0:
+            self.sampled0 = True
+            self._sample(0)
         while self.t < t_ms:
             self.t += 10
             due = self.n.next_due()
@@ -227,6 +230,40 @@ def script2(dev):
     c("OFF")
 
 
+def script3(dev):
+    """Power-on self test failure, latch, repair, SELFTEST re-check and its state rules."""
+    seq = iter(range(1, 1000))
+
+    def c(text, at=None):
+        if at is not None:
+            dev.advance_to(at)
+        dev.cmd(f"CGC,{next(seq)},{text}")
+
+    dev.set_taps([1000, 2000, 3000, 4000])
+    dev.set_ntc_raw(2, 0)                       # NTC 2 shorted at power-on -> POST FAIL
+    c("SELFTEST")                               # NOSYNC
+    c("SYNC")
+    c("SELFTEST", 0)                            # boot check still running -> PENDING
+    c("ARM", 600)                               # SELF_TEST_FAILED
+    dev.set_ntc_raw(2, 1023)
+    c("ARM", 1000)                              # still latched
+    c("SELFTEST")
+    c("ARM", 1100)                              # BAD_STATE while checking
+    dev.set_taps([1000, 2100, 3000, 4000])      # tap 2 jumps during the check -> ADC_UNSTABLE
+    dev.advance_to(1300)
+    dev.set_taps([1000, 2000, 3000, 4000])
+    c("PING", 2000)
+    c("SELFTEST", 2200)
+    c("PING", 3000)
+    c("ARM")
+    c("SELFTEST")                               # BAD_STATE when armed
+    c("TRIP")
+    c("SELFTEST")                               # TRIPPED
+    c("RESET", 3400)
+    c("SELFTEST")
+    dev.advance_to(4400)
+
+
 def acks(out):
     return [p for p in out if p.startswith("CGA,")]
 
@@ -236,7 +273,8 @@ def events(out):
     return [tuple(p.split(",")[3:8]) for p in out if p.startswith("CGE,")]
 
 
-@pytest.fixture(scope="module", params=[script, script2], ids=["faults_and_trips", "limits_and_timers"])
+@pytest.fixture(scope="module", params=[script, script2, script3],
+                ids=["faults_and_trips", "limits_and_timers", "self_test"])
 def outputs(request):
     host = FW / "tests" / "host"
     if not (host / "Makefile").exists() or shutil.which("g++") is None:

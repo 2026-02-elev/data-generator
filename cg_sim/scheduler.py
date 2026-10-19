@@ -836,6 +836,10 @@ class Engine:
     # ------------------------------------------------------------------ run
     def run_all(self) -> dict:
         run = self.run
+        # sensor-path faults at t = 0 are present at power-on: the Nano's self test already sees them
+        at_power_on = [a for a in run.actions if a["type"] == "SENSOR_FAULT" and float(a["t_s"]) == 0.0]
+        for a in at_power_on:
+            self._on_action(0, a)
         self._nano_tx(0, self.nano.boot(0, "POWER_ON"))
         self.stats["nano_boots"] += 1
         self._push(0, "sample", (self.sample_chain, 0))
@@ -847,7 +851,8 @@ class Engine:
         self._fevent(0, "REQUESTED", "NONE", None, req="SYNC", command="SYNC", note="host start-up")
         self._host_send(0, "SYNC")
         for a in run.actions:
-            self._push(int(round(float(a["t_s"]) * US)), "action", a)
+            if not any(a is b for b in at_power_on):
+                self._push(int(round(float(a["t_s"]) * US)), "action", a)
         drain_us = self.end_us + int(0.5 * US)
         while self.heap:
             t_us, _prio, _n, kind, payload = heapq.heappop(self.heap)

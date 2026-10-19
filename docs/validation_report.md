@@ -1,5 +1,5 @@
 <!-- Author: Yongho Ahn <nanhosoft@gmail.com> -->
-# 검증 보고서 (validation_report) — cg_sim 0.1.0
+# 검증 보고서 (validation_report) — cg_sim 0.2.0
 
 - 날짜: 2026-10-14 (펌웨어 리뷰 후 변경 반영: POWER 게이트⊃하네스 매핑, trip 13–15, NTC 이상 시작 거부, lockMask bit6), 환경: Python 3.13.16 / Linux x86_64, numpy 2.5.3, PyYAML 6.0.1, jsonschema 4.26.0,
   pytest 9.1.1, pyarrow 26.0.0 (선택).
@@ -11,7 +11,7 @@
 
 ```bash
 pip install -r requirements-dev.txt          # 또는: pip install -e ".[dev,parquet]"
-python -m pytest -q                           # 128 passed
+python -m pytest -q                           # 133 passed
 
 # 데모(저장소의 demo_outputs/와 바이트 동일하게 재생성; manifest.operational 제외)
 python -m cg_sim generate --config examples/small_demo.yaml --out demo_outputs/runs --emit-uart
@@ -30,20 +30,21 @@ python -m cg_sim export --path runs/full --format parquet --split-by run_id
 
 ## 2. 자동 시험 결과
 
-`python -m pytest -q` → **128 passed** (약 20 s). 실패 0, skip 0(pyarrow 설치 환경; 미설치 시 Parquet 1건 skip).
+`python -m pytest -q` → **133 passed** (약 20 s). 실패 0, skip 0(pyarrow 설치 환경; 미설치 시 Parquet 1건 skip).
 
 | 파일 | 수 | 범위 |
 |---|---:|---|
 | test_physics.py | 14 | 1.25 F, τ_bleed 5000 s, 22 Ω 0.2273 A/1.136 W + RC 해석해(rel 1e-7), 4.8 V/10 Ω −0.48 A/2.304 W, 부호, 릴레이·H4 개방 시 I=0 & R2 지속, 히터 비전기부하(0.532 W), ESR 단자 강하 I·0.47 & I=0이면 0, 누설 v/220 + R2 유지, ESR 직렬 합산, v≥0 클램프, 전하·에너지 보존, dt 절반 수렴, 10 Ω 변형 |
 | test_sensors.py | 9 | 5 V→2.389 V(raw 978), 포화 5.233 V, LSB 5.11 mV, 탭 차분·잡음 상관(cov≈−var(tap)), NTC 25 °C=2.5 V, 저온·단선 동일 포화, 단락, 가상 개조 센서, INA219 null≠0 A, 부호 보정, 고착·AREF·탭역전 플래그 |
 | test_thermal.py | 7 | 히터 전력·PWM, 1차 응답 해석해, NTC 지연·결합, HEAT 기본 잠금(HARDWARE_LOCKED), 원 NTC에서 TEMP_INVALID 거부, 52 °C 소프트 정지, 60 °C 트립 |
-| test_controller.py | 27 | 부트(SELF_TEST 2샘플)/LOCKED/NOSYNC, ARM≠출력, 릴레이 50 ms 시퀀서(OK,PENDING), 4.80 V·1.60 V 정지(재시작 없음, ADC 양자화 반영), 5.05/1.70 래치·RESET 조건, 0.35 V, 히터 VALID 전용 보호·PWM≤128·히터 1개, 하트비트 5 s, CONFLICT/DEADTIME 200 ms, seq 중복·OLDSEQ·wrap, STOP 상시 수락, TIMEOUT·LEAK 2셀 제한, SYNC, CGT 레이아웃·논리 마스크, **truth 비참조 보호**, 워치독 리셋, **하네스 매핑 없는 POWER 잠금**, **NTC 단락 시작 거부(TEMP_INVALID)·TEMP_SENSOR_FAULT·lockMask bit6**, **CHARGE_NO_RESPONSE / TAP_STEP**(단위+시나리오), 정상 램프·ESR 계단 오검출 없음, AREF READY→LOCKED, 포화 상시 트립 |
-| test_uart.py | 15 | CRC `123456789→0x29B1`, 손상/형식/소문자/길이 거부, 엄격 정수, 필드 수, 최악 프레임 ≤192 B, 스트림 재조립(노이즈·`$` 재시작·오버플로), seq wrap·중복·결측 슬롯, 생성 로그 파싱·1 Hz, CRC 오류는 결함 창 안에서만 |
+| test_controller.py | 30 | 부트 자체점검(SELF_TEST 3샘플, PASS/WARN/FAIL, 실패 래치·SELFTEST 재점검, raw 흔들림, 리셋 원인)/LOCKED/NOSYNC, ARM≠출력, 릴레이 50 ms 시퀀서(OK,PENDING), 4.80 V·1.60 V 정지(재시작 없음, ADC 양자화 반영), 5.05/1.70 래치·RESET 조건, 0.35 V, 히터 VALID 전용 보호·PWM≤128·히터 1개, 하트비트 5 s, CONFLICT/DEADTIME 200 ms, seq 중복·OLDSEQ·wrap, STOP 상시 수락, TIMEOUT·LEAK 2셀 제한, SYNC, CGT 레이아웃·논리 마스크, **truth 비참조 보호**, 워치독 리셋, **하네스 매핑 없는 POWER 잠금**, **NTC 단락 시작 거부(TEMP_INVALID)·TEMP_SENSOR_FAULT·lockMask bit6**, **CHARGE_NO_RESPONSE / TAP_STEP**(단위+시나리오), 정상 램프·ESR 계단 오검출 없음, AREF READY→LOCKED, 포화 상시 트립 |
+| test_uart.py | 17 | CRC `123456789→0x29B1`, 손상/형식/소문자/길이 거부, 엄격 정수, 필드 수, 최악 프레임 ≤192 B, 스트림 재조립(노이즈·`$` 재시작·오버플로), seq wrap·중복·결측 슬롯, 생성 로그 파싱·1 Hz, CRC 오류는 결함 창 안에서만, `ina219_raw.jsonl` 형식·관측 전류와 일치, INA219 미설치 = 읽기 없음 |
 | test_schema.py | 8 | 스키마 동일성, 예제 샘플, 합성 불변조건, 생성 레코드 4종 스키마, `validate-dataset` PASS 및 변조 탐지, CALIBRATED 강제 조건, 전 파라미터 provenance |
 | test_reproducibility.py | 6 | 동일 seed/config 바이트 동일, wall-clock은 operational만, seed 파생 순서 무관, 부분 생성=전체 생성, config/seed 변경 시 해시 변경, 중단 시 `status=incomplete` |
 | test_no_leakage.py | 6 | 관측에 truth 필드 없음, 제어기 모듈 truth import 없음, 피처셋 규칙, run_id 그룹 분할, param_group 분할(N-05), boundary 기본 제외 |
 | test_scenario.py | 24 | 전 패밀리 커버, YAML `OFF` 문자열, 15종 무효 시나리오 오류 메시지, 전역 안전 플래그, 반복·파라미터 샘플링 기록, 고장 3중 의미+지연, 요청≠적용 시 음성 라벨, 정지 중 ESR 비관측, 전이 모호 창 |
 | test_export.py | 6 | CSV/Parquet, 보정 스텁(τ≈5000 s, 합성 → CALIBRATED 거부), HC595 역순 매핑 왕복, CLI 장치 경로 거부·`python -m` 진입, SVG 리포트 |
+| test_firmware_equivalence.py | 6 | 펌웨어 호스트 시뮬레이터와 CGA·CGE 순서 일치 — 고장/트립, 한계/시퀀서, **부팅 자체점검·SELFTEST** 3개 스크립트 |
 
 ## 3. 물리 손검산·수치 검증 (`check-physics`, `demo_outputs/check_physics.json`)
 
@@ -174,18 +175,19 @@ split 내 최소 클래스 수에 맞춘 표본 선택(train: 4–12개/클래�
 
 ## 6. 실패·검증 불가 항목과 남은 위험 (정직한 목록)
 
-검증 실패 항목: **없음** (128/128 테스트, 2개 데이터셋 validate-dataset PASS).
+검증 실패 항목: **없음** (133/133 테스트, 2개 데이터셋 validate-dataset PASS).
 
 검증할 수 없었던 것(실측 부재):
 
 1. 모든 MODEL_ASSUMPTION 값(C 공차, 기본 ESR, PC817 CTR, 열 상수, ADC 잡음, INA219 특성) — `model_assumptions.md`.
 2. 하네스 셀 매핑, RLY1/RLY2 NO/NC, R17 실장값(22 vs 10 Ω), MP1584 출력, REF3025 실제값.
 3. 가상 제어기와 실제 펌웨어의 **완전한** 동등성. `tests/test_firmware_equivalence.py` 가 펌웨어 저장소의
-   호스트 시뮬레이터(실제 C++ 제어 로직)와 `VirtualNano` 에 같은 ADC 값·명령·시각을 넣어 두 시나리오
-   (고장 주입/트립, 정상 한계/시퀀서/dead-time/CHARGE_NO_RESPONSE/히터 한계/ESR 타임아웃)에서
+   호스트 시뮬레이터(실제 C++ 제어 로직)와 `VirtualNano` 에 같은 ADC 값·명령·시각을 넣어 세 시나리오
+   (고장 주입/트립, 정상 한계/시퀀서/dead-time/CHARGE_NO_RESPONSE/히터 한계/ESR 타임아웃,
+   부팅 자체점검 실패·래치·SELFTEST 재점검·raw 흔들림·상태별 SELFTEST 거절)에서
    **CGA 응답과 CGE 이벤트 순서(코드·셀·요청·명령·사유)가 일치**함을 확인한다. 이 교차 시험으로
    OFF 응답(`NONE`), RELAY_ON 사유(`HOST`), 정지 이벤트의 requested 값, 트립 시 이벤트 순서와 즉시 릴레이 개방,
-   DISARM 이벤트, 릴레이가 닫혀 있는 동안 ACTIVE 유지, 부팅 시 CGV→BOOT 순서를 펌웨어에 맞췄다.
+   DISARM 이벤트, 릴레이가 닫혀 있는 동안 ACTIVE 유지, 부팅 시 CGV→BOOT→STATE(SELF_TEST) 순서, ARM 거절 사유 순서를 펌웨어에 맞췄다.
    남은 차이: 이벤트 `millis` 와 텔레메트리 시점은 루프 시간 분해능(펌웨어 10 ms 폴링) 때문에 비교하지 않으며,
    CGT/CGS 필드 값의 프레임 단위 일치는 시험하지 않았다. 펌웨어 체크아웃이 없으면 이 시험은 skip 된다.
 4. OBSERVABLE 판정 기준(2 LSB, 0.5 °C)은 휴리스틱이며 실제 탐지기 성능과 무관.

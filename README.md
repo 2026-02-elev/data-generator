@@ -27,7 +27,7 @@ pip install -e ".[parquet,dev]"            # Parquet export + pytest (선택)
 ## 재현 명령
 
 ```bash
-python -m pytest -q                                                    # 128 passed (펌웨어 동등성 시험 포함: ../arudino-firmware 또는 CELLGUARD_FIRMWARE_DIR 필요)
+python -m pytest -q                                                    # 133 passed (펌웨어 동등성 시험 포함: ../arudino-firmware 또는 CELLGUARD_FIRMWARE_DIR 필요)
 
 # 소량 데모 (demo_outputs/ 와 바이트 동일하게 재생성됨; manifest.operational 만 다름)
 cg-sim validate-config  --config examples/small_demo.yaml

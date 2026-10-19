@@ -1,5 +1,5 @@
 run_id                               family domain                       dur_s    obs  miss%  Tsat% Imiss% events trips
-C-01_demo_uart_errors__r00           C-01   hardware_compatible_model       40     41   19.5   80.5    2.4     25 -
+C-01_demo_uart_errors__r00           C-01   hardware_compatible_model       40     41   12.2   87.8    2.4     25 -
 C-02_demo_heartbeat_loss__r00        C-02   hardware_compatible_model       40     41   19.5   80.5    2.4     20 HEARTBEAT_TIMEOUT
 F-01_demo_esr_cell2__r00             F-01   hardware_compatible_model       30     31    0.0  100.0    3.2     22 -
 F-03_demo_leak_cell1__r00            F-03   hardware_compatible_model      120    121    0.0  100.0    0.8     11 -

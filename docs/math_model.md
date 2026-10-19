@@ -114,7 +114,12 @@ cell_1 = tap_0,  cell_k = tap_k − tap_{k−1}
 
 CG-UART-1.0(펌웨어 `docs/uart_protocol.md`)과 `docs/safety_states.md` §1–§3b를 따른다.
 
-- 상태: BOOT_SAFE → SELF_TEST(5 Hz 샘플 2회) → READY/LOCKED → ARMED → ACTIVE → TRIPPED.
+- 상태: BOOT_SAFE → SELF_TEST(5 Hz 샘플 3회, 부팅 자체점검) → READY/LOCKED → ARMED → ACTIVE → TRIPPED.
+- 부팅 자체점검(펌웨어 0.2.0, 펌웨어 `docs/self_test.md` 와 동일): 출력 OFF 상태의 3샘플에서 AREF·탭 포화·탭 역전·
+  raw 흔들림(최대−최소 > 10 LSB)·NTC 단락·교정값을 보고 `CGE SELF_TEST,0,<실패>,<경고>,PASS|WARN|FAIL` 을 낸다.
+  실패(리셋 원인 제외)는 LOCKED 로 래치(lockMask bit7 `SELF_TEST_FAILED`, ARM → `SELF_TEST_FAILED`)되고 `SELFTEST`
+  재점검 통과까지 유지된다. 가상 Nano 의 경고는 항상 `CAL_NOMINAL`·`SIM_OR_BENCH` 를 포함한다.
+  시나리오의 t = 0 센서 고장(SENSOR_FAULT)은 **전원 투입 시점부터 존재**하는 것으로 보고 부팅 전에 적용한다.
   LOCKED = 모든 게이트 잠김 **또는** 측정 불신(AREF 이상, 탭 역전, STALE); READY에서 이런 측정 오류가 생기면
   LOCKED로, 회복되면 READY로 돌아간다. 워치독/브라운아웃 부팅은 TRIPPED(WATCHDOG_RESET/BROWNOUT_RESET).
 - 보호 우선순위(매 5 Hz 샘플, §2): 1 AREF 이상(ARMED→TRIP / READY→LOCKED) · 2 탭 포화(SELF_TEST 이후 모든

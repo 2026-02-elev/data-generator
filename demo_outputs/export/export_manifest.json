@@ -162,10 +162,10 @@
           "normal": 9,
           "ESR": 10,
           "HEAT": 10,
-          "sensor_fault": 7
+          "sensor_fault": 5
         },
         "val": {
-          "normal": 95,
+          "normal": 93,
           "LEAK": 90
         }
       }
@@ -176,9 +176,9 @@
         "train": {
           "normal": 209,
           "transport_fault": 1,
-          "ESR": 3,
+          "ESR": 2,
           "HEAT": 4,
-          "sensor_fault": 4
+          "sensor_fault": 3
         },
         "val": {
           "normal": 132,

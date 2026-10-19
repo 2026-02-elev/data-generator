@@ -30,7 +30,8 @@ class Rig:
         self.n.boot(0)
         self.t = 0
         self.seq = 0
-        self.sample(cells, t_ms=0)            # SELF_TEST takes two 5 Hz samples
+        self.sample(cells, t_ms=0)            # power-on self test: three 5 Hz samples
+        self.sample(cells)
         self.sample(cells)
 
     def sample(self, cells=(1.0,) * 4, temps=(22.0,) * 4, ntc_raw=None, t_ms=None, taps=None):
@@ -385,3 +386,60 @@ def test_scenario_ntc_short_while_charging_trips_and_locks_are_reported():
     mid = [r for r in eng.obs_inner.records if 2 <= r["t_sim_s"] <= 4][0]
     assert mid["power_requested"]["charge"] and mid["fault_commanded"] == {"esr_mask": 0, "leak_mask": 0,
                                                                             "heat": [0, 0, 0, 0]}
+
+
+# ---- power-on self test (firmware 0.2.0, docs/self_test.md) ---------------------------------------
+
+def self_test_events(r):
+    return [e for e in r.n.events if e["code"] == "SELF_TEST"]
+
+
+def test_power_on_self_test_reports_warnings_and_passes():
+    r = Rig()
+    (e,) = self_test_events(r)
+    assert e["requested"] == 0 and e["reason"] == "WARN"
+    assert e["commanded"] == P.STW["NTC_SATURATED"] | P.STW["CAL_NOMINAL"] | P.STW["SIM_OR_BENCH"]
+    assert e["millis"] == 400 and r.n.state == "READY"
+    locked = Rig(gates=Gates())
+    assert self_test_events(locked)[0]["commanded"] & P.STW["HW_LOCKED"]
+
+
+def test_self_test_failure_latches_until_selftest_passes():
+    n = VirtualNano(default_pv(), OPEN_GATES)
+    n.boot(0)
+    short = [1023, 1023, 0, 1023]   # NTC 3 shorted at power-on
+    for k in range(3):
+        n.on_sample(k * 200_000, adc_for(taps_of((1.0,) * 4), ntc_raw=short))
+    (e,) = [e for e in n.events if e["code"] == "SELF_TEST"]
+    assert e["requested"] == P.STF["NTC_FAULT"] and e["reason"] == "FAIL"
+    assert n.state == "LOCKED" and n.lock_mask() & P.LOCK_SELF_TEST_FAILED
+    assert "SELF_TEST_FAILED" in P.lock_names(n.lock_mask())
+    t = 600_000
+    assert n.handle_payload(t, P.cgc(1, "SYNC"))[0] == "CGA,1,OK,NONE"
+    assert n.handle_payload(t, P.cgc(2, "ARM"))[0] == "CGA,2,ERR,SELF_TEST_FAILED"
+    n.on_sample(t, adc_for(taps_of((1.0,) * 4)))   # repaired: still latched
+    assert n.state == "LOCKED"
+    assert n.handle_payload(t, P.cgc(3, "SELFTEST"))[0] == "CGA,3,OK,PENDING"
+    assert n.state == "SELF_TEST"
+    assert n.handle_payload(t, P.cgc(4, "ARM"))[0] == "CGA,4,ERR,SELF_TEST_FAILED"   # firmware order
+    for k in range(1, 4):
+        n.on_sample(t + k * 200_000, adc_for(taps_of((1.0,) * 4)))
+    assert [e["reason"] for e in n.events if e["code"] == "SELF_TEST"] == ["FAIL", "WARN"]
+    assert n.state == "READY" and not n.lock_mask() & P.LOCK_SELF_TEST_FAILED
+    assert n.handle_payload(t + 800_000, P.cgc(5, "ARM"))[0] == "CGA,5,OK,NONE"
+    assert n.handle_payload(t + 800_000, P.cgc(6, "SELFTEST"))[0] == "CGA,6,ERR,BAD_STATE"
+
+
+def test_self_test_detects_unstable_taps_and_reports_reset_cause():
+    n = VirtualNano(default_pv(), OPEN_GATES)
+    n.boot(0)
+    for k, v in enumerate((1.0, 1.1, 1.0)):   # tap 1 moves ~100 mV at rest: loose contact
+        n.on_sample(k * 200_000, adc_for(taps_of((v, 1.0, 1.0, 1.0))))
+    assert [e for e in n.events if e["code"] == "SELF_TEST"][0]["requested"] == P.STF["ADC_UNSTABLE"]
+    w = VirtualNano(default_pv(), OPEN_GATES)
+    w.boot(0, "WATCHDOG")
+    for k in range(3):
+        w.on_sample(k * 200_000, adc_for(taps_of((1.0,) * 4)))
+    codes = [(e["code"], e["reason"]) for e in w.events]
+    assert codes[-3:] == [("SELF_TEST", "FAIL"), ("TRIP", "WATCHDOG_RESET"), ("STATE", "TRIPPED")]
+    assert w.post_fail == 0   # the reset cause is reported, the trip latch handles it
