@@ -1,0 +1,38 @@
+{
+  "chosen_on_inner": "split_conformal",
+  "rule": "On the inner folds only, among methods with 95% coverage at least 0.949 choose the smallest mean width. If none qualify, keep split conformal.",
+  "rows": [
+    {
+      "model": "extra_trees_v1_base",
+      "method": "split_conformal",
+      "used_for_adoption": false,
+      "coverage_95": 0.9344703770197487,
+      "mean_width": 3640.01968981675,
+      "coverage_0-1000": 0.9941002949852508,
+      "coverage_1000-3000": 0.9547619047619048,
+      "coverage_3000+": 0.8535211267605634,
+      "coverage_by_batch": {
+        "b1": 0.9494047619047619,
+        "b2": 0.9139784946236559,
+        "b3": 0.9288389513108615,
+        "b4": 0.9439655172413793
+      }
+    },
+    {
+      "model": "extra_trees_downweight_censored",
+      "method": "split_conformal",
+      "used_for_adoption": true,
+      "coverage_95": 0.952423698384201,
+      "mean_width": 3346.731030487106,
+      "coverage_0-1000": 1.0,
+      "coverage_1000-3000": 0.9714285714285714,
+      "coverage_3000+": 0.8845070422535212,
+      "coverage_by_batch": {
+        "b1": 0.9553571428571429,
+        "b2": 0.9605734767025089,
+        "b3": 0.9438202247191011,
+        "b4": 0.9482758620689655
+      }
+    }
+  ]
+}

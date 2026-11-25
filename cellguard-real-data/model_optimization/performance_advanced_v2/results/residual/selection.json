@@ -1,0 +1,8 @@
+{
+  "adopted": "ridge",
+  "beats_published_ridge_and_detector": false,
+  "test_used_for_selection": false,
+  "val_leak_events": "Official validation has no LEAK events, so LEAK recall cannot be optimized on that split.",
+  "rule": "Replace ridge alpha 0.1 only if validation normal MAE is at most 0.0036587928360879915 and the restored temperature-rise detector is not worse than published validation HEAT onset 0.6, ESR onset 0.18181818181818182, and normal onsets 2. Official validation has no LEAK events. Test is not used.",
+  "published_detector_kept": "persistence plus temperature rise, alpha 0.2, temp threshold 0.7 C"
+}

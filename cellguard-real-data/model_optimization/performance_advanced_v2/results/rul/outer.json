@@ -1,0 +1,170 @@
+[
+  {
+    "name": "extra_trees_v1_base",
+    "status": "COMPLETED",
+    "cell_mae": 545.019500073745,
+    "bins": {
+      "0-1000": 226.96290156005148,
+      "1000-3000": 490.0672986219353,
+      "3000+": 913.7550254424838
+    },
+    "early": 0.027777777777777776,
+    "n": 1114,
+    "batch_mae": 701.7949962525065,
+    "batch_early": 0.027777777777777776
+  },
+  {
+    "name": "extra_trees_downweight_censored",
+    "status": "COMPLETED",
+    "cell_mae": 448.06098596459026,
+    "bins": {
+      "0-1000": 150.37220283014116,
+      "1000-3000": 356.9279229762268,
+      "3000+": 840.152208324283
+    },
+    "early": 0.027777777777777776,
+    "n": 1114,
+    "batch_mae": 649.3284176631701,
+    "batch_early": 0.03148148148148148
+  },
+  {
+    "name": "random_forest",
+    "status": "COMPLETED",
+    "cell_mae": 494.5110172350731,
+    "bins": {
+      "0-1000": 193.39872428031939,
+      "1000-3000": 406.38384639617016,
+      "3000+": 886.3151836125396
+    },
+    "early": 0.037037037037037035,
+    "n": 1114,
+    "batch_mae": 711.8375700586988,
+    "batch_early": 0.027777777777777776
+  },
+  {
+    "name": "lightgbm",
+    "status": "COMPLETED",
+    "cell_mae": 536.8835663232215,
+    "bins": {
+      "0-1000": 207.9930247912544,
+      "1000-3000": 409.71489316868144,
+      "3000+": 1001.4039502788376
+    },
+    "early": 0.022222222222222223,
+    "n": 1114,
+    "batch_mae": 810.0512482359916,
+    "batch_early": 0.03148148148148148
+  },
+  {
+    "name": "xgboost",
+    "status": "COMPLETED",
+    "cell_mae": 535.6779987334777,
+    "bins": {
+      "0-1000": 193.99486710750952,
+      "1000-3000": 464.06044093540737,
+      "3000+": 946.6919590050067
+    },
+    "early": 0.024074074074074074,
+    "n": 1114,
+    "batch_mae": 729.2693259151021,
+    "batch_early": 0.022222222222222223
+  },
+  {
+    "name": "catboost",
+    "status": "COMPLETED",
+    "cell_mae": 712.0052228641808,
+    "bins": {
+      "0-1000": 350.9538701460498,
+      "1000-3000": 542.9272142592192,
+      "3000+": 1256.819792400886
+    },
+    "early": 0.014814814814814815,
+    "n": 1114,
+    "batch_mae": null,
+    "batch_skipped_reason": "Cell MAE did not beat the V1 Extra Trees reference, and this model is not the inner-fold candidate."
+  },
+  {
+    "name": "torch_mlp",
+    "status": "COMPLETED",
+    "cell_mae": 2223.3612995231174,
+    "bins": {
+      "0-1000": 1060.8001344362192,
+      "1000-3000": 1314.2823229250453,
+      "3000+": 4409.0553984967755
+    },
+    "early": 0.9666666666666667,
+    "n": 1114,
+    "batch_mae": null,
+    "batch_skipped_reason": "Cell MAE did not beat the V1 Extra Trees reference, and this model is not the inner-fold candidate."
+  },
+  {
+    "name": "torch_residual",
+    "status": "COMPLETED",
+    "cell_mae": 1734.3728233162763,
+    "bins": {
+      "0-1000": 744.4333948413882,
+      "1000-3000": 1058.6523368704886,
+      "3000+": 3479.1392192605517
+    },
+    "early": 0.5203703703703704,
+    "n": 1114,
+    "batch_mae": null,
+    "batch_skipped_reason": "Cell MAE did not beat the V1 Extra Trees reference, and this model is not the inner-fold candidate."
+  },
+  {
+    "name": "torch_gru",
+    "status": "COMPLETED",
+    "cell_mae": 1632.9237983196813,
+    "bins": {
+      "0-1000": 665.8935681008307,
+      "1000-3000": 667.1174985613142,
+      "3000+": 3699.0136404118066
+    },
+    "early": 0.8333333333333334,
+    "n": 1114,
+    "batch_mae": null,
+    "batch_skipped_reason": "Cell MAE did not beat the V1 Extra Trees reference, and this model is not the inner-fold candidate."
+  },
+  {
+    "name": "torch_lstm",
+    "status": "COMPLETED",
+    "cell_mae": 1674.4724717200124,
+    "bins": {
+      "0-1000": 813.3307868709958,
+      "1000-3000": 665.7406880696615,
+      "3000+": 3690.231289457939
+    },
+    "early": 0.8537037037037037,
+    "n": 1114,
+    "batch_mae": null,
+    "batch_skipped_reason": "Cell MAE did not beat the V1 Extra Trees reference, and this model is not the inner-fold candidate."
+  },
+  {
+    "name": "torch_tcn",
+    "status": "COMPLETED",
+    "cell_mae": 1886.425022207428,
+    "bins": {
+      "0-1000": 1135.2933264088138,
+      "1000-3000": 1115.4983878907703,
+      "3000+": 3515.785110344685
+    },
+    "early": 0.4185185185185185,
+    "n": 1114,
+    "batch_mae": null,
+    "batch_skipped_reason": "Cell MAE did not beat the V1 Extra Trees reference, and this model is not the inner-fold candidate."
+  },
+  {
+    "name": "weibull_aft",
+    "status": "COMPLETED",
+    "cell_mae": 912.1456541009078,
+    "bins": {
+      "0-1000": 445.27833578490413,
+      "1000-3000": 714.8601642876606,
+      "3000+": 1591.3792502436938
+    },
+    "early": 0.07592592592592592,
+    "n": 1114,
+    "batch_mae": null,
+    "batch_skipped_reason": "Cell MAE did not beat the V1 Extra Trees reference, and this model is not the inner-fold candidate."
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "dev_class_counts": {
+    "NORMAL": 7456,
+    "ESR": 80,
+    "LEAK": 528,
+    "HEAT": 231
+  },
+  "v1_failure_mode": "V1 networks used sqrt class weights and sqrt sample weights together, stopped on the tail of the same development rows, and took argmax. Official validation has no LEAK rows, so a low normal threshold floods false alarms.",
+  "scaler": "TrainImputerScaler fit on the first development run only, then applied to every window.",
+  "threshold": "tau is chosen on the second development run and frozen before the inner holdout.",
+  "sequence_input": "Last 16 same-run samples of four voltages and four temperatures ending at the window target. The 44 aggregate features are not reshaped into a fake sequence."
+}

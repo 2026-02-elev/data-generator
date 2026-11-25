@@ -1,0 +1,44 @@
+# Declared before any V2 result is read. Do not change these rules after seeing results.
+seed_outer: 0
+seed_inner: 7
+raw_rar_opened: false
+cycles_csv: "C:/Users/202sm/OneDrive/문서/카카오톡 받은 파일/cycles.csv"
+false_alarm_cap: 0.016
+v1_fault_macro_f1: 0.8461337656154174
+v1_fault_false_alarm: 0.013759328358208955
+v1_residual_val_mae_v: 0.0036587928360879915
+v1_et_cell_mae: 591.5
+v1_et_batch_mae: 701.8
+v1_et_coverage: 0.935
+v1_et_early: 0.024
+v1_et_width: 3837.0
+v1_gpr_cell_mae: 650.1
+v1_gpr_batch_mae: 1022.1
+v1_gpr_coverage: 0.949
+v1_gpr_early: 0.026
+v1_gpr_width: 4951.0
+published_detector:
+  alpha: 0.2
+  temp_mode: rise
+  temp_threshold_c: 0.7
+  volt_threshold_v: 0.025206015466180683
+  quantile: 0.999
+  val_heat_onset_recall: 0.6
+  val_esr_onset_recall: 0.18181818181818182
+  val_normal_onsets: 2
+goals_not_guarantees:
+  cell_mae_at_most: 550
+  batch_mae_at_most: 650
+  coverage_at_least: 0.949
+  early_at_most: 0.024
+rul_adopt_rule: "Replace the V1 Extra Trees point model only if outer cell MAE is strictly below 591.5, leave-one-batch MAE is at most 701.8, censored early-EOL rate is at most 0.034, and the interval method chosen on the inner folds has outer 95% coverage of at least 0.949 with mean width at most 4951. Otherwise keep V1 Extra Trees."
+fault_adopt_rule: "Replace hgb_logistic_average only if inner-holdout macro F1 is strictly above 0.8461337656154174, official-val normal false-alarm rate is at most 0.016, inner LEAK onset is at least the saved baseline, and inner ESR and HEAT onset are not more than 0.05 below the saved baseline. Test is not used."
+residual_adopt_rule: "Replace ridge alpha 0.1 only if validation normal MAE is at most 0.0036587928360879915 and the restored temperature-rise detector is not worse than published validation HEAT onset 0.6, ESR onset 0.18181818181818182, and normal onsets 2. Official validation has no LEAK events. Test is not used."
+interval_select_rule: "On the inner folds only, among methods with 95% coverage at least 0.949 choose the smallest mean width. If none qualify, keep split conformal."
+search_budget:
+  extra_trees_configs: 12
+  torch_losses: [mse, huber, log1p_mse]
+  torch_max_epochs: 30
+  torch_patience: 5
+  fault_tree_depths: [4, 6]
+  no_test_tuning: true

@@ -1,0 +1,50 @@
+{
+  "candidate_from_inner": "extra_trees_downweight_censored",
+  "candidate_outer": {
+    "name": "extra_trees_downweight_censored",
+    "status": "COMPLETED",
+    "cell_mae": 448.06098596459026,
+    "bins": {
+      "0-1000": 150.37220283014116,
+      "1000-3000": 356.9279229762268,
+      "3000+": 840.152208324283
+    },
+    "early": 0.027777777777777776,
+    "n": 1114,
+    "batch_mae": 649.3284176631701,
+    "batch_early": 0.03148148148148148
+  },
+  "interval_method_from_inner": "split_conformal",
+  "interval_outer": {
+    "model": "extra_trees_downweight_censored",
+    "method": "split_conformal",
+    "used_for_adoption": true,
+    "coverage_95": 0.952423698384201,
+    "mean_width": 3346.731030487106,
+    "coverage_0-1000": 1.0,
+    "coverage_1000-3000": 0.9714285714285714,
+    "coverage_3000+": 0.8845070422535212,
+    "coverage_by_batch": {
+      "b1": 0.9553571428571429,
+      "b2": 0.9605734767025089,
+      "b3": 0.9438202247191011,
+      "b4": 0.9482758620689655
+    }
+  },
+  "passes_predeclared_rule": true,
+  "recommended": "extra_trees_downweight_censored",
+  "rule": "Replace the V1 Extra Trees point model only if outer cell MAE is strictly below 591.5, leave-one-batch MAE is at most 701.8, censored early-EOL rate is at most 0.034, and the interval method chosen on the inner folds has outer 95% coverage of at least 0.949 with mean width at most 4951. Otherwise keep V1 Extra Trees.",
+  "goals_not_guarantees": {
+    "cell_mae_at_most": 550,
+    "batch_mae_at_most": 650,
+    "coverage_at_least": 0.949,
+    "early_at_most": 0.024
+  },
+  "v1_numbers_not_recomputed_as_the_rule_thresholds": {
+    "cell_mae": 591.5,
+    "batch_mae": 701.8,
+    "coverage": 0.935,
+    "early": 0.024,
+    "width": 3837.0
+  }
+}

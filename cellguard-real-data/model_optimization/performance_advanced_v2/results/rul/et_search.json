@@ -1,0 +1,258 @@
+{
+  "features": "base_plus_all",
+  "rows": [
+    {
+      "name": "v1",
+      "inner_mae": 468.65532498016887,
+      "bins": {
+        "0-1000": 170.2955433963152,
+        "1000-3000": 385.3235014886044,
+        "3000+": 852.1576681446294
+      },
+      "params": {
+        "name": "v1",
+        "n_estimators": 80,
+        "max_depth": 12,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": false,
+        "criterion": "squared_error",
+        "censored_weight": 1.0
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "more_trees",
+      "inner_mae": 467.0229475179212,
+      "bins": {
+        "0-1000": 171.6846987885303,
+        "1000-3000": 383.7162337206933,
+        "3000+": 847.6102323463697
+      },
+      "params": {
+        "name": "more_trees",
+        "n_estimators": 200,
+        "max_depth": 12,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": false,
+        "criterion": "squared_error",
+        "censored_weight": 1.0
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "deeper",
+      "inner_mae": 458.2766403352931,
+      "bins": {
+        "0-1000": 169.03497524945558,
+        "1000-3000": 375.07467407329904,
+        "3000+": 832.9181904596211
+      },
+      "params": {
+        "name": "deeper",
+        "n_estimators": 120,
+        "max_depth": 20,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": 1.0,
+        "bootstrap": false,
+        "criterion": "squared_error",
+        "censored_weight": 1.0
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "sqrt_features",
+      "inner_mae": 1133.3681121315874,
+      "bins": {
+        "0-1000": 964.4232945605202,
+        "1000-3000": 1070.769676035775,
+        "3000+": 1368.7586369677363
+      },
+      "params": {
+        "name": "sqrt_features",
+        "n_estimators": 160,
+        "max_depth": 16,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "bootstrap": false,
+        "criterion": "squared_error",
+        "censored_weight": 1.0
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "leaf4",
+      "inner_mae": 527.8475924027713,
+      "bins": {
+        "0-1000": 211.6402756933684,
+        "1000-3000": 443.7135172912635,
+        "3000+": 929.3422175050835
+      },
+      "params": {
+        "name": "leaf4",
+        "n_estimators": 160,
+        "max_depth": 16,
+        "min_samples_split": 4,
+        "min_samples_leaf": 4,
+        "max_features": 0.8,
+        "bootstrap": false,
+        "criterion": "squared_error",
+        "censored_weight": 1.0
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "bootstrap",
+      "inner_mae": 527.9706360751476,
+      "bins": {
+        "0-1000": 217.37611934555355,
+        "1000-3000": 433.9985723774936,
+        "3000+": 935.7447429042944
+      },
+      "params": {
+        "name": "bootstrap",
+        "n_estimators": 160,
+        "max_depth": 14,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 0.8,
+        "bootstrap": true,
+        "criterion": "squared_error",
+        "censored_weight": 1.0
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "downweight_censored",
+      "inner_mae": 452.66215761013405,
+      "bins": {
+        "0-1000": 168.83131805400444,
+        "1000-3000": 371.05537728806706,
+        "3000+": 820.2494881588552
+      },
+      "params": {
+        "name": "downweight_censored",
+        "n_estimators": 160,
+        "max_depth": 16,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": false,
+        "criterion": "squared_error",
+        "censored_weight": 0.25
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "half_censored",
+      "inner_mae": 1141.0271416488952,
+      "bins": {
+        "0-1000": 1082.4238596142916,
+        "1000-3000": 1134.8465533582148,
+        "3000+": 1204.301394301899
+      },
+      "params": {
+        "name": "half_censored",
+        "n_estimators": 120,
+        "max_depth": 12,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "bootstrap": false,
+        "criterion": "squared_error",
+        "censored_weight": 0.5
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "split8",
+      "inner_mae": 1038.2496456568651,
+      "bins": {
+        "0-1000": 1154.3514875011817,
+        "1000-3000": 1026.8223003098863,
+        "3000+": 940.900239066746
+      },
+      "params": {
+        "name": "split8",
+        "n_estimators": 120,
+        "max_depth": 18,
+        "min_samples_split": 8,
+        "min_samples_leaf": 4,
+        "max_features": "sqrt",
+        "bootstrap": false,
+        "criterion": "squared_error",
+        "censored_weight": 0.25
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "shallow_wide",
+      "inner_mae": 574.7471805835977,
+      "bins": {
+        "0-1000": 301.54457671091683,
+        "1000-3000": 533.1092315035742,
+        "3000+": 884.8982265735942
+      },
+      "params": {
+        "name": "shallow_wide",
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_features": 1.0,
+        "bootstrap": false,
+        "criterion": "squared_error",
+        "censored_weight": 1.0
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "absolute_small",
+      "inner_mae": 485.24388346207286,
+      "bins": {
+        "0-1000": 168.43957408095162,
+        "1000-3000": 379.78656363183035,
+        "3000+": 912.5360953181349
+      },
+      "params": {
+        "name": "absolute_small",
+        "n_estimators": 40,
+        "max_depth": 12,
+        "min_samples_split": 2,
+        "min_samples_leaf": 2,
+        "max_features": 1.0,
+        "bootstrap": false,
+        "criterion": "absolute_error",
+        "censored_weight": 1.0
+      },
+      "status": "COMPLETED"
+    },
+    {
+      "name": "regularized",
+      "inner_mae": 544.9389229635815,
+      "bins": {
+        "0-1000": 293.17844477350553,
+        "1000-3000": 483.4293723472523,
+        "3000+": 858.1243127249733
+      },
+      "params": {
+        "name": "regularized",
+        "n_estimators": 200,
+        "max_depth": 10,
+        "min_samples_split": 6,
+        "min_samples_leaf": 3,
+        "max_features": 0.6,
+        "bootstrap": true,
+        "criterion": "squared_error",
+        "censored_weight": 0.25
+      },
+      "status": "COMPLETED"
+    }
+  ],
+  "selected_on_inner": "downweight_censored"
+}

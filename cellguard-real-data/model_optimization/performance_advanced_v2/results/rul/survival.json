@@ -1,0 +1,30 @@
+[
+  {
+    "name": "random_survival_forest",
+    "status": "COMPLETED",
+    "cell_mae_where_median_defined": 501.42051756007396,
+    "median_defined_rate": 0.970900138334291,
+    "c_index_one_landmark_per_cell": 0.9531223840616105,
+    "complete_case_brier_1000": 0.02648221343873518,
+    "brier_definition": "One landmark per cell near cycle 2000. Samples censored before 1000 cycles are excluded. This is not IPCW.",
+    "rul_definition": "Median of the predicted survival curve of remaining cycles. If the curve stays above 0.5 through the model horizon, no point RUL is invented and that row is left out of MAE."
+  },
+  {
+    "name": "gradient_boosting_survival",
+    "status": "COMPLETED",
+    "cell_mae_where_median_defined": 759.6477987421383,
+    "median_defined_rate": 0.9990783410138249,
+    "c_index_one_landmark_per_cell": 0.9347898878285619,
+    "complete_case_brier_1000": 0.0525691699604743,
+    "brier_definition": "One landmark per cell near cycle 2000. Samples censored before 1000 cycles are excluded. This is not IPCW.",
+    "rul_definition": "Median of the predicted survival curve of remaining cycles. If the curve stays above 0.5 through the model horizon, no point RUL is invented and that row is left out of MAE."
+  },
+  {
+    "name": "weibull_aft",
+    "status": "COMPLETED",
+    "c_index_one_landmark_per_cell": 0.9522852837769965,
+    "complete_case_brier_1000": 0.00909090909090909,
+    "rul_definition": "Weibull AFT median remaining life, lambda * (ln 2)^(1/k), with log lambda linear in the landmark features. Censored likelihood uses the time to the last observation. No pseudo EOL is used.",
+    "scaler_note": "StandardScaler"
+  }
+]

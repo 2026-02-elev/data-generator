@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "loss": "mse",
+      "inner_mae": 2782.5958920381227,
+      "status": "COMPLETED"
+    },
+    {
+      "loss": "huber",
+      "inner_mae": 2779.112352025359,
+      "status": "COMPLETED"
+    },
+    {
+      "loss": "log1p_mse",
+      "inner_mae": 2376.1697235037864,
+      "status": "COMPLETED"
+    }
+  ],
+  "selected_on_inner_mlp": "log1p_mse"
+}

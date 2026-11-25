@@ -1,0 +1,10 @@
+{
+  "drive": "D:",
+  "free_bytes": 634335293440,
+  "total_bytes": 731750854656,
+  "free_fraction": 0.866873320890352,
+  "raw_rar_opened": false,
+  "xls_opened": false,
+  "filesystem_repair_ran": false,
+  "stop_if_free_fraction_below": 0.2
+}

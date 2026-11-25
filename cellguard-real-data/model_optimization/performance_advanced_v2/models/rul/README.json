@@ -1,0 +1,7 @@
+{
+  "scores_are": "outer cross-validation, not the score of this full-data file",
+  "recommended": "extra_trees_downweight_censored",
+  "passes_predeclared_rule": true,
+  "not_a_rig_model": true,
+  "raw_rar_opened": false
+}

@@ -1,0 +1,5 @@
+{
+  "adopted": false,
+  "kept": "model_optimization/models/best_balanced (hgb_logistic_average)",
+  "reason": "No V2 classifier beat inner-holdout macro F1 0.8461337656154174 with official-val false-alarm rate at most 0.016."
+}

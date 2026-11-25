@@ -1,0 +1,5 @@
+{
+  "adopted": false,
+  "kept": "published ridge alpha 0.1 and the persistence-plus-temperature-rise detector",
+  "reason": "Validation MAE stayed lowest for ridge at 0.0036587928360879915 V. Restoring the temperature-rise channel reproduced validation HEAT onset 0.6 and did not justify a new regressor."
+}

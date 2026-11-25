@@ -1,0 +1,63 @@
+{
+  "rows": [
+    {
+      "name": "extra_trees_downweight_censored",
+      "inner_mae": 452.66215761013405
+    },
+    {
+      "name": "extra_trees_v1_base",
+      "inner_mae": 558.3133935591945
+    },
+    {
+      "name": "lightgbm",
+      "inner_mae": 575.4980467183004,
+      "status": "COMPLETED"
+    },
+    {
+      "name": "xgboost",
+      "inner_mae": 519.8793887505625,
+      "status": "COMPLETED"
+    },
+    {
+      "name": "catboost",
+      "inner_mae": 710.4876322638081,
+      "status": "COMPLETED"
+    },
+    {
+      "name": "torch_mlp",
+      "inner_mae": 2376.1697235037864,
+      "status": "COMPLETED"
+    },
+    {
+      "name": "torch_residual",
+      "inner_mae": 3079.9596044059504,
+      "status": "COMPLETED"
+    },
+    {
+      "name": "torch_gru",
+      "inner_mae": 1730.4984969133964,
+      "status": "COMPLETED"
+    },
+    {
+      "name": "torch_lstm",
+      "inner_mae": 1729.4462162476682,
+      "status": "COMPLETED"
+    },
+    {
+      "name": "torch_tcn",
+      "inner_mae": 2256.058132544882,
+      "status": "COMPLETED"
+    },
+    {
+      "name": "weibull_aft",
+      "inner_mae": 910.1857447278807,
+      "status": "COMPLETED"
+    },
+    {
+      "name": "random_forest",
+      "inner_mae": 506.0634417516708,
+      "status": "COMPLETED"
+    }
+  ],
+  "candidate_selected_before_outer": "extra_trees_downweight_censored"
+}

@@ -1,0 +1,27 @@
+{
+  "cycles_csv": "C:\\Users\\202sm\\OneDrive\\문서\\카카오톡 받은 파일\\cycles.csv",
+  "raw_rar_opened": false,
+  "n_cells": 113,
+  "cells_reached_eol": 86,
+  "cells_censored": 27,
+  "observed_rows": 1114,
+  "censored_train_rows": 1080,
+  "early_audit_rows": 540,
+  "load_tracemalloc_peak_bytes": 137598152,
+  "features": [
+    "soh",
+    "soh_slope",
+    "esr_ratio",
+    "esr_slope",
+    "cycle_k",
+    "soh_slope_50",
+    "soh_slope_100",
+    "soh_slope_500",
+    "soh_curvature",
+    "esr_slope_50",
+    "cap_drop",
+    "soh_std",
+    "log10_cycle",
+    "slope_gap_50_500"
+  ]
+}
