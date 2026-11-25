@@ -1,0 +1,5 @@
+{
+  "scores_are": "cell-level and batch-level cross-validation, not the score of this full-data file",
+  "fit": "all Ren cells after cross-validation, including censored cells with the published log-cycle pseudo EOL",
+  "not_a_rig_model": true
+}

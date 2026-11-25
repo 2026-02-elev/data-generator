@@ -1,0 +1,5 @@
+{
+  "adopted": false,
+  "kept": "model_optimization/models/best_balanced (hgb_logistic_average)",
+  "reason": "New networks missed the inner-holdout macro F1 and the 0.016 false-alarm cap. Test was not rescored. Original MLOps MLP weights are NOT_FOUND."
+}

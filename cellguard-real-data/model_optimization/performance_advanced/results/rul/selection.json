@@ -1,0 +1,17 @@
+{
+  "reproduced_gpr_cell_mae": 650.1,
+  "reproduced_gpr_batch_mae": 1022.1,
+  "reproduced_gpr_coverage_95": 0.949,
+  "reproduced_gpr_early_eol_rate": 0.026,
+  "r1_lowest_observed_mae": "extra_trees",
+  "r2_reliable": "extra_trees",
+  "r3_adopted": "extra_trees",
+  "reason": "extra_trees cell MAE 591.5 is below reproduced GPR 650.1, batch MAE 701.8 is below 1022.1*1.10, and censored early-EOL rate 0.024 is within 0.01 of 0.026. Coverage 0.935 is below the reproduced GPR coverage 0.949.",
+  "published_numbers_not_recomputed_here": {
+    "cell_mae": 650,
+    "batch_mae": 1022,
+    "coverage_95": 0.949,
+    "early_rate": 0.026
+  },
+  "r3_correction": "The runner adopted the first model that passed the gate. extra_trees also passed and has lower cell MAE, lower batch MAE, and a lower early-EOL rate, so it is the adopted model under the same predeclared gate."
+}

@@ -1,0 +1,286 @@
+[
+  {
+    "name": "deep_mlp",
+    "features": "base44_30s",
+    "macro_f1": 0.657391721339152,
+    "accuracy": 0.9366204417051874,
+    "weighted_f1": 0.9537494414547586,
+    "normal_predicted_fault_rate": 0.3041044776119403,
+    "LEAK_onset_recall": 1.0,
+    "LEAK_mean_delay_s": 23.96709680557251,
+    "LEAK_events": 1,
+    "LEAK_onset": 1,
+    "ESR_onset_recall": 0.0,
+    "HEAT_onset_recall": 0.5454545454545454,
+    "LEAK_precision": 0.9333333333333333,
+    "LEAK_recall": 0.42424242424242425,
+    "LEAK_f1": 0.5833333333333334,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.9981705922707523,
+        "recall": 0.9400236890276731,
+        "f1": 0.9682249209782067,
+        "support": 9287
+      },
+      "ESR": {
+        "precision": 0.16551724137931034,
+        "recall": 1.0,
+        "f1": 0.28402366863905326,
+        "support": 96
+      },
+      "LEAK": {
+        "precision": 0.9333333333333333,
+        "recall": 0.42424242424242425,
+        "f1": 0.5833333333333334,
+        "support": 66
+      },
+      "HEAT": {
+        "precision": 0.6965699208443272,
+        "recall": 0.9230769230769231,
+        "f1": 0.793984962406015,
+        "support": 286
+      }
+    },
+    "confusion_matrix": [
+      [
+        8730,
+        472,
+        2,
+        83
+      ],
+      [
+        0,
+        96,
+        0,
+        0
+      ],
+      [
+        3,
+        3,
+        28,
+        32
+      ],
+      [
+        13,
+        9,
+        0,
+        264
+      ]
+    ],
+    "official_val_macro_f1": 0.3151203859233655,
+    "train_tail_loss": 0.1386660933494568
+  },
+  {
+    "name": "residual_mlp",
+    "features": "base44_30s",
+    "macro_f1": 0.5606163891319687,
+    "accuracy": 0.9165896250642014,
+    "weighted_f1": 0.941170873676167,
+    "normal_predicted_fault_rate": 0.26236007462686567,
+    "LEAK_onset_recall": 1.0,
+    "LEAK_mean_delay_s": 31.956780910491943,
+    "LEAK_events": 1,
+    "LEAK_onset": 1,
+    "ESR_onset_recall": 0.0,
+    "HEAT_onset_recall": 0.5454545454545454,
+    "LEAK_precision": 0.631578947368421,
+    "LEAK_recall": 0.18181818181818182,
+    "LEAK_f1": 0.2823529411764706,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.9985991127714219,
+        "recall": 0.9210724668892,
+        "f1": 0.9582703187139416,
+        "support": 9287
+      },
+      "ESR": {
+        "precision": 0.12532637075718014,
+        "recall": 1.0,
+        "f1": 0.22273781902552203,
+        "support": 96
+      },
+      "LEAK": {
+        "precision": 0.631578947368421,
+        "recall": 0.18181818181818182,
+        "f1": 0.2823529411764706,
+        "support": 66
+      },
+      "HEAT": {
+        "precision": 0.6796875,
+        "recall": 0.9125874125874126,
+        "f1": 0.7791044776119403,
+        "support": 286
+      }
+    },
+    "confusion_matrix": [
+      [
+        8554,
+        651,
+        7,
+        75
+      ],
+      [
+        0,
+        96,
+        0,
+        0
+      ],
+      [
+        2,
+        4,
+        12,
+        48
+      ],
+      [
+        10,
+        15,
+        0,
+        261
+      ]
+    ],
+    "official_val_macro_f1": 0.3661896737977572,
+    "train_tail_loss": 0.15389059484004974
+  },
+  {
+    "name": "layernorm_mlp",
+    "features": "base44_30s",
+    "macro_f1": 0.705533873586164,
+    "accuracy": 0.9399075500770416,
+    "weighted_f1": 0.9545529886786772,
+    "normal_predicted_fault_rate": 0.12686567164179105,
+    "LEAK_onset_recall": 1.0,
+    "LEAK_mean_delay_s": 9.985926866531372,
+    "LEAK_events": 1,
+    "LEAK_onset": 1,
+    "ESR_onset_recall": 0.0,
+    "HEAT_onset_recall": 0.45454545454545453,
+    "LEAK_precision": 0.8867924528301887,
+    "LEAK_recall": 0.7121212121212122,
+    "LEAK_f1": 0.7899159663865546,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.9993132654229141,
+        "recall": 0.9401313664261871,
+        "f1": 0.9688193519751442,
+        "support": 9287
+      },
+      "ESR": {
+        "precision": 0.19327731092436976,
+        "recall": 0.9583333333333334,
+        "f1": 0.32167832167832167,
+        "support": 96
+      },
+      "LEAK": {
+        "precision": 0.8867924528301887,
+        "recall": 0.7121212121212122,
+        "f1": 0.7899159663865546,
+        "support": 66
+      },
+      "HEAT": {
+        "precision": 0.5970149253731343,
+        "recall": 0.9790209790209791,
+        "f1": 0.7417218543046358,
+        "support": 286
+      }
+    },
+    "confusion_matrix": [
+      [
+        8731,
+        384,
+        3,
+        169
+      ],
+      [
+        2,
+        92,
+        0,
+        2
+      ],
+      [
+        1,
+        0,
+        47,
+        18
+      ],
+      [
+        3,
+        0,
+        3,
+        280
+      ]
+    ],
+    "official_val_macro_f1": 0.42103963279819007,
+    "train_tail_loss": 0.12678766250610352
+  },
+  {
+    "name": "feature_attention",
+    "features": "base44_30s",
+    "macro_f1": 0.6593807244495016,
+    "accuracy": 0.9284026707755522,
+    "weighted_f1": 0.9509565802442379,
+    "normal_predicted_fault_rate": 0.3824626865671642,
+    "LEAK_onset_recall": 1.0,
+    "LEAK_mean_delay_s": 9.985926866531372,
+    "LEAK_events": 1,
+    "LEAK_onset": 1,
+    "ESR_onset_recall": 0.0,
+    "HEAT_onset_recall": 0.9090909090909091,
+    "LEAK_precision": 0.5268817204301075,
+    "LEAK_recall": 0.7424242424242424,
+    "LEAK_f1": 0.6163522012578616,
+    "per_class": {
+      "NORMAL": {
+        "precision": 0.999538372763993,
+        "recall": 0.9325939485302035,
+        "f1": 0.9649064171122995,
+        "support": 9287
+      },
+      "ESR": {
+        "precision": 0.13872832369942195,
+        "recall": 1.0,
+        "f1": 0.2436548223350254,
+        "support": 96
+      },
+      "LEAK": {
+        "precision": 0.5268817204301075,
+        "recall": 0.7424242424242424,
+        "f1": 0.6163522012578616,
+        "support": 66
+      },
+      "HEAT": {
+        "precision": 0.8140350877192982,
+        "recall": 0.8111888111888111,
+        "f1": 0.8126094570928196,
+        "support": 286
+      }
+    },
+    "confusion_matrix": [
+      [
+        8661,
+        549,
+        35,
+        42
+      ],
+      [
+        0,
+        96,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        49,
+        11
+      ],
+      [
+        3,
+        42,
+        9,
+        232
+      ]
+    ],
+    "official_val_macro_f1": 0.36619552744178135,
+    "train_tail_loss": 0.1164332777261734
+  }
+]

@@ -1,0 +1,14 @@
+seed: 0
+cycles_csv: "C:/Users/202sm/OneDrive/문서/카카오톡 받은 파일/cycles.csv"
+raw_rar_opened: false
+# Declared before any model result is read.
+false_alarm_cap: 0.016
+rul_folds: 5
+rul_adopt_rule: "Adopt a new model only if its cell-level MAE is lower than the reproduced GPR and its leave-one-batch MAE is not more than 10 percent higher than the reproduced GPR and its censored early-EOL rate is not more than 0.01 above the reproduced GPR."
+pseudo_caps_for_sensitivity: [20000, 30000]
+tree_estimators: 80
+tree_depth: 12
+hgb_iterations: 120
+torch_epochs: 40
+torch_hidden: 32
+conformal_calibration_fraction: 0.2

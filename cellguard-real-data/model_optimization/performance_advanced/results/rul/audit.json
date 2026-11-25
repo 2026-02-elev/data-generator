@@ -1,0 +1,20 @@
+{
+  "cycles_csv": "C:/Users/202sm/OneDrive/문서/카카오톡 받은 파일/cycles.csv",
+  "raw_rar_opened": false,
+  "n_cells": 113,
+  "n_rows": 1129887,
+  "batches": {
+    "b1": 28,
+    "b2": 25,
+    "b3": 30,
+    "b4": 30
+  },
+  "cells_reached_eol_85": 86,
+  "cells_censored": 27,
+  "matches_published_row_count": true,
+  "matches_published_cell_count": true,
+  "load_tracemalloc_peak_bytes": 215368538,
+  "disk_free_before_bytes": 634879864832,
+  "disk_total_bytes": 731750854656,
+  "disk_free_fraction": 0.8676175241783085
+}

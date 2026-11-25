@@ -1,0 +1,12 @@
+{
+  "baseline": "hgb_logistic_average",
+  "baseline_inner_macro_f1": 0.8461337656154174,
+  "baseline_inner_leak_onset": 1.0,
+  "baseline_official_val_false_alarm": 0.013759328358208955,
+  "chosen": "layernorm_mlp",
+  "beats_saved_baseline_on_inner_holdout": false,
+  "test_scored": false,
+  "reason": "A new network is not adopted unless the inner holdout is better on LEAK and macro F1 without raising ESR or HEAT onset by more than 0.05 or breaking the 0.016 false-alarm cap.",
+  "original_mlops_mlp_weights": "NOT_FOUND",
+  "mlops_architecture_from_source": "17 features per cell, Linear 17 to 32 ReLU, Linear 32 to 4, CrossEntropy. Not the same input as these 44 pack-window features."
+}

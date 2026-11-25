@@ -1,0 +1,74 @@
+{
+  "eol_soh": 0.85,
+  "use_cycle": true,
+  "include_censored": false,
+  "folds": 5,
+  "group": "cell",
+  "cells_reached_eol": 86,
+  "cells_total": 113,
+  "samples": 1114,
+  "gpr": {
+    "mae_cycles": 530.5,
+    "median_abs_err_cycles": 262.4,
+    "mae_by_true_rul": {
+      "0-1000": 223.1,
+      "1000-3000": 395.1,
+      "3000-": 984.3
+    },
+    "coverage_95": 0.905,
+    "mean_interval_width": 2466.0
+  },
+  "baseline_population": {
+    "mae_cycles": 1632.6,
+    "median_abs_err_cycles": 1197.0,
+    "mae_by_true_rul": {
+      "0-1000": 1307.9,
+      "1000-3000": 532.9,
+      "3000-": 3243.8
+    }
+  },
+  "baseline_linear": {
+    "mae_cycles": 1539.3,
+    "median_abs_err_cycles": 719.7,
+    "mae_by_true_rul": {
+      "0-1000": 429.6,
+      "1000-3000": 1053.1,
+      "3000-": 3174.2
+    }
+  },
+  "censored_early_eol_rate": 0.511,
+  "censored_early_shortfall_median": 2291.5,
+  "censored_points": 540,
+  "per_fold": [
+    {
+      "fold": 0,
+      "test_cells": 23,
+      "samples": 234,
+      "mae_cycles": 559.3
+    },
+    {
+      "fold": 1,
+      "test_cells": 23,
+      "samples": 199,
+      "mae_cycles": 434.5
+    },
+    {
+      "fold": 2,
+      "test_cells": 23,
+      "samples": 231,
+      "mae_cycles": 481.5
+    },
+    {
+      "fold": 3,
+      "test_cells": 22,
+      "samples": 217,
+      "mae_cycles": 568.6
+    },
+    {
+      "fold": 4,
+      "test_cells": 22,
+      "samples": 233,
+      "mae_cycles": 596.9
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "linear": {
+    "mae_cycles": 3013.5188517250626,
+    "median_abs_err_cycles": 2285.7425327179626,
+    "rmse_cycles": 4073.970902364689,
+    "n": 1114,
+    "coverage_95": 0.9560143626570916,
+    "mean_interval_width": 17639.642869431125,
+    "censored_early_eol_rate": 0.011111111111111112,
+    "censored_points": 540,
+    "interval": "split conformal absolute residual, or quantile HGB when named"
+  },
+  "ridge": {
+    "mae_cycles": 3018.71092063275,
+    "median_abs_err_cycles": 2293.3366122109896,
+    "rmse_cycles": 4077.333458896648,
+    "n": 1114,
+    "coverage_95": 0.9560143626570916,
+    "mean_interval_width": 17641.27857848345,
+    "censored_early_eol_rate": 0.011111111111111112,
+    "censored_points": 540,
+    "interval": "split conformal absolute residual, or quantile HGB when named"
+  },
+  "random_forest": {
+    "mae_cycles": 616.1747239098382,
+    "median_abs_err_cycles": 261.3121428571427,
+    "rmse_cycles": 1223.3070092249475,
+    "n": 1114,
+    "coverage_95": 0.9425493716337523,
+    "mean_interval_width": 4627.796360148659,
+    "censored_early_eol_rate": 0.02962962962962963,
+    "censored_points": 540,
+    "interval": "split conformal absolute residual, or quantile HGB when named",
+    "batch_mae_cycles": 751.190422256389
+  },
+  "extra_trees": {
+    "mae_cycles": 591.4827992416675,
+    "median_abs_err_cycles": 273.75032350966984,
+    "rmse_cycles": 1126.5353271195024,
+    "n": 1114,
+    "coverage_95": 0.9353680430879713,
+    "mean_interval_width": 3836.9941313777717,
+    "censored_early_eol_rate": 0.024074074074074074,
+    "censored_points": 540,
+    "interval": "split conformal absolute residual, or quantile HGB when named",
+    "batch_mae_cycles": 701.7949962525065
+  },
+  "hist_gradient_boosting": {
+    "mae_cycles": 665.1702374785771,
+    "median_abs_err_cycles": 303.87417429944935,
+    "rmse_cycles": 1322.9660924155148,
+    "n": 1114,
+    "coverage_95": 0.9443447037701975,
+    "mean_interval_width": 5079.201034862532,
+    "censored_early_eol_rate": 0.027777777777777776,
+    "censored_points": 540,
+    "interval": "split conformal absolute residual, or quantile HGB when named"
+  },
+  "hist_gradient_boosting_quantile": {
+    "mae_cycles": 693.512400772568,
+    "median_abs_err_cycles": 286.50754970229366,
+    "rmse_cycles": 1504.103368896997,
+    "n": 1114,
+    "coverage_95": 0.829443447037702,
+    "mean_interval_width": 8809.937329939168,
+    "censored_early_eol_rate": 0.027777777777777776,
+    "censored_points": 540,
+    "interval": "split conformal absolute residual, or quantile HGB when named"
+  },
+  "torch_mlp": {
+    "mae_cycles": 7208.297294466029,
+    "median_abs_err_cycles": 7582.29052734375,
+    "rmse_cycles": 7674.187903014408,
+    "n": 1114,
+    "coverage_95": 0.9380610412926391,
+    "mean_interval_width": 21487.080078125,
+    "censored_early_eol_rate": 0.022222222222222223,
+    "censored_points": 540,
+    "interval": "split conformal absolute residual, or quantile HGB when named"
+  },
+  "torch_residual": {
+    "mae_cycles": 6442.884748969087,
+    "median_abs_err_cycles": 6390.69873046875,
+    "rmse_cycles": 7061.665003285746,
+    "n": 1114,
+    "coverage_95": 0.9416517055655296,
+    "mean_interval_width": 22849.599609375,
+    "censored_early_eol_rate": 0.024074074074074074,
+    "censored_points": 540,
+    "interval": "split conformal absolute residual, or quantile HGB when named"
+  }
+}

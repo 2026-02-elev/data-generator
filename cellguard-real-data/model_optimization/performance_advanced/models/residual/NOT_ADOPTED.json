@@ -1,0 +1,5 @@
+{
+  "adopted": false,
+  "kept": "published ridge alpha 0.1 and the persistence-plus-temperature-rise detector",
+  "reason": "Validation MAE was lowest for the same ridge. The reduced EWMA detector had onset 0 for ESR, LEAK, and HEAT. It does not replace the published detector."
+}

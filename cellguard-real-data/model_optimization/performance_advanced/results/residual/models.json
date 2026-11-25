@@ -1,0 +1,154 @@
+[
+  {
+    "model": "persistence",
+    "val_mae_v": 0.005098435068303566,
+    "val_rmse_v": 0.009511960398766449,
+    "threshold_from_val_q999": 0.02809895548616369,
+    "val_normal_alarm_rate": 0.0010375237765865469,
+    "val_ESR": {
+      "events": 11,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "val_LEAK": {
+      "events": 0,
+      "onset": 0,
+      "recall": null
+    },
+    "val_HEAT": {
+      "events": 10,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_normal_alarm_rate": 0.0017423289129803504,
+    "test_ESR": {
+      "events": 19,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_LEAK": {
+      "events": 10,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_HEAT": {
+      "events": 17,
+      "onset": 0,
+      "recall": 0.0
+    }
+  },
+  {
+    "model": "ridge",
+    "val_mae_v": 0.0036587928360879915,
+    "val_rmse_v": 0.005694699417226784,
+    "threshold_from_val_q999": 0.01828153367665013,
+    "val_normal_alarm_rate": 0.0010375237765865469,
+    "val_ESR": {
+      "events": 11,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "val_LEAK": {
+      "events": 0,
+      "onset": 0,
+      "recall": null
+    },
+    "val_HEAT": {
+      "events": 10,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_normal_alarm_rate": 0.0005807763043267835,
+    "test_ESR": {
+      "events": 19,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_LEAK": {
+      "events": 10,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_HEAT": {
+      "events": 17,
+      "onset": 0,
+      "recall": 0.0
+    }
+  },
+  {
+    "model": "hist_gradient_boosting",
+    "val_mae_v": 0.004089991392843214,
+    "val_rmse_v": 0.005861300446278345,
+    "threshold_from_val_q999": 0.019187711420572816,
+    "val_normal_alarm_rate": 0.0010375237765865469,
+    "val_ESR": {
+      "events": 11,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "val_LEAK": {
+      "events": 0,
+      "onset": 0,
+      "recall": null
+    },
+    "val_HEAT": {
+      "events": 10,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_normal_alarm_rate": 0.0004839802536056529,
+    "test_ESR": {
+      "events": 19,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_LEAK": {
+      "events": 10,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_HEAT": {
+      "events": 17,
+      "onset": 0,
+      "recall": 0.0
+    }
+  },
+  {
+    "model": "torch_mlp",
+    "val_mae_v": 0.45652095324848296,
+    "val_rmse_v": 0.5825048697969073,
+    "threshold_from_val_q999": 3.1905490488119495,
+    "val_normal_alarm_rate": 0.0010375237765865469,
+    "val_ESR": {
+      "events": 11,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "val_LEAK": {
+      "events": 0,
+      "onset": 0,
+      "recall": null
+    },
+    "val_HEAT": {
+      "events": 10,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_normal_alarm_rate": 0.0004839802536056529,
+    "test_ESR": {
+      "events": 19,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_LEAK": {
+      "events": 10,
+      "onset": 0,
+      "recall": 0.0
+    },
+    "test_HEAT": {
+      "events": 17,
+      "onset": 0,
+      "recall": 0.0
+    }
+  }
+]

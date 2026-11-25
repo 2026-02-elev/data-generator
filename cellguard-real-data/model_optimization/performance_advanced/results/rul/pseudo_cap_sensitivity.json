@@ -1,0 +1,12 @@
+{
+  "20000": {
+    "mae_cycles": 685.6,
+    "coverage_95": 0.891,
+    "early": 0.041
+  },
+  "30000": {
+    "mae_cycles": 650.1,
+    "early": 0.026,
+    "source": "main gpr run"
+  }
+}
