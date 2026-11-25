@@ -1,0 +1,5 @@
+model,split,label,precision,recall,f1,support,correct
+multilabel_xgboost,single_fault_test,NONE,0.2916666666666667,0.25925925925925924,0.27450980392156865,27,7
+multilabel_xgboost,single_fault_test,ESR,0.2222222222222222,0.25,0.23529411764705882,16,4
+multilabel_xgboost,single_fault_test,LEAK,0.0,0.0,0.0,22,0
+multilabel_xgboost,single_fault_test,HEAT,0.375,0.2,0.2608695652173913,15,3

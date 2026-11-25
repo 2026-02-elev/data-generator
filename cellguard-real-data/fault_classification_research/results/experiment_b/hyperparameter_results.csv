@@ -1,0 +1,6 @@
+family,settings,search,trials,selection
+multiclass_defaults,same defaults as experiment A,default only,1 each,validation 8-class macro F1
+multilabel_thresholds,"grid 0.4 0.5 0.6 0.7 0.8 for ESR HEAT LEAK",validation only,125 per model,macro F1 then fewer NONE false alarms
+torch_and_focal,BCEWithLogits or focal gamma 2; no second sigmoid,default only,1 each,validation 8-class macro F1
+platt_isotonic,not fit,skipped,0,the same 116 validation episodes were already used for thresholds
+asymmetric_loss,not fit,skipped,0,focal BCE was the imbalance loss that was trained

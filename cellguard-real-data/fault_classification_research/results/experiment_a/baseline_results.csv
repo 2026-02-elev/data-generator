@@ -1,0 +1,7 @@
+model,status,protocol,test_accuracy,test_macro_f1,none_false_alarms,note
+team_softmax_saved_weights,BLOCKED,per-cell 20 s edge replay,,,,origin/main a52040d has no weight file
+team_multilabel_saved_weights,BLOCKED,per-cell 20 s edge replay,,,,origin/main a52040d has no weight file
+published_2026-11-23_edge_replay,REFERENCE_NOT_RECOMPUTED,edge replay of residual plus load ESR plus multilabel MLP,0.800,0.739,0 of 27 normal episodes,"report value only; not recomputed on the 32-d prefix vector"
+prior_hgb_logistic_saved_weights,INCOMPATIBLE,44 window features from an older pack contract,,,,"feature contract does not match this 32-d episode vector"
+retrained_hgb_logistic_average,COMPLETED,causal_prefix20 single-fault retrain,0.2625,0.2500,19,same 331 train episodes as the other experiment A models
+experiment_a_selected_logistic,COMPLETED,causal_prefix20,0.275,0.25144574282505316,16,selected by validation macro F1 before test

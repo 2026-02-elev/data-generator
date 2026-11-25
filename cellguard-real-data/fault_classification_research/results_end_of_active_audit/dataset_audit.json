@@ -1,0 +1,226 @@
+{
+  "sha256": "bcb49aa3c511c8ff4e52fa39820a7d14b642e67d3968cd02fb5302548c20a073",
+  "record_counts": {
+    "meta": 1,
+    "episode_start": 772,
+    "telemetry": 176005,
+    "diagnostic": 51089,
+    "fault_event": 5365,
+    "episode_result": 772,
+    "loaded_sample": 7116,
+    "telemetry_voltage_missing": 3
+  },
+  "episodes": 772,
+  "pack_current_used": false,
+  "fault_phase_values_exposed_to_model": false,
+  "distribution": {
+    "by_class": {
+      "ESR": {
+        "total": 109,
+        "train": 68,
+        "val": 25,
+        "test": 16
+      },
+      "ESR+HEAT": {
+        "total": 71,
+        "train": 51,
+        "val": 14,
+        "test": 6
+      },
+      "ESR+HEAT+LEAK": {
+        "total": 78,
+        "train": 53,
+        "val": 15,
+        "test": 10
+      },
+      "ESR+LEAK": {
+        "total": 73,
+        "train": 54,
+        "val": 8,
+        "test": 11
+      },
+      "HEAT": {
+        "total": 124,
+        "train": 94,
+        "val": 15,
+        "test": 15
+      },
+      "HEAT+LEAK": {
+        "total": 67,
+        "train": 52,
+        "val": 7,
+        "test": 8
+      },
+      "LEAK": {
+        "total": 109,
+        "train": 74,
+        "val": 13,
+        "test": 22
+      },
+      "NONE": {
+        "total": 141,
+        "train": 95,
+        "val": 19,
+        "test": 27
+      }
+    },
+    "splits": {
+      "train": 541,
+      "val": 116,
+      "test": 115
+    },
+    "shapes": {
+      "single": 345,
+      "compound": 290,
+      "none": 137
+    },
+    "class_by_shape": [
+      {
+        "episode_class": "ESR",
+        "episode_shape": "single",
+        "count": 109
+      },
+      {
+        "episode_class": "ESR+HEAT",
+        "episode_shape": "compound",
+        "count": 71
+      },
+      {
+        "episode_class": "ESR+HEAT+LEAK",
+        "episode_shape": "compound",
+        "count": 78
+      },
+      {
+        "episode_class": "ESR+LEAK",
+        "episode_shape": "compound",
+        "count": 73
+      },
+      {
+        "episode_class": "HEAT",
+        "episode_shape": "single",
+        "count": 124
+      },
+      {
+        "episode_class": "HEAT+LEAK",
+        "episode_shape": "compound",
+        "count": 67
+      },
+      {
+        "episode_class": "LEAK",
+        "episode_shape": "single",
+        "count": 109
+      },
+      {
+        "episode_class": "NONE",
+        "episode_shape": "compound",
+        "count": 1
+      },
+      {
+        "episode_class": "NONE",
+        "episode_shape": "none",
+        "count": 137
+      },
+      {
+        "episode_class": "NONE",
+        "episode_shape": "single",
+        "count": 3
+      }
+    ],
+    "class_by_cell_group": [
+      {
+        "episode_class": "ESR",
+        "cell_group": "same_cell",
+        "count": 109
+      },
+      {
+        "episode_class": "ESR+HEAT",
+        "cell_group": "different_cells",
+        "count": 26
+      },
+      {
+        "episode_class": "ESR+HEAT",
+        "cell_group": "same_cell",
+        "count": 45
+      },
+      {
+        "episode_class": "ESR+HEAT+LEAK",
+        "cell_group": "different_cells",
+        "count": 38
+      },
+      {
+        "episode_class": "ESR+HEAT+LEAK",
+        "cell_group": "same_cell",
+        "count": 40
+      },
+      {
+        "episode_class": "ESR+LEAK",
+        "cell_group": "different_cells",
+        "count": 27
+      },
+      {
+        "episode_class": "ESR+LEAK",
+        "cell_group": "same_cell",
+        "count": 46
+      },
+      {
+        "episode_class": "HEAT",
+        "cell_group": "same_cell",
+        "count": 124
+      },
+      {
+        "episode_class": "HEAT+LEAK",
+        "cell_group": "different_cells",
+        "count": 31
+      },
+      {
+        "episode_class": "HEAT+LEAK",
+        "cell_group": "same_cell",
+        "count": 36
+      },
+      {
+        "episode_class": "LEAK",
+        "cell_group": "same_cell",
+        "count": 109
+      },
+      {
+        "episode_class": "NONE",
+        "cell_group": "empty",
+        "count": 141
+      }
+    ]
+  },
+  "train_mean_loaded_pulses": {
+    "ESR": {
+      "episodes": 68,
+      "mean_pulses": 19.691176470588236
+    },
+    "ESR+HEAT": {
+      "episodes": 51,
+      "mean_pulses": 19.96078431372549
+    },
+    "ESR+HEAT+LEAK": {
+      "episodes": 53,
+      "mean_pulses": 20.660377358490567
+    },
+    "ESR+LEAK": {
+      "episodes": 54,
+      "mean_pulses": 20.27777777777778
+    },
+    "HEAT": {
+      "episodes": 94,
+      "mean_pulses": 0.0
+    },
+    "HEAT+LEAK": {
+      "episodes": 52,
+      "mean_pulses": 0.0
+    },
+    "LEAK": {
+      "episodes": 74,
+      "mean_pulses": 0.0
+    },
+    "NONE": {
+      "episodes": 95,
+      "mean_pulses": 0.0
+    }
+  }
+}

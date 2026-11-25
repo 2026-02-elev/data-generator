@@ -1,0 +1,5 @@
+model,split,label,precision,recall,f1,support,correct
+extra_trees,test,NONE,0.9642857142857143,1.0,0.9818181818181818,27,27
+extra_trees,test,ESR,1.0,0.9375,0.967741935483871,16,15
+extra_trees,test,LEAK,1.0,1.0,1.0,22,22
+extra_trees,test,HEAT,0.9333333333333333,0.9333333333333333,0.9333333333333333,15,14

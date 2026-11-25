@@ -1,0 +1,9 @@
+model,split,label,precision,recall,f1,support,correct
+multilabel_xgboost,compound_test,NONE,0.0,0.0,0.0,0,0
+multilabel_xgboost,compound_test,ESR,0.0,0.0,0.0,0,0
+multilabel_xgboost,compound_test,HEAT,0.0,0.0,0.0,0,0
+multilabel_xgboost,compound_test,LEAK,0.0,0.0,0.0,0,0
+multilabel_xgboost,compound_test,ESR+HEAT,0.0,0.0,0.0,6,0
+multilabel_xgboost,compound_test,ESR+LEAK,0.5,0.09090909090909091,0.15384615384615385,11,1
+multilabel_xgboost,compound_test,HEAT+LEAK,0.0,0.0,0.0,8,0
+multilabel_xgboost,compound_test,ESR+HEAT+LEAK,0.0,0.0,0.0,10,0

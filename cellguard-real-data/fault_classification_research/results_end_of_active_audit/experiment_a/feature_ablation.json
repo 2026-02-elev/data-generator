@@ -1,0 +1,26 @@
+[
+  {
+    "features": "voltage",
+    "val_macro_f1": 0.9432312925170068
+  },
+  {
+    "features": "temperature",
+    "val_macro_f1": 0.9819354838709677
+  },
+  {
+    "features": "load",
+    "val_macro_f1": 0.1043956043956044
+  },
+  {
+    "features": "voltage_temperature",
+    "val_macro_f1": 0.9704231866443848
+  },
+  {
+    "features": "voltage_load",
+    "val_macro_f1": 0.9432312925170068
+  },
+  {
+    "features": "all",
+    "val_macro_f1": 0.9704231866443848
+  }
+]

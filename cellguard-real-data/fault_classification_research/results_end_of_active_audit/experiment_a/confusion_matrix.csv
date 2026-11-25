@@ -1,0 +1,17 @@
+model,truth,prediction,count
+extra_trees,NONE,NONE,27
+extra_trees,NONE,ESR,0
+extra_trees,NONE,LEAK,0
+extra_trees,NONE,HEAT,0
+extra_trees,ESR,NONE,0
+extra_trees,ESR,ESR,15
+extra_trees,ESR,LEAK,0
+extra_trees,ESR,HEAT,1
+extra_trees,LEAK,NONE,0
+extra_trees,LEAK,ESR,0
+extra_trees,LEAK,LEAK,22
+extra_trees,LEAK,HEAT,0
+extra_trees,HEAT,NONE,1
+extra_trees,HEAT,ESR,0
+extra_trees,HEAT,LEAK,0
+extra_trees,HEAT,HEAT,14

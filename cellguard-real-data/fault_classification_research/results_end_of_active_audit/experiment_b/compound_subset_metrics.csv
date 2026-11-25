@@ -1,0 +1,9 @@
+model,split,label,precision,recall,f1,support,correct
+multilabel_lightgbm,compound_test,NONE,0.0,0.0,0.0,0,0
+multilabel_lightgbm,compound_test,ESR,0.0,0.0,0.0,0,0
+multilabel_lightgbm,compound_test,HEAT,0.0,0.0,0.0,0,0
+multilabel_lightgbm,compound_test,LEAK,0.0,0.0,0.0,0,0
+multilabel_lightgbm,compound_test,ESR+HEAT,0.8333333333333334,0.8333333333333334,0.8333333333333334,6,5
+multilabel_lightgbm,compound_test,ESR+LEAK,0.8333333333333334,0.9090909090909091,0.8695652173913043,11,10
+multilabel_lightgbm,compound_test,HEAT+LEAK,1.0,1.0,1.0,8,8
+multilabel_lightgbm,compound_test,ESR+HEAT+LEAK,0.7777777777777778,0.7,0.7368421052631579,10,7

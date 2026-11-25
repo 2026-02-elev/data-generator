@@ -1,0 +1,5 @@
+model,split,label,precision,recall,f1,support,correct
+multilabel_lightgbm,single_fault_test,NONE,0.9642857142857143,1.0,0.9818181818181818,27,27
+multilabel_lightgbm,single_fault_test,ESR,1.0,0.875,0.9333333333333333,16,14
+multilabel_lightgbm,single_fault_test,LEAK,0.9545454545454546,0.9545454545454546,0.9545454545454546,22,21
+multilabel_lightgbm,single_fault_test,HEAT,0.9285714285714286,0.8666666666666667,0.896551724137931,15,13

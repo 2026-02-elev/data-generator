@@ -1,0 +1,17 @@
+model,truth,prediction,count
+logistic,NONE,NONE,11
+logistic,NONE,ESR,7
+logistic,NONE,LEAK,6
+logistic,NONE,HEAT,3
+logistic,ESR,NONE,5
+logistic,ESR,ESR,4
+logistic,ESR,LEAK,5
+logistic,ESR,HEAT,2
+logistic,LEAK,NONE,8
+logistic,LEAK,ESR,5
+logistic,LEAK,LEAK,5
+logistic,LEAK,HEAT,4
+logistic,HEAT,NONE,7
+logistic,HEAT,ESR,5
+logistic,HEAT,LEAK,1
+logistic,HEAT,HEAT,2

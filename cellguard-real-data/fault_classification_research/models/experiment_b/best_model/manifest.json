@@ -1,0 +1,70 @@
+{
+  "model_name": "multilabel_xgboost",
+  "algorithm": "multioutput",
+  "features": [
+    "c1_dv",
+    "c1_dv_rel",
+    "c1_vslope",
+    "c1_dt",
+    "c1_dt_rel",
+    "c1_tslope",
+    "c1_sag",
+    "c1_sag_rel",
+    "c2_dv",
+    "c2_dv_rel",
+    "c2_vslope",
+    "c2_dt",
+    "c2_dt_rel",
+    "c2_tslope",
+    "c2_sag",
+    "c2_sag_rel",
+    "c3_dv",
+    "c3_dv_rel",
+    "c3_vslope",
+    "c3_dt",
+    "c3_dt_rel",
+    "c3_tslope",
+    "c3_sag",
+    "c3_sag_rel",
+    "c4_dv",
+    "c4_dv_rel",
+    "c4_vslope",
+    "c4_dt",
+    "c4_dt_rel",
+    "c4_tslope",
+    "c4_sag",
+    "c4_sag_rel"
+  ],
+  "label_order": [
+    "ESR",
+    "HEAT",
+    "LEAK"
+  ],
+  "preprocessing": "StandardScaler fit on the official train split only",
+  "thresholds": {
+    "order": [
+      "ESR",
+      "HEAT",
+      "LEAK"
+    ],
+    "values": [
+      0.4,
+      0.6,
+      0.7
+    ]
+  },
+  "library_versions": {
+    "numpy": "2.5.3",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0+cpu"
+  },
+  "training": {
+    "seed": 0,
+    "observation": "causal_prefix20"
+  },
+  "baseline_code_commit": "a52040d91459d2b6c0ad711b88b811ad7e9b5674",
+  "dataset_sha256": "bcb49aa3c511c8ff4e52fa39820a7d14b642e67d3968cd02fb5302548c20a073",
+  "model_sha256": "4b9deea65c2dbe0af2c2b01cf4bd30cfc65c235f5b77933c7d3eca100b577be4",
+  "evaluation_protocol": "validation macro F1 selects the model; official test is scored after that choice",
+  "commanded_injection_limit": "Labels are commanded fault combinations, not independently verified natural faults."
+}

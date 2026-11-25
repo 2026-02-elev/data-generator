@@ -1,0 +1,12 @@
+{
+  "micro_f1": 0.9548872180451128,
+  "label_macro_f1": 0.9552026404967581,
+  "hamming_loss": 0.034782608695652174,
+  "jaccard_samples": 0.7159420289855073,
+  "ESR_auroc": 0.9844961240310077,
+  "ESR_average_precision": 0.9874968742185546,
+  "HEAT_auroc": 0.9871794871794872,
+  "HEAT_average_precision": 0.9802998032321341,
+  "LEAK_auroc": 0.9892769607843137,
+  "LEAK_average_precision": 0.9856388005272075
+}

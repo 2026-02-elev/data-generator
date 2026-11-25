@@ -1,0 +1,5 @@
+model,status,protocol,test_exact_match,test_macro_f1,none_false_alarms,note
+team_main_saved_weights,BLOCKED,edge replay,,,,no classifier weight file on origin/main a52040d
+published_2026-11-23_edge_replay,REFERENCE_NOT_RECOMPUTED,edge replay,0.800,0.739,0,"not this prefix-20 vector; do not treat the gap as an improvement rate"
+experiment_b_selected_multilabel_xgboost,COMPLETED,causal_prefix20,0.13043478260869565,0.09032495282495281,20,validation 8-class macro F1 0.2162218015159192; thresholds 0.4 0.6 0.7
+experiment_b_multiclass_val_winner_linear_svm,COMPLETED,causal_prefix20,0.10434782608695652,0.10610094573828371,23,lower validation macro F1 than the selected multilabel model
