@@ -1,0 +1,6 @@
+{
+  "voltage": {"model": "ridge", "alpha": 0.1, "outputs": ["cell_1", "cell_2", "cell_3", "cell_4"]},
+  "detector": {"model": "persistence_residual_plus_temperature_rise", "alpha": 0.2, "temp_mode": "rise", "temp_threshold_c": 0.7},
+  "classifier": {"model": "hgb_logistic_average", "combination": "0.5 * (hgb + logistic)", "classes": ["NORMAL", "ESR", "LEAK", "HEAT"], "single_label": true},
+  "rul": {"model": "extra_trees_downweight_censored", "features": 14, "censored_weight": 0.25, "n_estimators": 160, "max_depth": 16}
+}

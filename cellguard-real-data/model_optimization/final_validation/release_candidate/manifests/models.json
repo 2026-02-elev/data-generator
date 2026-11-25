@@ -1,0 +1,30 @@
+{
+  "rul": {
+    "path": "cellguard-real-data/model_optimization/performance_advanced_v2/models/rul/extra_trees_full_data.joblib",
+    "sha256": "6ae37035609e511e10035027418c84873de8c33c8c6bf74b03a6d4326dd1e769",
+    "bytes": 17699521,
+    "copied_into_package": false,
+    "scores_belong_to": "outer cross-validation, not this full-data file",
+    "interval_file": "models/rul/conformal_deployment.json",
+    "interval_is_cross_validated_coverage": false
+  },
+  "classifier": {
+    "path": "cellguard-real-data/model_optimization/models/fitted/hgb_logistic_average/model.joblib",
+    "manifest": "cellguard-real-data/model_optimization/models/fitted/hgb_logistic_average/manifest.json",
+    "sha256": "45cda2d292127a6307ec9c10de00d57b0470895c2eaa6a0cd59018ccc43138d6",
+    "copied_into_package": false
+  },
+  "residual": {
+    "path": "cellguard-real-data/results/phase6/model_package/ridge_numpy.npz",
+    "sha256": "115bcb1a80ae8e8059d6aca4c9a54a7949ee006cb5a99e0b0e7f3095906b04fd",
+    "copied_into_package": false,
+    "detector": "persistence residual plus temperature rise, stored in results/phase6/model_package/thresholds.json"
+  },
+  "ren_source": {
+    "name": "figshare SCs",
+    "doi": "10.6084/m9.figshare.11522082",
+    "license": "CC BY 4.0",
+    "csv_included": false
+  },
+  "private_mlops_source_copied": false
+}

@@ -1,0 +1,153 @@
+{
+  "disk": {
+    "free_bytes": 634329137152,
+    "total_bytes": 731750854656,
+    "free_fraction": 0.8668649077973425,
+    "raw_rar_opened": false
+  },
+  "numbers": {
+    "paired": {
+      "name": "extra_trees_v1_base",
+      "status": "COMPLETED",
+      "cell_mae": 545.019500073745,
+      "bins": {
+        "0-1000": 226.96290156005148,
+        "1000-3000": 490.0672986219353,
+        "3000+": 913.7550254424838
+      },
+      "early": 0.027777777777777776,
+      "n": 1114,
+      "batch_mae": 701.7949962525065,
+      "batch_early": 0.027777777777777776
+    },
+    "chosen": {
+      "name": "extra_trees_downweight_censored",
+      "status": "COMPLETED",
+      "cell_mae": 448.06098596459026,
+      "bins": {
+        "0-1000": 150.37220283014116,
+        "1000-3000": 356.9279229762268,
+        "3000+": 840.152208324283
+      },
+      "early": 0.027777777777777776,
+      "n": 1114,
+      "batch_mae": 649.3284176631701,
+      "batch_early": 0.03148148148148148
+    },
+    "interval": {
+      "model": "extra_trees_downweight_censored",
+      "method": "split_conformal",
+      "used_for_adoption": true,
+      "coverage_95": 0.952423698384201,
+      "mean_width": 3346.731030487106,
+      "coverage_0-1000": 1.0,
+      "coverage_1000-3000": 0.9714285714285714,
+      "coverage_3000+": 0.8845070422535212,
+      "coverage_by_batch": {
+        "b1": 0.9553571428571429,
+        "b2": 0.9605734767025089,
+        "b3": 0.9438202247191011,
+        "b4": 0.9482758620689655
+      }
+    },
+    "checks": {
+      "report_contains_448.1": true,
+      "report_contains_649.3": true,
+      "report_contains_0.952": true,
+      "json_cell_mae_rounds_to_448.1": true,
+      "json_batch_mae_rounds_to_649.3": true,
+      "json_coverage_rounds_to_0.952": true,
+      "paired_cell_mae_rounds_to_545.0": true,
+      "paired_batch_matches_v1_digits": true,
+      "same_early_rate": true,
+      "selection_passes": true,
+      "recommended": "extra_trees_downweight_censored",
+      "all_numeric_claims_match_json": true
+    }
+  },
+  "folds": {
+    "outer_seed": 0,
+    "inner_seed": 7,
+    "cells_in_folds": 113,
+    "sample_cells_missing_from_folds": [],
+    "cell_in_more_than_one_fold": [],
+    "train_test_cell_overlap_folds": [],
+    "leave_one_batch_train_contains_test_batch": [],
+    "candidate_chosen_before_outer": "extra_trees_downweight_censored",
+    "feature_selection_file": "feature_ablation.json uses inner MAE only"
+  },
+  "rul_model": {
+    "path": "D:\\data-generator\\cellguard-real-data\\model_optimization\\performance_advanced_v2\\models\\rul\\extra_trees_full_data.joblib",
+    "sha256": "6ae37035609e511e10035027418c84873de8c33c8c6bf74b03a6d4326dd1e769",
+    "bytes": 17699521,
+    "class": "ExtraTreesRegressor",
+    "n_features_in": 14,
+    "feature_order": [
+      "soh",
+      "soh_slope",
+      "esr_ratio",
+      "esr_slope",
+      "cycle_k",
+      "soh_slope_50",
+      "soh_slope_100",
+      "soh_slope_500",
+      "soh_curvature",
+      "esr_slope_50",
+      "cap_drop",
+      "soh_std",
+      "log10_cycle",
+      "slope_gap_50_500"
+    ],
+    "feature_order_matches_code": true,
+    "saved_params": {
+      "name": "downweight_censored",
+      "n_estimators": 160,
+      "max_depth": 16,
+      "min_samples_split": 2,
+      "min_samples_leaf": 2,
+      "max_features": 1.0,
+      "bootstrap": false,
+      "criterion": "squared_error",
+      "censored_weight": 0.25
+    },
+    "n_estimators": 160,
+    "max_depth": 16,
+    "min_samples_leaf": 2,
+    "min_samples_split": 2,
+    "max_features": 1.0,
+    "bootstrap": false,
+    "criterion": "squared_error",
+    "censored_weight_in_file": 0.25,
+    "scores_are": "not stored in the file; README says the MAE is the outer CV score",
+    "interval_stored": false
+  },
+  "deployment_interval": {
+    "absolute_residual_q": 1713.7902799805618,
+    "calibration_cells": 23,
+    "fit_cells": 90
+  },
+  "other_models": {
+    "ridge_path": "D:\\data-generator\\cellguard-real-data\\results\\phase6\\model_package\\ridge_numpy.npz",
+    "ridge_sha256": "115bcb1a80ae8e8059d6aca4c9a54a7949ee006cb5a99e0b0e7f3095906b04fd",
+    "ridge_keys": [
+      "coef",
+      "intercept",
+      "mean",
+      "median",
+      "std"
+    ],
+    "classifier_path": "D:\\data-generator\\cellguard-real-data\\model_optimization\\models\\fitted\\hgb_logistic_average\\model.joblib",
+    "classifier_sha256": "45cda2d292127a6307ec9c10de00d57b0470895c2eaa6a0cd59018ccc43138d6",
+    "classifier_type": "dict",
+    "classifier_keys": [
+      "classes",
+      "kind",
+      "leak_threshold",
+      "model"
+    ]
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "feature_ignores_observations_not_passed_in": true,
+  "feature_length": 14,
+  "base_features_match_mlops": true
+}
