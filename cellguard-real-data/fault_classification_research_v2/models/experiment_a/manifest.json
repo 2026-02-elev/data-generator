@@ -1,0 +1,11 @@
+{
+  "adopted": false,
+  "reason": "validation and test normal episodes all produced a fault call",
+  "window_s": 20,
+  "persistence": 3,
+  "experiment_b": "lightgbm",
+  "experiment_a": "hist_gradient_boosting",
+  "dataset_sha256": "bcb49aa3c511c8ff4e52fa39820a7d14b642e67d3968cd02fb5302548c20a073",
+  "reproduction": "PARTIAL_REPRODUCTION",
+  "commanded_injection_limit": "Labels are commanded fault combinations, not independently verified natural faults."
+}
