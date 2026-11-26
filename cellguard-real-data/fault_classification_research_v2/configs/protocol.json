@@ -7,6 +7,12 @@
   "train_windows_per_episode_cap": 12,
   "reproduction": "PARTIAL_REPRODUCTION",
   "adopted": false,
+  "gapfill": {
+    "onset_horizons_scored_on": "validation",
+    "multilabel_test_once": "lightgbm_binary thresholds 0.8 0.8 0.8",
+    "multilabel_adopted": false,
+    "decision_rules_after_the_frozen_test": "validation_only"
+  },
   "baseline_commits": {
     "v1": "544b6b14b76e70197347848bc64982127b942cd5",
     "mlops_classifier_unchanged_since": "a52040d91459d2b6c0ad711b88b811ad7e9b5674",
