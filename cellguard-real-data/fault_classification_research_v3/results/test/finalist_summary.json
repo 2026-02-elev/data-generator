@@ -1,0 +1,468 @@
+{
+  "rows": [
+    {
+      "task": "single",
+      "role": "best_f1",
+      "experiment_id": "single_ensemble_hgb_logistic",
+      "test_status": "COMPLETED",
+      "macro_f1": 0.24317016317016316,
+      "accuracy": 0.26666666666666666,
+      "none_false_alarms": 26,
+      "none_support": 26,
+      "label_macro_f1": 0.3242268842268842,
+      "coverage": 0.9375,
+      "n": 75,
+      "per_class": {
+        "NONE": {
+          "support": 26,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "ESR": {
+          "support": 14,
+          "correct": 8,
+          "recall": 0.5714285714285714,
+          "precision": 0.2222222222222222
+        },
+        "LEAK": {
+          "support": 20,
+          "correct": 8,
+          "recall": 0.4,
+          "precision": 0.42105263157894735
+        },
+        "HEAT": {
+          "support": 15,
+          "correct": 4,
+          "recall": 0.26666666666666666,
+          "precision": 0.2222222222222222
+        }
+      },
+      "label_metrics": {
+        "ESR": {
+          "support": 14,
+          "tp": 8,
+          "fp": 28,
+          "precision": 0.2222222222222222,
+          "recall": 0.5714285714285714,
+          "f1": 0.32
+        },
+        "HEAT": {
+          "support": 15,
+          "tp": 4,
+          "fp": 14,
+          "precision": 0.2222222222222222,
+          "recall": 0.26666666666666666,
+          "f1": 0.2424242424242424
+        },
+        "LEAK": {
+          "support": 20,
+          "tp": 8,
+          "fp": 11,
+          "precision": 0.42105263157894735,
+          "recall": 0.4,
+          "f1": 0.41025641025641024
+        }
+      }
+    },
+    {
+      "task": "single",
+      "role": "min_false_alarm",
+      "experiment_id": "single_torch_seq_transformer",
+      "test_status": "COMPLETED",
+      "macro_f1": 0.08045977011494253,
+      "accuracy": 0.18666666666666668,
+      "none_false_alarms": 26,
+      "none_support": 26,
+      "label_macro_f1": 0.10727969348659004,
+      "coverage": 0.9375,
+      "n": 75,
+      "per_class": {
+        "NONE": {
+          "support": 26,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "ESR": {
+          "support": 14,
+          "correct": 14,
+          "recall": 1.0,
+          "precision": 0.1917808219178082
+        },
+        "LEAK": {
+          "support": 20,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "HEAT": {
+          "support": 15,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        }
+      },
+      "label_metrics": {
+        "ESR": {
+          "support": 14,
+          "tp": 14,
+          "fp": 59,
+          "precision": 0.1917808219178082,
+          "recall": 1.0,
+          "f1": 0.3218390804597701
+        },
+        "HEAT": {
+          "support": 15,
+          "tp": 0,
+          "fp": 2,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": null
+        },
+        "LEAK": {
+          "support": 20,
+          "tp": 0,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null
+        }
+      }
+    },
+    {
+      "task": "single",
+      "role": "balanced",
+      "experiment_id": "single_ensemble_hgb_logistic",
+      "test_status": "COMPLETED",
+      "macro_f1": 0.24317016317016316,
+      "accuracy": 0.26666666666666666,
+      "none_false_alarms": 26,
+      "none_support": 26,
+      "label_macro_f1": 0.3242268842268842,
+      "coverage": 0.9375,
+      "n": 75,
+      "per_class": {
+        "NONE": {
+          "support": 26,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "ESR": {
+          "support": 14,
+          "correct": 8,
+          "recall": 0.5714285714285714,
+          "precision": 0.2222222222222222
+        },
+        "LEAK": {
+          "support": 20,
+          "correct": 8,
+          "recall": 0.4,
+          "precision": 0.42105263157894735
+        },
+        "HEAT": {
+          "support": 15,
+          "correct": 4,
+          "recall": 0.26666666666666666,
+          "precision": 0.2222222222222222
+        }
+      },
+      "label_metrics": {
+        "ESR": {
+          "support": 14,
+          "tp": 8,
+          "fp": 28,
+          "precision": 0.2222222222222222,
+          "recall": 0.5714285714285714,
+          "f1": 0.32
+        },
+        "HEAT": {
+          "support": 15,
+          "tp": 4,
+          "fp": 14,
+          "precision": 0.2222222222222222,
+          "recall": 0.26666666666666666,
+          "f1": 0.2424242424242424
+        },
+        "LEAK": {
+          "support": 20,
+          "tp": 8,
+          "fp": 11,
+          "precision": 0.42105263157894735,
+          "recall": 0.4,
+          "f1": 0.41025641025641024
+        }
+      }
+    },
+    {
+      "task": "compound",
+      "role": "best_f1",
+      "experiment_id": "compound_hard_negative_lightgbm",
+      "test_status": "COMPLETED",
+      "macro_f1": 0.30812946062166857,
+      "accuracy": 0.3888888888888889,
+      "none_false_alarms": 10,
+      "none_support": 26,
+      "label_macro_f1": 0.5966414179926457,
+      "coverage": 0.9391304347826087,
+      "n": 108,
+      "per_class": {
+        "NONE": {
+          "support": 26,
+          "correct": 16,
+          "recall": 0.6153846153846154,
+          "precision": 0.6153846153846154
+        },
+        "ESR": {
+          "support": 14,
+          "correct": 11,
+          "recall": 0.7857142857142857,
+          "precision": 0.4074074074074074
+        },
+        "HEAT": {
+          "support": 15,
+          "correct": 7,
+          "recall": 0.4666666666666667,
+          "precision": 0.3684210526315789
+        },
+        "LEAK": {
+          "support": 20,
+          "correct": 2,
+          "recall": 0.1,
+          "precision": 0.2222222222222222
+        },
+        "ESR+HEAT": {
+          "support": 5,
+          "correct": 1,
+          "recall": 0.2,
+          "precision": 0.1111111111111111
+        },
+        "ESR+LEAK": {
+          "support": 10,
+          "correct": 1,
+          "recall": 0.1,
+          "precision": 0.2
+        },
+        "HEAT+LEAK": {
+          "support": 8,
+          "correct": 3,
+          "recall": 0.375,
+          "precision": 0.3
+        },
+        "ESR+HEAT+LEAK": {
+          "support": 10,
+          "correct": 1,
+          "recall": 0.1,
+          "precision": 0.3333333333333333
+        }
+      },
+      "label_metrics": {
+        "ESR": {
+          "support": 39,
+          "tp": 38,
+          "fp": 6,
+          "precision": 0.8636363636363636,
+          "recall": 0.9743589743589743,
+          "f1": 0.9156626506024097
+        },
+        "HEAT": {
+          "support": 38,
+          "tp": 24,
+          "fp": 17,
+          "precision": 0.5853658536585366,
+          "recall": 0.631578947368421,
+          "f1": 0.6075949367088608
+        },
+        "LEAK": {
+          "support": 48,
+          "tp": 10,
+          "fp": 17,
+          "precision": 0.37037037037037035,
+          "recall": 0.20833333333333334,
+          "f1": 0.26666666666666666
+        }
+      }
+    },
+    {
+      "task": "compound",
+      "role": "min_false_alarm",
+      "experiment_id": "anomaly_pca",
+      "test_status": "COMPLETED",
+      "macro_f1": 0.12179925337820074,
+      "accuracy": 0.26851851851851855,
+      "none_false_alarms": 2,
+      "none_support": 26,
+      "label_macro_f1": 0.14893889179603467,
+      "coverage": 0.9391304347826087,
+      "n": 108,
+      "per_class": {
+        "NONE": {
+          "support": 26,
+          "correct": 24,
+          "recall": 0.9230769230769231,
+          "precision": 0.26373626373626374
+        },
+        "ESR": {
+          "support": 14,
+          "correct": 1,
+          "recall": 0.07142857142857142,
+          "precision": 0.14285714285714285
+        },
+        "HEAT": {
+          "support": 15,
+          "correct": 1,
+          "recall": 0.06666666666666667,
+          "precision": 0.25
+        },
+        "LEAK": {
+          "support": 20,
+          "correct": 2,
+          "recall": 0.1,
+          "precision": 1.0
+        },
+        "ESR+HEAT": {
+          "support": 5,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "ESR+LEAK": {
+          "support": 10,
+          "correct": 1,
+          "recall": 0.1,
+          "precision": 1.0
+        },
+        "HEAT+LEAK": {
+          "support": 8,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "ESR+HEAT+LEAK": {
+          "support": 10,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": null
+        }
+      },
+      "label_metrics": {
+        "ESR": {
+          "support": 39,
+          "tp": 5,
+          "fp": 5,
+          "precision": 0.5,
+          "recall": 0.1282051282051282,
+          "f1": 0.2040816326530612
+        },
+        "HEAT": {
+          "support": 38,
+          "tp": 2,
+          "fp": 5,
+          "precision": 0.2857142857142857,
+          "recall": 0.05263157894736842,
+          "f1": 0.08888888888888889
+        },
+        "LEAK": {
+          "support": 48,
+          "tp": 4,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.08333333333333333,
+          "f1": 0.15384615384615385
+        }
+      }
+    },
+    {
+      "task": "compound",
+      "role": "balanced",
+      "experiment_id": "temporal_sticky_5",
+      "test_status": "COMPLETED",
+      "macro_f1": 0.20313146997929607,
+      "accuracy": 0.37962962962962965,
+      "none_false_alarms": 6,
+      "none_support": 26,
+      "label_macro_f1": 0.5031926179467163,
+      "coverage": 0.9391304347826087,
+      "n": 108,
+      "per_class": {
+        "NONE": {
+          "support": 26,
+          "correct": 20,
+          "recall": 0.7692307692307693,
+          "precision": 0.45454545454545453
+        },
+        "ESR": {
+          "support": 14,
+          "correct": 13,
+          "recall": 0.9285714285714286,
+          "precision": 0.34210526315789475
+        },
+        "HEAT": {
+          "support": 15,
+          "correct": 7,
+          "recall": 0.4666666666666667,
+          "precision": 0.4666666666666667
+        },
+        "LEAK": {
+          "support": 20,
+          "correct": 1,
+          "recall": 0.05,
+          "precision": 0.3333333333333333
+        },
+        "ESR+HEAT": {
+          "support": 5,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "ESR+LEAK": {
+          "support": 10,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": null
+        },
+        "HEAT+LEAK": {
+          "support": 8,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "ESR+HEAT+LEAK": {
+          "support": 10,
+          "correct": 0,
+          "recall": 0.0,
+          "precision": null
+        }
+      },
+      "label_metrics": {
+        "ESR": {
+          "support": 39,
+          "tp": 37,
+          "fp": 8,
+          "precision": 0.8222222222222222,
+          "recall": 0.9487179487179487,
+          "f1": 0.8809523809523809
+        },
+        "HEAT": {
+          "support": 38,
+          "tp": 18,
+          "fp": 5,
+          "precision": 0.782608695652174,
+          "recall": 0.47368421052631576,
+          "f1": 0.5901639344262294
+        },
+        "LEAK": {
+          "support": 48,
+          "tp": 1,
+          "fp": 3,
+          "precision": 0.25,
+          "recall": 0.020833333333333332,
+          "f1": 0.038461538461538464
+        }
+      }
+    }
+  ],
+  "selected_on": "validation",
+  "test_opened_after_selection": true
+}

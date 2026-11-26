@@ -1,0 +1,116 @@
+{
+  "status": "COMPLETED",
+  "metrics": {
+    "n": 72,
+    "accuracy": 0.3611111111111111,
+    "balanced_accuracy": 0.29692307692307696,
+    "macro_precision": 0.15769944341372913,
+    "macro_recall": 0.29692307692307696,
+    "macro_f1": 0.2057915057915058,
+    "weighted_f1": 0.24772629772629776,
+    "none_false_alarms": 19,
+    "none_support": 19,
+    "none_false_alarm_rate": 1.0,
+    "label_macro_f1": 0.27438867438867437,
+    "label_micro_f1": 0.416,
+    "label_sample_f1": 0.3611111111111111,
+    "hamming_loss": 0.33796296296296297,
+    "jaccard_samples": 0.3611111111111111,
+    "bit_false_positives": 46,
+    "bit_false_negatives": 27,
+    "count_accuracy": 0.7361111111111112,
+    "per_class": {
+      "NONE": {
+        "support": 19,
+        "correct": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "ESR": {
+        "support": 25,
+        "correct": 22,
+        "recall": 0.88,
+        "precision": 0.4489795918367347
+      },
+      "LEAK": {
+        "support": 13,
+        "correct": 4,
+        "recall": 0.3076923076923077,
+        "precision": 0.18181818181818182
+      },
+      "HEAT": {
+        "support": 15,
+        "correct": 0,
+        "recall": 0.0,
+        "precision": 0.0
+      }
+    },
+    "label_metrics": {
+      "ESR": {
+        "support": 25,
+        "tp": 22,
+        "fp": 27,
+        "precision": 0.4489795918367347,
+        "recall": 0.88,
+        "f1": 0.5945945945945946
+      },
+      "HEAT": {
+        "support": 15,
+        "tp": 0,
+        "fp": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": null
+      },
+      "LEAK": {
+        "support": 13,
+        "tp": 4,
+        "fp": 18,
+        "precision": 0.18181818181818182,
+        "recall": 0.3076923076923077,
+        "f1": 0.2285714285714286
+      }
+    },
+    "confusion": [
+      [
+        0,
+        11,
+        8,
+        0
+      ],
+      [
+        0,
+        22,
+        3,
+        0
+      ],
+      [
+        0,
+        8,
+        4,
+        1
+      ],
+      [
+        0,
+        8,
+        7,
+        0
+      ]
+    ]
+  },
+  "extra": {
+    "coverage": 1.0,
+    "history": [
+      1.377120888845438,
+      1.352042235636639,
+      1.337731823820362,
+      1.3274154122862571,
+      1.3223557400199222,
+      1.3178431865311822,
+      1.3133282524581402,
+      1.3099225626251128
+    ]
+  },
+  "error": "",
+  "seconds": 0.5492500999826007
+}

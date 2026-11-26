@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+results/cache/
+results/proba/
+*.pkl
+*.zip

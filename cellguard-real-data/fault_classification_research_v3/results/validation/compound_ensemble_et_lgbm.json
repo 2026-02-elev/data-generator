@@ -1,0 +1,214 @@
+{
+  "status": "COMPLETED",
+  "metrics": {
+    "n": 116,
+    "accuracy": 0.31896551724137934,
+    "balanced_accuracy": 0.35902183342972815,
+    "macro_precision": 0.3720291377420534,
+    "macro_recall": 0.35902183342972815,
+    "macro_f1": 0.2697518177842195,
+    "weighted_f1": 0.2868427513495097,
+    "none_false_alarms": 15,
+    "none_support": 19,
+    "none_false_alarm_rate": 0.7894736842105263,
+    "label_macro_f1": 0.6681202553485162,
+    "label_micro_f1": 0.6943620178041543,
+    "label_sample_f1": 0.6060344827586207,
+    "hamming_loss": 0.2959770114942529,
+    "jaccard_samples": 0.5258620689655172,
+    "bit_false_positives": 64,
+    "bit_false_negatives": 39,
+    "count_accuracy": 0.49137931034482757,
+    "per_class": {
+      "NONE": {
+        "support": 19,
+        "correct": 4,
+        "recall": 0.21052631578947367,
+        "precision": 1.0
+      },
+      "ESR": {
+        "support": 25,
+        "correct": 9,
+        "recall": 0.36,
+        "precision": 0.6428571428571429
+      },
+      "HEAT": {
+        "support": 15,
+        "correct": 0,
+        "recall": 0.0,
+        "precision": null
+      },
+      "LEAK": {
+        "support": 13,
+        "correct": 12,
+        "recall": 0.9230769230769231,
+        "precision": 0.35294117647058826
+      },
+      "ESR+HEAT": {
+        "support": 14,
+        "correct": 0,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "ESR+LEAK": {
+        "support": 8,
+        "correct": 6,
+        "recall": 0.75,
+        "precision": 0.13043478260869565
+      },
+      "HEAT+LEAK": {
+        "support": 7,
+        "correct": 3,
+        "recall": 0.42857142857142855,
+        "precision": 0.25
+      },
+      "ESR+HEAT+LEAK": {
+        "support": 15,
+        "correct": 3,
+        "recall": 0.2,
+        "precision": 0.6
+      }
+    },
+    "label_metrics": {
+      "ESR": {
+        "support": 62,
+        "tp": 62,
+        "fp": 4,
+        "precision": 0.9393939393939394,
+        "recall": 1.0,
+        "f1": 0.96875
+      },
+      "HEAT": {
+        "support": 51,
+        "tp": 17,
+        "fp": 1,
+        "precision": 0.9444444444444444,
+        "recall": 0.3333333333333333,
+        "f1": 0.49275362318840576
+      },
+      "LEAK": {
+        "support": 43,
+        "tp": 38,
+        "fp": 59,
+        "precision": 0.3917525773195876,
+        "recall": 0.8837209302325582,
+        "f1": 0.5428571428571429
+      }
+    },
+    "confusion": [
+      [
+        4,
+        0,
+        0,
+        14,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        9,
+        0,
+        0,
+        0,
+        15,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        9,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        12,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        13,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        3,
+        1
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        10,
+        0,
+        3
+      ]
+    ]
+  },
+  "extra": {
+    "coverage": 1.0,
+    "threshold": 0.8,
+    "threshold_grid": [
+      {
+        "threshold": 0.35,
+        "macro_f1": 0.02862595419847328,
+        "none_false_alarm_rate": 1.0
+      },
+      {
+        "threshold": 0.5,
+        "macro_f1": 0.08485243055555555,
+        "none_false_alarm_rate": 1.0
+      },
+      {
+        "threshold": 0.65,
+        "macro_f1": 0.09111364934323243,
+        "none_false_alarm_rate": 1.0
+      },
+      {
+        "threshold": 0.8,
+        "macro_f1": 0.2697518177842195,
+        "none_false_alarm_rate": 0.7894736842105263
+      },
+      {
+        "threshold": 0.9,
+        "macro_f1": 0.15946312871716095,
+        "none_false_alarm_rate": 0.631578947368421
+      }
+    ]
+  },
+  "error": "",
+  "seconds": 2.200016751885414e-06
+}

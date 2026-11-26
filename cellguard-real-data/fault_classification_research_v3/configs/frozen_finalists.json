@@ -1,0 +1,54 @@
+{
+  "single": {
+    "best_f1": {
+      "experiment_id": "single_ensemble_hgb_logistic",
+      "family": "ensemble_single",
+      "macro_f1": 0.35710955710955705,
+      "accuracy": 0.4305555555555556,
+      "none_false_alarm_rate": 1.0,
+      "fault_recall": 0.5582905982905983
+    },
+    "min_false_alarm": {
+      "experiment_id": "single_torch_seq_transformer",
+      "family": "torch_sequence",
+      "macro_f1": 0.21963378775728415,
+      "accuracy": 0.2777777777777778,
+      "none_false_alarm_rate": 0.7368421052631579,
+      "fault_recall": 0.23555555555555555
+    },
+    "balanced": {
+      "experiment_id": "single_ensemble_hgb_logistic",
+      "family": "ensemble_single",
+      "macro_f1": 0.35710955710955705,
+      "accuracy": 0.4305555555555556,
+      "none_false_alarm_rate": 1.0,
+      "fault_recall": 0.5582905982905983
+    }
+  },
+  "compound": {
+    "best_f1": {
+      "experiment_id": "compound_hard_negative_lightgbm",
+      "family": "hard_negative",
+      "macro_f1": 0.340083339178364,
+      "accuracy": 0.41379310344827586,
+      "none_false_alarm_rate": 0.42105263157894735,
+      "fault_recall": 0.3289220303506018
+    },
+    "min_false_alarm": {
+      "experiment_id": "anomaly_pca",
+      "family": "anomaly_gate",
+      "macro_f1": 0.11857638888888888,
+      "accuracy": 0.20689655172413793,
+      "none_false_alarm_rate": 0.0,
+      "fault_recall": 0.05762428048142333
+    },
+    "balanced": {
+      "experiment_id": "temporal_sticky_5",
+      "family": "temporal",
+      "macro_f1": 0.27803481433937144,
+      "accuracy": 0.45689655172413796,
+      "none_false_alarm_rate": 0.15789473684210525,
+      "fault_recall": 0.26870748299319724
+    }
+  }
+}

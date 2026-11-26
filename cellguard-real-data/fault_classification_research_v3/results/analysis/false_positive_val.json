@@ -1,0 +1,566 @@
+{
+  "threshold": 0.9,
+  "errors": [
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00607",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 188.73799991607666
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00608",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 204.7300000190735
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00610",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 230.66799998283386
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00611",
+      "truth": "HEAT",
+      "prediction": "NONE",
+      "same_cell": false,
+      "duration_s": 200.71000003814697
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00615",
+      "truth": "ESR+LEAK",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 211.70300006866455
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00616",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 229.66999983787537
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00617",
+      "truth": "HEAT",
+      "prediction": "HEAT+LEAK",
+      "same_cell": false,
+      "duration_s": 198.7170000076294
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00618",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR+LEAK",
+      "same_cell": true,
+      "duration_s": 223.68600010871887
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00619",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 316.54500007629395
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00620",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 244.6489999294281
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00623",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 303.57599997520447
+    },
+    {
+      "episode_id": "edge-20261120T020809Z-2aa9:e00624",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 190.73099994659424
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00625",
+      "truth": "LEAK",
+      "prediction": "NONE",
+      "same_cell": false,
+      "duration_s": 200.71099996566772
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00627",
+      "truth": "HEAT",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 179.74199986457825
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00628",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 210.70499992370605
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00629",
+      "truth": "NONE",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 275.6050000190735
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00630",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 199.7739999294281
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00631",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 194.72100019454956
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00632",
+      "truth": "HEAT",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 185.7350001335144
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00635",
+      "truth": "LEAK",
+      "prediction": "NONE",
+      "same_cell": false,
+      "duration_s": 209.69900012016296
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00636",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 487.32999992370605
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00639",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 223.4760000705719
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00640",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 261.59500002861023
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00641",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 187.75
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00643",
+      "truth": "HEAT+LEAK",
+      "prediction": "ESR+HEAT",
+      "same_cell": false,
+      "duration_s": 243.6489999294281
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00645",
+      "truth": "HEAT",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 268.6170001029968
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00646",
+      "truth": "LEAK",
+      "prediction": "NONE",
+      "same_cell": false,
+      "duration_s": 213.6930000782013
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00647",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 180.74300003051758
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00648",
+      "truth": "HEAT",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 169.75999999046326
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00650",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 191.72499990463257
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00651",
+      "truth": "HEAT",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 183.7369999885559
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00652",
+      "truth": "ESR+LEAK",
+      "prediction": "ESR",
+      "same_cell": true,
+      "duration_s": 227.69199991226196
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00653",
+      "truth": "ESR+LEAK",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 198.73099994659424
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00654",
+      "truth": "LEAK",
+      "prediction": "NONE",
+      "same_cell": false,
+      "duration_s": 187.73300004005432
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00655",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 230.6690001487732
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00657",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 187.760999917984
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00658",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 204.7170000076294
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00660",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 185.73499989509583
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00662",
+      "truth": "HEAT+LEAK",
+      "prediction": "LEAK",
+      "same_cell": true,
+      "duration_s": 231.68099999427795
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00663",
+      "truth": "HEAT+LEAK",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 223.68099999427795
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00664",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+HEAT+LEAK",
+      "same_cell": false,
+      "duration_s": 299.57800006866455
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00665",
+      "truth": "HEAT",
+      "prediction": "HEAT+LEAK",
+      "same_cell": false,
+      "duration_s": 174.75200009346008
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00666",
+      "truth": "HEAT+LEAK",
+      "prediction": "HEAT",
+      "same_cell": false,
+      "duration_s": 212.6949999332428
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00668",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 202.71000003814697
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00669",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+HEAT+LEAK",
+      "same_cell": false,
+      "duration_s": 311.55800008773804
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00671",
+      "truth": "ESR+LEAK",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 200.7170000076294
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00672",
+      "truth": "HEAT+LEAK",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 441.3670001029968
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00673",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 202.71000003814697
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00678",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 199.7279999256134
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00679",
+      "truth": "HEAT+LEAK",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 287.5880000591278
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00680",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 252.63700008392334
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00681",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 245.65000009536743
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00682",
+      "truth": "HEAT",
+      "prediction": "HEAT+LEAK",
+      "same_cell": false,
+      "duration_s": 187.7300000190735
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00684",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 190.7260000705719
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00685",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 246.6449999809265
+    },
+    {
+      "episode_id": "edge-20261120T040817Z-e667:e00686",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 227.67199993133545
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00687",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+LEAK",
+      "same_cell": true,
+      "duration_s": 197.71999979019165
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00688",
+      "truth": "HEAT",
+      "prediction": "HEAT+LEAK",
+      "same_cell": false,
+      "duration_s": 184.73399996757507
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00690",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 196.71599984169006
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00691",
+      "truth": "HEAT+LEAK",
+      "prediction": "HEAT",
+      "same_cell": false,
+      "duration_s": 296.5720000267029
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00692",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 202.7279999256134
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00693",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 325.52999997138977
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00694",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 231.66799998283386
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00695",
+      "truth": "HEAT",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 199.71199989318848
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00696",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 204.72499990463257
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00697",
+      "truth": "HEAT",
+      "prediction": "ESR+HEAT",
+      "same_cell": false,
+      "duration_s": 174.74699997901917
+    },
+    {
+      "episode_id": "edge-20261120T080825Z-f34f:e00700",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 206.69799995422363
+    },
+    {
+      "episode_id": "edge-20261120T090758Z-4ffc:e00702",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 185.7699999809265
+    },
+    {
+      "episode_id": "edge-20261120T091734Z-585d:e00703",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 191.72399997711182
+    },
+    {
+      "episode_id": "edge-20261120T091734Z-585d:e00706",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 242.65000009536743
+    },
+    {
+      "episode_id": "edge-20261120T091734Z-585d:e00707",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 339.51900005340576
+    },
+    {
+      "episode_id": "edge-20261120T091734Z-585d:e00708",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR+HEAT",
+      "same_cell": false,
+      "duration_s": 241.65700006484985
+    },
+    {
+      "episode_id": "edge-20261120T091734Z-585d:e00709",
+      "truth": "ESR",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 202.71799993515015
+    },
+    {
+      "episode_id": "edge-20261120T091734Z-585d:e00710",
+      "truth": "NONE",
+      "prediction": "LEAK",
+      "same_cell": false,
+      "duration_s": 241.65199995040894
+    },
+    {
+      "episode_id": "edge-20261120T091734Z-585d:e00711",
+      "truth": "ESR+HEAT",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 177.74699997901917
+    },
+    {
+      "episode_id": "edge-20261120T091734Z-585d:e00712",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 336.5160000324249
+    },
+    {
+      "episode_id": "edge-20261120T101036Z-9280:e00715",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR+LEAK",
+      "same_cell": false,
+      "duration_s": 220.71399998664856
+    },
+    {
+      "episode_id": "edge-20261120T101036Z-9280:e00716",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR+HEAT",
+      "same_cell": true,
+      "duration_s": 216.68699979782104
+    },
+    {
+      "episode_id": "edge-20261120T101036Z-9280:e00718",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR",
+      "same_cell": false,
+      "duration_s": 217.69900012016296
+    },
+    {
+      "episode_id": "edge-20261120T101036Z-9280:e00721",
+      "truth": "ESR+HEAT+LEAK",
+      "prediction": "ESR+HEAT",
+      "same_cell": false,
+      "duration_s": 204.70600008964539
+    }
+  ],
+  "split": "validation"
+}

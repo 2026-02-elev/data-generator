@@ -1,0 +1,43 @@
+{
+  "status_counts": {
+    "COMPLETED": 225,
+    "BLOCKED": 7
+  },
+  "failed_or_blocked": [
+    {
+      "experiment_id": "team_saved_classifier",
+      "status": "BLOCKED",
+      "error": "\ub85c\uceec mlops_backend, ML_model, data-generator\uc5d0\uc11c \ubd84\ub958\uae30 layers, \uc794\ucc28 coef, \ubd80\ud558 ESR \uc784\uacc4\uac12 \ud30c\uc77c\uc744 \ucc3e\uc9c0 \ubabb\ud588\ub2e4. \ud14c\uc2a4\ud2b8\uc6a9 \ub354\ubbf8 \uac00\uc911\uce58\ub294 \ud300 \uc800\uc7a5 \ubaa8\ub378\uc774 \uc544\ub2c8\ub2e4."
+    },
+    {
+      "experiment_id": "team_saved_residual",
+      "status": "BLOCKED",
+      "error": "\ub85c\uceec mlops_backend, ML_model, data-generator\uc5d0\uc11c \ubd84\ub958\uae30 layers, \uc794\ucc28 coef, \ubd80\ud558 ESR \uc784\uacc4\uac12 \ud30c\uc77c\uc744 \ucc3e\uc9c0 \ubabb\ud588\ub2e4. \ud14c\uc2a4\ud2b8\uc6a9 \ub354\ubbf8 \uac00\uc911\uce58\ub294 \ud300 \uc800\uc7a5 \ubaa8\ub378\uc774 \uc544\ub2c8\ub2e4."
+    },
+    {
+      "experiment_id": "team_saved_load_esr",
+      "status": "BLOCKED",
+      "error": "\ub85c\uceec mlops_backend, ML_model, data-generator\uc5d0\uc11c \ubd84\ub958\uae30 layers, \uc794\ucc28 coef, \ubd80\ud558 ESR \uc784\uacc4\uac12 \ud30c\uc77c\uc744 \ucc3e\uc9c0 \ubabb\ud588\ub2e4. \ud14c\uc2a4\ud2b8\uc6a9 \ub354\ubbf8 \uac00\uc911\uce58\ub294 \ud300 \uc800\uc7a5 \ubaa8\ub378\uc774 \uc544\ub2c8\ub2e4."
+    },
+    {
+      "experiment_id": "team_saved_edge_replay",
+      "status": "BLOCKED",
+      "error": "\ub85c\uceec mlops_backend, ML_model, data-generator\uc5d0\uc11c \ubd84\ub958\uae30 layers, \uc794\ucc28 coef, \ubd80\ud558 ESR \uc784\uacc4\uac12 \ud30c\uc77c\uc744 \ucc3e\uc9c0 \ubabb\ud588\ub2e4. \ud14c\uc2a4\ud2b8\uc6a9 \ub354\ubbf8 \uac00\uc911\uce58\ub294 \ud300 \uc800\uc7a5 \ubaa8\ub378\uc774 \uc544\ub2c8\ub2e4."
+    },
+    {
+      "experiment_id": "team_saved_multilabel",
+      "status": "BLOCKED",
+      "error": "\ub85c\uceec mlops_backend, ML_model, data-generator\uc5d0\uc11c \ubd84\ub958\uae30 layers, \uc794\ucc28 coef, \ubd80\ud558 ESR \uc784\uacc4\uac12 \ud30c\uc77c\uc744 \ucc3e\uc9c0 \ubabb\ud588\ub2e4. \ud14c\uc2a4\ud2b8\uc6a9 \ub354\ubbf8 \uac00\uc911\uce58\ub294 \ud300 \uc800\uc7a5 \ubaa8\ub378\uc774 \uc544\ub2c8\ub2e4."
+    },
+    {
+      "experiment_id": "team_full_17d_retrain",
+      "status": "BLOCKED",
+      "error": "\uc804\ub958 \uce21\uc815\uacfc \uc800\uc7a5\ub41c \uc794\ucc28 \uacc4\uc218\uac00 \uc5c6\uc5b4 \ud300 17\ucc28\uc6d0 \ubca1\ud130\ub97c \ub9cc\ub4e4 \uc218 \uc5c6\ub2e4. 0\uc73c\ub85c \ucc44\uc6b0\uc9c0 \uc54a\uc558\ub2e4."
+    },
+    {
+      "experiment_id": "imbalance_smote",
+      "status": "BLOCKED",
+      "error": "imblearn\uc774 \uc124\uce58\ub418\uc5b4 \uc788\uc9c0 \uc54a\ub2e4. \uc2e4\uce21 \ud589\uc744 \ubcf5\uc81c\ud55c random oversample\uacfc \uc7a1\uc74c \uc99d\uac15\ub9cc \uc2e4\ud589\ud588\ub2e4."
+    }
+  ]
+}

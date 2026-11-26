@@ -1,0 +1,19 @@
+{
+  "models": [
+    {
+      "sha256": "a096f1e47f4de382dc5c158f542cbd279fff6b3573dee96e220ce1be76454672",
+      "reload_match": true,
+      "adopted": false,
+      "feature": "F3",
+      "window_s": 10,
+      "thresholds": [
+        0.9,
+        0.8,
+        0.9
+      ],
+      "temporal_rule": "sticky_3",
+      "commanded_injection_limit": "Labels are commanded fault combinations, not independently verified natural faults."
+    }
+  ],
+  "adopted": false
+}

@@ -1,0 +1,187 @@
+{
+  "status": "COMPLETED",
+  "metrics": {
+    "n": 116,
+    "accuracy": 0.29310344827586204,
+    "balanced_accuracy": 0.24854010025062656,
+    "macro_precision": 0.2856583948133244,
+    "macro_recall": 0.24854010025062653,
+    "macro_f1": 0.19974390919158364,
+    "weighted_f1": 0.21840082865543972,
+    "none_false_alarms": 1,
+    "none_support": 19,
+    "none_false_alarm_rate": 0.05263157894736842,
+    "label_macro_f1": 0.44571150097465884,
+    "label_micro_f1": 0.5046728971962616,
+    "label_sample_f1": 0.29339080459770106,
+    "hamming_loss": 0.3045977011494253,
+    "jaccard_samples": 0.257183908045977,
+    "bit_false_positives": 4,
+    "bit_false_negatives": 102,
+    "count_accuracy": 0.3017241379310345,
+    "per_class": {
+      "NONE": {
+        "support": 19,
+        "correct": 18,
+        "recall": 0.9473684210526315,
+        "precision": 0.2535211267605634
+      },
+      "ESR": {
+        "support": 25,
+        "correct": 4,
+        "recall": 0.16,
+        "precision": 0.2222222222222222
+      },
+      "HEAT": {
+        "support": 15,
+        "correct": 10,
+        "recall": 0.6666666666666666,
+        "precision": 0.6666666666666666
+      },
+      "LEAK": {
+        "support": 13,
+        "correct": 0,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "ESR+HEAT": {
+        "support": 14,
+        "correct": 1,
+        "recall": 0.07142857142857142,
+        "precision": 0.14285714285714285
+      },
+      "ESR+LEAK": {
+        "support": 8,
+        "correct": 0,
+        "recall": 0.0,
+        "precision": 0.0
+      },
+      "HEAT+LEAK": {
+        "support": 7,
+        "correct": 1,
+        "recall": 0.14285714285714285,
+        "precision": 1.0
+      },
+      "ESR+HEAT+LEAK": {
+        "support": 15,
+        "correct": 0,
+        "recall": 0.0,
+        "precision": 0.0
+      }
+    },
+    "label_metrics": {
+      "ESR": {
+        "support": 62,
+        "tp": 28,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 0.45161290322580644,
+        "f1": 0.6222222222222222
+      },
+      "HEAT": {
+        "support": 51,
+        "tp": 24,
+        "fp": 1,
+        "precision": 0.96,
+        "recall": 0.47058823529411764,
+        "f1": 0.631578947368421
+      },
+      "LEAK": {
+        "support": 43,
+        "tp": 2,
+        "fp": 3,
+        "precision": 0.4,
+        "recall": 0.046511627906976744,
+        "f1": 0.08333333333333333
+      }
+    },
+    "confusion": [
+      [
+        18,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        21,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        12,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        7,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2
+      ],
+      [
+        8,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        4,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        7,
+        0,
+        0,
+        6,
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "extra": {
+    "coverage": 1.0,
+    "threshold": 0.5119777917861938
+  },
+  "error": "",
+  "seconds": 0.36227590002818033
+}

@@ -1,0 +1,106 @@
+{
+  "status": "COMPLETED",
+  "metrics": {
+    "n": 72,
+    "accuracy": 0.2777777777777778,
+    "balanced_accuracy": 0.25400809716599193,
+    "macro_precision": 0.35662641621943947,
+    "macro_recall": 0.2540080971659919,
+    "macro_f1": 0.25713303474713645,
+    "weighted_f1": 0.26405533917018986,
+    "none_false_alarms": 17,
+    "none_support": 19,
+    "none_false_alarm_rate": 0.8947368421052632,
+    "label_macro_f1": 0.2998332936413432,
+    "label_micro_f1": 0.3185840707964602,
+    "label_sample_f1": 0.25,
+    "hamming_loss": 0.35648148148148145,
+    "jaccard_samples": 0.25,
+    "bit_false_positives": 42,
+    "bit_false_negatives": 35,
+    "count_accuracy": 0.625,
+    "per_class": {
+      "NONE": {
+        "support": 19,
+        "correct": 2,
+        "recall": 0.10526315789473684,
+        "precision": 0.16666666666666666
+      },
+      "ESR": {
+        "support": 25,
+        "correct": 12,
+        "recall": 0.48,
+        "precision": 0.27906976744186046
+      },
+      "LEAK": {
+        "support": 13,
+        "correct": 3,
+        "recall": 0.23076923076923078,
+        "precision": 0.23076923076923078
+      },
+      "HEAT": {
+        "support": 15,
+        "correct": 3,
+        "recall": 0.2,
+        "precision": 0.75
+      }
+    },
+    "label_metrics": {
+      "ESR": {
+        "support": 25,
+        "tp": 12,
+        "fp": 31,
+        "precision": 0.27906976744186046,
+        "recall": 0.48,
+        "f1": 0.35294117647058815
+      },
+      "HEAT": {
+        "support": 15,
+        "tp": 3,
+        "fp": 1,
+        "precision": 0.75,
+        "recall": 0.2,
+        "f1": 0.31578947368421056
+      },
+      "LEAK": {
+        "support": 13,
+        "tp": 3,
+        "fp": 10,
+        "precision": 0.23076923076923078,
+        "recall": 0.23076923076923078,
+        "f1": 0.23076923076923078
+      }
+    },
+    "confusion": [
+      [
+        2,
+        14,
+        3,
+        0
+      ],
+      [
+        8,
+        12,
+        5,
+        0
+      ],
+      [
+        2,
+        7,
+        3,
+        1
+      ],
+      [
+        0,
+        10,
+        2,
+        3
+      ]
+    ]
+  },
+  "extra": {
+    "coverage": 1.0
+  },
+  "error": "",
+  "seconds": 0.11798350000753999
+}

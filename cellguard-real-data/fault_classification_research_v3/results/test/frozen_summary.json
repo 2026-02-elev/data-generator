@@ -1,0 +1,39 @@
+{
+  "rows": [
+    {
+      "task": "compound",
+      "accuracy": 0.32407407407407407,
+      "macro_f1": 0.27959774923850933,
+      "label_macro_f1": 0.6473960675121028,
+      "none_false_alarms": 19,
+      "none_support": 26,
+      "n": 108
+    }
+  ],
+  "plan": {
+    "feature": "F3",
+    "window_s": 10,
+    "thresholds": [
+      0.9,
+      0.8,
+      0.9
+    ],
+    "temporal_rule": "sticky_3",
+    "single": {
+      "best_f1": "single_multiclass_hist_gradient_boosting",
+      "min_false_alarm": "single_torch_seq_transformer",
+      "balanced": "single_torch_seq_transformer"
+    },
+    "compound": {
+      "best_f1": "compound_hard_negative_lightgbm",
+      "min_false_alarm": "anomaly_ridge",
+      "balanced": "anomaly_ridge"
+    },
+    "test_already_used_by_v1_and_v2": true
+  },
+  "seed_scores": [
+    0.2906230842875957,
+    0.2906230842875957,
+    0.2906230842875957
+  ]
+}

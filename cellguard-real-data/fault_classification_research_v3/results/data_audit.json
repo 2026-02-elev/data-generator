@@ -1,0 +1,161 @@
+{
+  "sha256": "bcb49aa3c511c8ff4e52fa39820a7d14b642e67d3968cd02fb5302548c20a073",
+  "record_counts": {
+    "meta": 1,
+    "episode_start": 772,
+    "telemetry": 176005,
+    "diagnostic": 51089,
+    "fault_event": 5365,
+    "episode_result": 772,
+    "loaded_sample": 7116,
+    "telemetry_voltage_missing": 3
+  },
+  "episodes": 772,
+  "class_counts": {
+    "LEAK": 109,
+    "ESR": 109,
+    "HEAT+LEAK": 67,
+    "NONE": 141,
+    "HEAT": 124,
+    "ESR+HEAT": 71,
+    "ESR+LEAK": 73,
+    "ESR+HEAT+LEAK": 78
+  },
+  "split_counts": {
+    "train": 541,
+    "val": 116,
+    "test": 115
+  },
+  "single_by_split": {
+    "train": 331,
+    "val": 72,
+    "test": 80
+  },
+  "sessions": 32,
+  "pack_current_used": false,
+  "loaded_alignment": {
+    "pairs": 3652,
+    "loaded_pulses": 7116,
+    "loaded_utc_present": 0,
+    "slope_seconds_per_nano": 0.0010781274390132005,
+    "residual_std_s": 41116.28426917962,
+    "residual_p95_abs_s": 95139.97276254892,
+    "nano_monotonic_fraction": 0.9953437414407011,
+    "loaded_nano_inside_event_range": 1.0,
+    "status": "NOT_RELIABLE",
+    "operational_load_features": "excluded",
+    "reason": "Load pulses have no UTC timestamp. A nano_ms map can be estimated from fault events, but train episodes without ESR have no pulses, so pulse presence would expose the ESR protocol."
+  },
+  "feature_names_32": [
+    "c1_v_mean",
+    "c1_v_std",
+    "c1_v_delta",
+    "c1_v_slope",
+    "c1_v_delta_rel",
+    "c1_t_rise",
+    "c1_t_rise_rel",
+    "c1_t_valid",
+    "c2_v_mean",
+    "c2_v_std",
+    "c2_v_delta",
+    "c2_v_slope",
+    "c2_v_delta_rel",
+    "c2_t_rise",
+    "c2_t_rise_rel",
+    "c2_t_valid",
+    "c3_v_mean",
+    "c3_v_std",
+    "c3_v_delta",
+    "c3_v_slope",
+    "c3_v_delta_rel",
+    "c3_t_rise",
+    "c3_t_rise_rel",
+    "c3_t_valid",
+    "c4_v_mean",
+    "c4_v_std",
+    "c4_v_delta",
+    "c4_v_slope",
+    "c4_v_delta_rel",
+    "c4_t_rise",
+    "c4_t_rise_rel",
+    "c4_t_valid"
+  ],
+  "fault_order": [
+    "ESR",
+    "HEAT",
+    "LEAK"
+  ],
+  "windows_built": 765,
+  "commanded_injection_limit": "Labels are commanded fault combinations, not independently verified natural faults.",
+  "residual": {
+    "status": "TRAIN_ONLY_SINGLE_REGIME",
+    "not_team_weights": true,
+    "regimes_fit": [
+      "baseline_only"
+    ],
+    "missing_team_regimes": [
+      "charge",
+      "discharge",
+      "transition"
+    ],
+    "use_current": false,
+    "train_baseline_rows": [
+      16352,
+      16352,
+      16352,
+      16352
+    ]
+  },
+  "length_study": [
+    {
+      "window_s": 5,
+      "macro_f1": 0.1299323200241984,
+      "none_false_alarms": 19,
+      "n": 116,
+      "official": 116
+    },
+    {
+      "window_s": 10,
+      "macro_f1": 0.13084193243120723,
+      "none_false_alarms": 19,
+      "n": 116,
+      "official": 116
+    },
+    {
+      "window_s": 15,
+      "macro_f1": 0.08055963206401479,
+      "none_false_alarms": 19,
+      "n": 116,
+      "official": 116
+    },
+    {
+      "window_s": 20,
+      "macro_f1": 0.08734990120079039,
+      "none_false_alarms": 19,
+      "n": 116,
+      "official": 116
+    },
+    {
+      "window_s": 30,
+      "macro_f1": 0.04671583191850594,
+      "none_false_alarms": 19,
+      "n": 116,
+      "official": 116
+    },
+    {
+      "window_s": 45,
+      "macro_f1": 0.10088341890667471,
+      "none_false_alarms": 19,
+      "n": 116,
+      "official": 116
+    },
+    {
+      "window_s": 60,
+      "macro_f1": 0.1187679211469534,
+      "none_false_alarms": 19,
+      "n": 116,
+      "official": 116
+    }
+  ],
+  "window_s": 10
+}

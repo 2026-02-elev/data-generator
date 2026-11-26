@@ -1,0 +1,44 @@
+[
+  {
+    "root": "mlops_backend",
+    "exists": true,
+    "weight_files": []
+  },
+  {
+    "root": "ML_model",
+    "exists": true,
+    "weight_files": [
+      "model.joblib",
+      "ridge_numpy.npz",
+      "extra_trees_full_data.joblib",
+      "logistic_reference.npz",
+      "ridge_numpy.npz"
+    ]
+  },
+  {
+    "root": "data-generator",
+    "exists": true,
+    "weight_files": [
+      "model.joblib",
+      "preprocessing.joblib",
+      "model.joblib",
+      "preprocessing.joblib",
+      "model.joblib",
+      "preprocessing.joblib",
+      "model.joblib",
+      "preprocessing.joblib",
+      "model.joblib",
+      "scaler.joblib",
+      "logistic_reference.npz",
+      "ridge_numpy.npz",
+      "model.joblib",
+      "model.joblib",
+      "model.joblib",
+      "model.joblib",
+      "model.joblib",
+      "model.joblib",
+      "model.joblib",
+      "model.joblib"
+    ]
+  }
+]

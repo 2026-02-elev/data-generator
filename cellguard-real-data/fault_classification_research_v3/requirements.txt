@@ -1,0 +1,12 @@
+numpy
+scikit-learn
+torch
+lightgbm
+xgboost
+catboost
+joblib
+matplotlib
+pytest
+shap
+umap-learn
+optuna
