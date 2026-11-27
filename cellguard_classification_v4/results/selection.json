@@ -1,0 +1,33 @@
+{
+  "declared_before_test": true,
+  "single_validation_winner": "A1",
+  "multi_validation_winner": "B2",
+  "validation_macro_f1": {
+    "A0": 0.897,
+    "A1": 0.942,
+    "B0": 0.789,
+    "B1": 0.824,
+    "B2": 0.825
+  },
+  "thresholds": {
+    "B0": {
+      "esr": 0.5,
+      "leak": 0.8,
+      "heat": 0.85
+    },
+    "B1": {
+      "esr": 0.5,
+      "leak": 0.97,
+      "heat": 0.99
+    },
+    "B2": {
+      "esr": 0.5,
+      "leak": 0.95,
+      "heat": 0.97
+    }
+  },
+  "single_edge_min_prob": 0.6,
+  "hard_negatives_train": 16532,
+  "a0_epochs": 142,
+  "b0_epochs": 56
+}

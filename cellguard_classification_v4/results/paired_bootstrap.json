@@ -1,0 +1,28 @@
+{
+  "single": {
+    "unit": "session",
+    "n": 80,
+    "n_sessions": 16,
+    "mean_exact_match_difference": -0.075,
+    "ci95": [
+      -0.13253012048192772,
+      -0.02738800444279897
+    ],
+    "ci_includes_zero": false,
+    "superiority_claimed": false,
+    "direction": "challenger_minus_baseline"
+  },
+  "multi": {
+    "unit": "session",
+    "n": 115,
+    "n_sessions": 16,
+    "mean_exact_match_difference": -0.02608695652173913,
+    "ci95": [
+      -0.08696707471506965,
+      0.029717971797179703
+    ],
+    "ci_includes_zero": true,
+    "superiority_claimed": false,
+    "direction": "challenger_minus_baseline"
+  }
+}

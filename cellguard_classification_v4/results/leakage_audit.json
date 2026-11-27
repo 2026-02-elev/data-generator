@@ -1,0 +1,20 @@
+{
+  "pulse_measurements_by_class": {
+    "ESR": 2279,
+    "ESR+HEAT": 1498,
+    "ESR+LEAK": 1560,
+    "ESR+HEAT+LEAK": 1698
+  },
+  "episodes_with_pulse_by_class": {
+    "ESR": 109,
+    "ESR+HEAT": 71,
+    "ESR+LEAK": 73,
+    "ESR+HEAT+LEAK": 78
+  },
+  "pulse_presence_used_as_classifier_feature": false,
+  "load_measurements_used_by": "frozen reconstructed load-ESR detector only",
+  "classifier_has_load_means": "commanded charge or discharge regime, not the load pulse",
+  "future_samples_in_window": false,
+  "window_end": "current sample",
+  "labels_are": "commanded injections, not verified natural faults"
+}

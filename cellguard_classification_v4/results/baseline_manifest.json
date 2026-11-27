@@ -1,0 +1,26 @@
+{
+  "repo": "https://github.com/2026-02-elev/mlops_backend",
+  "ref": "origin/main",
+  "sha": "63447e4c5d98631c6a6e166fef872357da973929",
+  "reason": "Contains the measured compound-fault training and edge-replay study (59b109b, a52040d). feature/multiclass is the older parent. feature/ai-models is not this task.",
+  "file_sha256": {
+    "app/edge_ref/classifier.py": "4fd523080b2f6b4eb40cd3e606ece8a55235234b394d44f97c0b46554f8fe779",
+    "app/edge_ref/residual.py": "b3062ec18cf209f09e0756fe06bb8986a8bebab55aac9f34204d36c2f114d090",
+    "app/edge_ref/load_check.py": "3c06ba7e240cd9ae7d61a02760ebe04f9e4b6be8fdb180be3866755c8696c020",
+    "app/core/edge_replay.py": "49593c560352136cfcebb836d8d3ebd312b31556c21ee6853d18fdd0ecb97f4a",
+    "app/core/fault_dataset.py": "a931daa33de2ffbac3cb30a26810710c2de69801f18cbec760c9943190ece8f5",
+    "app/pipelines/classifier.py": "d1d4dd1c59649ea091101406d4cede3b7ec1696c4bcedc1cb6c0645283197668",
+    "app/pipelines/residual.py": "11cd0039668564c6c4c8c112c82bae33c436d869bbd92d02009cf0c3229e7764",
+    "app/pipelines/load_esr.py": "7d521fb982dd3ef724d500b7044172f93abf9a26c239c40cef846289295ba3b7"
+  },
+  "original_weights": "BLOCKED",
+  "weight_files_in_pinned_tree": [],
+  "reconstructed_components": [
+    "residual",
+    "load_esr",
+    "softmax_mlp",
+    "multilabel_mlp"
+  ],
+  "reconstruction_label": "RECONSTRUCTED_BASELINE",
+  "not_modified": true
+}

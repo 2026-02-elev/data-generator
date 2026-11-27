@@ -1,0 +1,27 @@
+{
+  "tests": {
+    "contract": {
+      "passed": 8,
+      "failed": 0
+    }
+  },
+  "arms": {
+    "A0": "COMPLETED",
+    "A1": "COMPLETED",
+    "B0": "COMPLETED",
+    "B1": "COMPLETED",
+    "B2": "COMPLETED"
+  },
+  "original_weights": "BLOCKED",
+  "reconstructed_baseline": "COMPLETED",
+  "recommendation": {
+    "single": "A0",
+    "multi": "B0",
+    "single_status": "NO_IMPROVEMENT",
+    "multi_status": "TRADE_OFF",
+    "rule": "A failed test gate keeps the reconstructed team classifier and does not promote another candidate."
+  },
+  "elapsed_s": 3443.6,
+  "cache_matches_pinned_replay": true,
+  "labels": "commanded injections, not verified natural faults"
+}

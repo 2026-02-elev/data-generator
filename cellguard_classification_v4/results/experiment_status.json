@@ -1,0 +1,16 @@
+{
+  "arms": {
+    "A0": "COMPLETED",
+    "A1": "COMPLETED",
+    "B0": "COMPLETED",
+    "B1": "COMPLETED",
+    "B2": "COMPLETED"
+  },
+  "original_weight_evaluation": "BLOCKED",
+  "reconstructed_baseline": "COMPLETED",
+  "single_status": "NO_IMPROVEMENT",
+  "multi_status": "TRADE_OFF",
+  "elapsed_s": 3443.6,
+  "labels": "commanded injections, not verified natural faults",
+  "status_correction": "Single-label test gate failed on both macro F1 and NONE false alarms. The first label TRADE_OFF treated a single-label check as automatically true. The recommendation remains A0."
+}

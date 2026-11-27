@@ -1,0 +1,54 @@
+{
+  "features": [
+    "z_mean",
+    "z_std",
+    "z_min",
+    "z_max",
+    "rest_slope_mv_s",
+    "has_rest",
+    "load_offset_mv",
+    "has_load",
+    "max_jump_mv",
+    "temp_dev_c",
+    "temp_valid",
+    "temp_rise_c",
+    "frac_charge",
+    "frac_discharge",
+    "v_mean",
+    "abs_current_a",
+    "current_valid"
+  ],
+  "n_features": 17,
+  "per": "cell",
+  "shared_weights": true,
+  "window_s": 20,
+  "stride_samples": 1,
+  "min_since_onset_s": 5,
+  "current_rule": "use_current false; abs_current_a 0 and current_valid 0 when current is absent",
+  "z_source": "RECONSTRUCTED residual coefficients, not zero-filled",
+  "normalization": {
+    "team_mlp": "train mean and std inside the pinned fit_mlp",
+    "A1": "StandardScaler fit on train windows, then probability average",
+    "lightgbm": "raw features; trees"
+  },
+  "single_windows": {
+    "train": 217882,
+    "val": 47834,
+    "test": 52659
+  },
+  "multi_windows": {
+    "train": 340947,
+    "val": 73855,
+    "test": 74314
+  },
+  "excluded_from_inputs": [
+    "fault_requested",
+    "command masks",
+    "heater_pwm_command",
+    "controller_state",
+    "fault phase names",
+    "episode_class",
+    "active_faults",
+    "future samples"
+  ]
+}

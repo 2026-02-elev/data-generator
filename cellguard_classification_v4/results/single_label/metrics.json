@@ -1,0 +1,1288 @@
+{
+  "validation_integrated": {
+    "A0": {
+      "episodes": 72,
+      "by_type": {
+        "ESR": {
+          "applied": 25,
+          "detected": 25,
+          "recall": 1.0,
+          "median_latency_s": 0.6
+        },
+        "LEAK": {
+          "applied": 13,
+          "detected": 13,
+          "recall": 1.0,
+          "median_latency_s": 11.0
+        },
+        "HEAT": {
+          "applied": 15,
+          "detected": 15,
+          "recall": 1.0,
+          "median_latency_s": 9.0
+        }
+      },
+      "false_alarms": 12,
+      "false_alarms_per_episode": 0.167,
+      "false_alarms_by_model": {
+        "classifier:LEAK": 11,
+        "classifier:HEAT": 1
+      },
+      "none_episodes_with_false_alarm": "5/19",
+      "episode_accuracy": 0.875,
+      "episode_macro_f1": 0.897,
+      "per_class": {
+        "NONE": {
+          "support": 19,
+          "recall": 0.737,
+          "precision": 1.0
+        },
+        "ESR": {
+          "support": 25,
+          "recall": 0.88,
+          "precision": 1.0
+        },
+        "LEAK": {
+          "support": 13,
+          "recall": 1.0,
+          "precision": 0.722
+        },
+        "HEAT": {
+          "support": 15,
+          "recall": 0.933,
+          "precision": 1.0
+        },
+        "ESR+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "ESR+HEAT": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "ESR+HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "confusion": [
+        [
+          14,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          22,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classes": [
+        "NONE",
+        "ESR",
+        "LEAK",
+        "HEAT",
+        "ESR+LEAK",
+        "ESR+HEAT",
+        "HEAT+LEAK",
+        "ESR+HEAT+LEAK"
+      ],
+      "replay_seconds": 2.569
+    },
+    "A1": {
+      "episodes": 72,
+      "by_type": {
+        "ESR": {
+          "applied": 25,
+          "detected": 25,
+          "recall": 1.0,
+          "median_latency_s": 0.6
+        },
+        "LEAK": {
+          "applied": 13,
+          "detected": 13,
+          "recall": 1.0,
+          "median_latency_s": 13.0
+        },
+        "HEAT": {
+          "applied": 15,
+          "detected": 15,
+          "recall": 1.0,
+          "median_latency_s": 9.0
+        }
+      },
+      "false_alarms": 8,
+      "false_alarms_per_episode": 0.111,
+      "false_alarms_by_model": {
+        "classifier:LEAK": 6,
+        "classifier:HEAT": 2
+      },
+      "none_episodes_with_false_alarm": "2/19",
+      "episode_accuracy": 0.917,
+      "episode_macro_f1": 0.942,
+      "per_class": {
+        "NONE": {
+          "support": 19,
+          "recall": 0.895,
+          "precision": 1.0
+        },
+        "ESR": {
+          "support": 25,
+          "recall": 0.88,
+          "precision": 1.0
+        },
+        "LEAK": {
+          "support": 13,
+          "recall": 0.923,
+          "precision": 0.857
+        },
+        "HEAT": {
+          "support": 15,
+          "recall": 1.0,
+          "precision": 1.0
+        },
+        "ESR+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "ESR+HEAT": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "ESR+HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "confusion": [
+        [
+          17,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          22,
+          0,
+          0,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classes": [
+        "NONE",
+        "ESR",
+        "LEAK",
+        "HEAT",
+        "ESR+LEAK",
+        "ESR+HEAT",
+        "HEAT+LEAK",
+        "ESR+HEAT+LEAK"
+      ],
+      "replay_seconds": 63.896
+    }
+  },
+  "test_integrated": {
+    "A0": {
+      "episodes": 80,
+      "by_type": {
+        "ESR": {
+          "applied": 16,
+          "detected": 13,
+          "recall": 0.812,
+          "median_latency_s": 0.8
+        },
+        "LEAK": {
+          "applied": 22,
+          "detected": 21,
+          "recall": 0.955,
+          "median_latency_s": 11.0
+        },
+        "HEAT": {
+          "applied": 15,
+          "detected": 15,
+          "recall": 1.0,
+          "median_latency_s": 8.0
+        }
+      },
+      "false_alarms": 12,
+      "false_alarms_per_episode": 0.15,
+      "false_alarms_by_model": {
+        "classifier:LEAK": 9,
+        "residual:ANOMALY": 1,
+        "classifier:HEAT": 2
+      },
+      "none_episodes_with_false_alarm": "5/27",
+      "episode_accuracy": 0.863,
+      "episode_macro_f1": 0.878,
+      "per_class": {
+        "NONE": {
+          "support": 27,
+          "recall": 0.815,
+          "precision": 0.88
+        },
+        "ESR": {
+          "support": 16,
+          "recall": 0.75,
+          "precision": 1.0
+        },
+        "LEAK": {
+          "support": 22,
+          "recall": 0.955,
+          "precision": 0.808
+        },
+        "HEAT": {
+          "support": 15,
+          "recall": 0.933,
+          "precision": 0.933
+        },
+        "ESR+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        },
+        "ESR+HEAT": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "ESR+HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "confusion": [
+        [
+          22,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          12,
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classes": [
+        "NONE",
+        "ESR",
+        "LEAK",
+        "HEAT",
+        "ESR+LEAK",
+        "ESR+HEAT",
+        "HEAT+LEAK",
+        "ESR+HEAT+LEAK"
+      ],
+      "replay_seconds": 5.522
+    },
+    "A1": {
+      "episodes": 80,
+      "by_type": {
+        "ESR": {
+          "applied": 16,
+          "detected": 13,
+          "recall": 0.812,
+          "median_latency_s": 0.8
+        },
+        "LEAK": {
+          "applied": 22,
+          "detected": 20,
+          "recall": 0.909,
+          "median_latency_s": 14.5
+        },
+        "HEAT": {
+          "applied": 15,
+          "detected": 15,
+          "recall": 1.0,
+          "median_latency_s": 7.0
+        }
+      },
+      "false_alarms": 14,
+      "false_alarms_per_episode": 0.175,
+      "false_alarms_by_model": {
+        "classifier:LEAK": 11,
+        "residual:ANOMALY": 1,
+        "classifier:HEAT": 2
+      },
+      "none_episodes_with_false_alarm": "6/27",
+      "episode_accuracy": 0.787,
+      "episode_macro_f1": 0.817,
+      "per_class": {
+        "NONE": {
+          "support": 27,
+          "recall": 0.778,
+          "precision": 0.84
+        },
+        "ESR": {
+          "support": 16,
+          "recall": 0.625,
+          "precision": 1.0
+        },
+        "LEAK": {
+          "support": 22,
+          "recall": 0.909,
+          "precision": 0.769
+        },
+        "HEAT": {
+          "support": 15,
+          "recall": 0.8,
+          "precision": 0.923
+        },
+        "ESR+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "ESR+HEAT": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "ESR+HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "confusion": [
+        [
+          21,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          10,
+          0,
+          1,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classes": [
+        "NONE",
+        "ESR",
+        "LEAK",
+        "HEAT",
+        "ESR+LEAK",
+        "ESR+HEAT",
+        "HEAT+LEAK",
+        "ESR+HEAT+LEAK"
+      ],
+      "replay_seconds": 74.078
+    }
+  },
+  "test_classifier_channel": {
+    "A0": {
+      "episodes": 80,
+      "by_type": {
+        "ESR": {
+          "applied": 16,
+          "detected": 0,
+          "recall": 0.0,
+          "median_latency_s": null
+        },
+        "LEAK": {
+          "applied": 22,
+          "detected": 21,
+          "recall": 0.955,
+          "median_latency_s": 11.0
+        },
+        "HEAT": {
+          "applied": 15,
+          "detected": 15,
+          "recall": 1.0,
+          "median_latency_s": 8.0
+        }
+      },
+      "false_alarms": 11,
+      "false_alarms_per_episode": 0.138,
+      "false_alarms_by_model": {
+        "classifier:LEAK": 9,
+        "classifier:HEAT": 2
+      },
+      "none_episodes_with_false_alarm": "5/27",
+      "episode_accuracy": 0.713,
+      "episode_macro_f1": 0.616,
+      "per_class": {
+        "NONE": {
+          "support": 27,
+          "recall": 0.815,
+          "precision": 0.595
+        },
+        "ESR": {
+          "support": 16,
+          "recall": 0.0,
+          "precision": null
+        },
+        "LEAK": {
+          "support": 22,
+          "recall": 0.955,
+          "precision": 0.808
+        },
+        "HEAT": {
+          "support": 15,
+          "recall": 0.933,
+          "precision": 0.875
+        },
+        "ESR+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        },
+        "ESR+HEAT": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        },
+        "HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "ESR+HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "confusion": [
+        [
+          22,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          14,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          21,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          14,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classes": [
+        "NONE",
+        "ESR",
+        "LEAK",
+        "HEAT",
+        "ESR+LEAK",
+        "ESR+HEAT",
+        "HEAT+LEAK",
+        "ESR+HEAT+LEAK"
+      ],
+      "replay_seconds": 2.676
+    },
+    "A1": {
+      "episodes": 80,
+      "by_type": {
+        "ESR": {
+          "applied": 16,
+          "detected": 0,
+          "recall": 0.0,
+          "median_latency_s": null
+        },
+        "LEAK": {
+          "applied": 22,
+          "detected": 20,
+          "recall": 0.909,
+          "median_latency_s": 14.5
+        },
+        "HEAT": {
+          "applied": 15,
+          "detected": 15,
+          "recall": 1.0,
+          "median_latency_s": 7.0
+        }
+      },
+      "false_alarms": 13,
+      "false_alarms_per_episode": 0.163,
+      "false_alarms_by_model": {
+        "classifier:LEAK": 11,
+        "classifier:HEAT": 2
+      },
+      "none_episodes_with_false_alarm": "6/27",
+      "episode_accuracy": 0.662,
+      "episode_macro_f1": 0.576,
+      "per_class": {
+        "NONE": {
+          "support": 27,
+          "recall": 0.778,
+          "precision": 0.6
+        },
+        "ESR": {
+          "support": 16,
+          "recall": 0.0,
+          "precision": null
+        },
+        "LEAK": {
+          "support": 22,
+          "recall": 0.909,
+          "precision": 0.714
+        },
+        "HEAT": {
+          "support": 15,
+          "recall": 0.8,
+          "precision": 0.857
+        },
+        "ESR+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        },
+        "ESR+HEAT": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        },
+        "HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": 0.0
+        },
+        "ESR+HEAT+LEAK": {
+          "support": 0,
+          "recall": null,
+          "precision": null
+        }
+      },
+      "confusion": [
+        [
+          21,
+          0,
+          6,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          12,
+          0,
+          0,
+          3,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "classes": [
+        "NONE",
+        "ESR",
+        "LEAK",
+        "HEAT",
+        "ESR+LEAK",
+        "ESR+HEAT",
+        "HEAT+LEAK",
+        "ESR+HEAT+LEAK"
+      ],
+      "replay_seconds": 86.047
+    }
+  },
+  "window": {
+    "val": {
+      "A0": {
+        "n": 47834,
+        "accuracy": 0.9936864991428691,
+        "macro_precision": 0.6167522865819451,
+        "macro_recall": 0.6763015794336752,
+        "macro_f1": 0.644151496569568,
+        "weighted_f1": 0.9939460705559962,
+        "per_class": {
+          "NONE": {
+            "precision": 0.9982754949968065,
+            "recall": 0.9954567649618921,
+            "f1": 0.9968641374251911,
+            "support": 47103
+          },
+          "ESR": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "LEAK": {
+            "precision": 0.7522388059701492,
+            "recall": 0.9016100178890877,
+            "f1": 0.8201790073230268,
+            "support": 559
+          },
+          "HEAT": {
+            "precision": 0.7164948453608248,
+            "recall": 0.8081395348837209,
+            "f1": 0.7595628415300546,
+            "support": 172
+          }
+        },
+        "confusion": [
+          [
+            46889,
+            0,
+            164,
+            50
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            50,
+            0,
+            504,
+            5
+          ],
+          [
+            31,
+            0,
+            2,
+            139
+          ]
+        ],
+        "none_false_alarm_windows": 214,
+        "none_windows": 47103,
+        "miss": {
+          "ESR": 0,
+          "LEAK": 55,
+          "HEAT": 33
+        }
+      },
+      "A1": {
+        "n": 47834,
+        "accuracy": 0.9898607684910314,
+        "macro_precision": 0.5924701155721166,
+        "macro_recall": 0.6081376321529148,
+        "macro_f1": 0.5998605308758034,
+        "weighted_f1": 0.9900728683445856,
+        "per_class": {
+          "NONE": {
+            "precision": 0.9955359989796569,
+            "recall": 0.9942678810266862,
+            "f1": 0.9949015359123065,
+            "support": 47103
+          },
+          "ESR": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "LEAK": {
+            "precision": 0.6258064516129033,
+            "recall": 0.6940966010733453,
+            "f1": 0.6581849024597116,
+            "support": 559
+          },
+          "HEAT": {
+            "precision": 0.7485380116959064,
+            "recall": 0.7441860465116279,
+            "f1": 0.7463556851311953,
+            "support": 172
+          }
+        },
+        "confusion": [
+          [
+            46833,
+            0,
+            232,
+            38
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            166,
+            0,
+            388,
+            5
+          ],
+          [
+            44,
+            0,
+            0,
+            128
+          ]
+        ],
+        "none_false_alarm_windows": 270,
+        "none_windows": 47103,
+        "miss": {
+          "ESR": 0,
+          "LEAK": 171,
+          "HEAT": 44
+        }
+      }
+    },
+    "test": {
+      "A0": {
+        "n": 52659,
+        "accuracy": 0.9896124119333827,
+        "macro_precision": 0.6057543381095781,
+        "macro_recall": 0.6327047980127114,
+        "macro_f1": 0.618185291083921,
+        "weighted_f1": 0.9896567890750798,
+        "per_class": {
+          "NONE": {
+            "precision": 0.994944799535154,
+            "recall": 0.9945595353339787,
+            "f1": 0.9947521301316808,
+            "support": 51650
+          },
+          "ESR": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "LEAK": {
+            "precision": 0.7264150943396226,
+            "recall": 0.7221570926143025,
+            "f1": 0.7242798353909465,
+            "support": 853
+          },
+          "HEAT": {
+            "precision": 0.7016574585635359,
+            "recall": 0.8141025641025641,
+            "f1": 0.7537091988130564,
+            "support": 156
+          }
+        },
+        "confusion": [
+          [
+            51369,
+            0,
+            231,
+            50
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            233,
+            0,
+            616,
+            4
+          ],
+          [
+            28,
+            0,
+            1,
+            127
+          ]
+        ],
+        "none_false_alarm_windows": 281,
+        "none_windows": 51650,
+        "miss": {
+          "ESR": 0,
+          "LEAK": 237,
+          "HEAT": 29
+        }
+      },
+      "A1": {
+        "n": 52659,
+        "accuracy": 0.9847319546516266,
+        "macro_precision": 0.5824737733213132,
+        "macro_recall": 0.5911068333098064,
+        "macro_f1": 0.5866235999087247,
+        "weighted_f1": 0.9846879905810005,
+        "per_class": {
+          "NONE": {
+            "precision": 0.9921790305095245,
+            "recall": 0.9922942884801549,
+            "f1": 0.9922366561477552,
+            "support": 51650
+          },
+          "ESR": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          "LEAK": {
+            "precision": 0.568019093078759,
+            "recall": 0.5580304806565064,
+            "f1": 0.5629804849201656,
+            "support": 853
+          },
+          "HEAT": {
+            "precision": 0.7696969696969697,
+            "recall": 0.8141025641025641,
+            "f1": 0.7912772585669782,
+            "support": 156
+          }
+        },
+        "confusion": [
+          [
+            51252,
+            0,
+            362,
+            36
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            375,
+            0,
+            476,
+            2
+          ],
+          [
+            29,
+            0,
+            0,
+            127
+          ]
+        ],
+        "none_false_alarm_windows": 398,
+        "none_windows": 51650,
+        "miss": {
+          "ESR": 0,
+          "LEAK": 377,
+          "HEAT": 29
+        }
+      }
+    }
+  },
+  "recommendation": "A0",
+  "status": "NO_IMPROVEMENT"
+}
